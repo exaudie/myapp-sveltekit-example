@@ -29,13 +29,74 @@
 	const newFormat = new Intl.DateTimeFormat('default', opt).format(dateUtc);
 </script>
 
-<p>Nilai awal : {initValue}</p>
-<p>toSparator() : {new NominalExpand(`${initValue}`).addSeparator().value}</p>
+<article>
+	<div>
+		<h5>tutle</h5>
+		<p>Nilai awal : {initValue}</p>
+	</div>
 
-<p>source: {source}</p>
-<p>sourceDate: {sourceDate}</p>
-<p>dateUtc: {dateUtc}</p>
-<p>newFormat: {newFormat}</p>
-<p>parseToDate: {parseToDate(source)}</p>
-<p>isoToDateUTC: {isoToDateUTC({ isoDate: '' })}</p>
-<p>moment: {moment(source).format('LLLL')}</p>
+	<div>
+		<h5>tutle</h5>
+		<p>toSparator() : {new NominalExpand(`${initValue}`).addSeparator().value}</p>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>source: {source}</p>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>sourceDate: {sourceDate}</p>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>dateUtc: {dateUtc}</p>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>newFormat: {newFormat}</p>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>parseToDate: {parseToDate(source)}</p>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>isoToDateUTC: {isoToDateUTC({ isoDate: '' })}</p>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+</article>
+
+<style lang="less">
+	* {
+		margin: 0;
+		padding: 0;
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+		box-sizing: border-box;
+	}
+
+	article {
+		column-count: 2;
+		column-gap: 24px;
+	}
+
+	p {
+		border: 1px solid orange;
+		background-color: rgba(255, 166, 0, 0.235);
+	}
+
+	div{
+		column-span: all;
+		display: block;
+	}
+</style>
