@@ -3,6 +3,7 @@
 	import NominalExpand from '$lib/helpers/NominalExpand';
 	import moment from 'moment';
 
+	let isStop: boolean = $state(false);
 	const initValue: number = 123444555.79;
 
 	const isoToDateUTC = (p: { isoDate: string }) => {
@@ -27,7 +28,17 @@
 		hour12: true
 	};
 	const newFormat = new Intl.DateTimeFormat('default', opt).format(dateUtc);
+
+	const onClick = () => {
+		isStop = !isStop;
+	};
 </script>
+
+<svelte:window
+	on:wheel|nonpassive={(e) => {
+		if (isStop) e.preventDefault();
+	}}
+/>
 
 <article>
 	<div>
@@ -74,6 +85,69 @@
 		<h5>tutle</h5>
 		<p>moment: {moment(source).format('LLLL')}</p>
 	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+		<button type="button" onclick={onClick}>Toggle {isStop ? 'Start' : 'Stop'}</button>
+	</div>
+
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
+	<div>
+		<h5>tutle</h5>
+		<p>moment: {moment(source).format('LLLL')}</p>
+	</div>
 </article>
 
 <style lang="less">
@@ -95,7 +169,7 @@
 		background-color: rgba(255, 166, 0, 0.235);
 	}
 
-	div{
+	div {
 		column-span: all;
 		display: block;
 	}
