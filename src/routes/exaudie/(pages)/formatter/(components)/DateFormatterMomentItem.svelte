@@ -7,7 +7,7 @@
 
 	const toDay = new Date();
 
-	let dateStringValue: string = getDateISO(toDay);
+	let dateStringValue: string = $state(getDateISO(toDay));
 </script>
 
 <LabelTop label="Date Input String">

@@ -1,14 +1,18 @@
 <script lang="ts">
 	import { createEventDispatcher } from 'svelte';
 
-	export let icon: string;
+	interface Props {
+		icon: string;
+	}
+
+	let { icon }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
 	const onClick = () => dispatch('Click');
 </script>
 
-<button on:click={onClick}><img src={icon} alt="float" /></button>
+<button onclick={onClick}><img src={icon} alt="float" /></button>
 
 <style>
 	button {

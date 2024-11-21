@@ -1,7 +1,12 @@
 <script lang="ts">
-	export let isShow: boolean = true;
+	interface Props {
+		isShow?: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let { isShow = true, children }: Props = $props();
 </script>
 
 {#if isShow}
-	<slot />
+	{@render children?.()}
 {/if}

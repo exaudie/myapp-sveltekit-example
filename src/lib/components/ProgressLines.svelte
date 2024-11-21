@@ -1,6 +1,10 @@
 <script lang="ts">
-	export let value: number;
-	export let display: string = '';
+	interface Props {
+		value: number;
+		display?: string;
+	}
+
+	let { value, display = '' }: Props = $props();
 </script>
 
 <div class="background-progress">

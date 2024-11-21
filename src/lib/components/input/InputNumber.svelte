@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import type { ValidateType } from '$lib/types/ValidateType';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import { removeSeparator, setIntlThousandSeparator } from '$lib/helpers/NumberFormatter';
@@ -6,27 +8,53 @@
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import InputBasic from './InputBasic.svelte';
 
-	export let type: HTMLInputElement['type'] = 'text';
-	export let id: string = '';
-	export let name: string = '';
-	export let placeholder: string = '';
-	export let autocomplete: string = 'off';
-	export let value: string;
-	export let valueAlign: 'start' | 'end' | 'center' = 'start';
-	export let required: boolean = false;
-	export let disabled: boolean = false;
-	export let readonly: boolean = false;
-	export let maxlength: HTMLInputAttributes['maxlength'] = null;
-	export let max: HTMLInputAttributes['max'] = null;
-	export let min: HTMLInputAttributes['min'] = null;
-	export let allowNegative: boolean = false;
-	export let withSeparator: boolean = false;
-	export let separator: '.' | ',' = '.';
-	export let toFixed: number = 2;
-	export let isErrorReactive: boolean = false;
-	export let isError: boolean = false;
-	export let errorMessage: string = '';
-	export let onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' });
+	interface Props {
+		type?: HTMLInputElement['type'];
+		id?: string;
+		name?: string;
+		placeholder?: string;
+		autocomplete?: string;
+		value: string;
+		valueAlign?: 'start' | 'end' | 'center';
+		required?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		maxlength?: HTMLInputAttributes['maxlength'];
+		max?: HTMLInputAttributes['max'];
+		min?: HTMLInputAttributes['min'];
+		allowNegative?: boolean;
+		withSeparator?: boolean;
+		separator?: '.' | ',';
+		toFixed?: number;
+		isErrorReactive?: boolean;
+		isError?: boolean;
+		errorMessage?: string;
+		onValidate?: any;
+	}
+
+	let {
+		type = 'text',
+		id = '',
+		name = '',
+		placeholder = '',
+		autocomplete = 'off',
+		value = $bindable(),
+		valueAlign = 'start',
+		required = false,
+		disabled = false,
+		readonly = false,
+		maxlength = null,
+		max = null,
+		min = null,
+		allowNegative = false,
+		withSeparator = false,
+		separator = '.',
+		toFixed = 2,
+		isErrorReactive = $bindable(false),
+		isError = $bindable(false),
+		errorMessage = $bindable(''),
+		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+	}: Props = $props();
 
 	const decimal = separator == '.' ? ',' : '.';
 	const patternNeg = new RegExp(`^[-]`);
@@ -107,7 +135,9 @@
 		dispatch('Keypress', evn);
 	};
 
-	$: if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	run(() => {
+		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	});
 
 	onMount(() => (value = withSeparator ? setToSpar(value) : value));
 </script>

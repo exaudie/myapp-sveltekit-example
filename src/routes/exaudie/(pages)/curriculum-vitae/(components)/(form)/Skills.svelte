@@ -5,7 +5,11 @@
 	import AddIcon from '$lib/images/icon/add_icon.svg';
 	import SkillItem from './SkillItem.svelte';
 
-	export let schemes: SkillsScheme[];
+	interface Props {
+		schemes: SkillsScheme[];
+	}
+
+	let { schemes = $bindable() }: Props = $props();
 
 	const initSkill = (): SkillsScheme => ({ skillName: { value: '' }, skillLevel: { value: '' } });
 

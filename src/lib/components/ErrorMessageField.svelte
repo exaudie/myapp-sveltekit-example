@@ -1,9 +1,13 @@
 <script lang="ts">
 	import ErrorIcon from '$lib/images/icon/error_icon.svg';
 
-	export let isError: boolean = false;
-	export let message: string = '';
-	export let icon: string = ErrorIcon;
+	interface Props {
+		isError?: boolean;
+		message?: string;
+		icon?: string;
+	}
+
+	let { isError = false, message = '', icon = ErrorIcon }: Props = $props();
 </script>
 
 {#if isError}

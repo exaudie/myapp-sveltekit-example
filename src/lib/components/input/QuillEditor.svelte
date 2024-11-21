@@ -1,21 +1,36 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import type Quill from 'quill';
 	import { getZValidField, zReuiredField } from '$lib/helpers/InputValidation';
 	import { createEventDispatcher, onDestroy, onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 
-	export let placeholder: string = '';
-	export let value: string;
-	export let required: boolean = false;
-	export let disabled: boolean = false;
-	export let readonly: boolean = false;
-	export let isErrorReactive: boolean = false;
-	export let isError: boolean = false;
-	export let errorMessage: string = '';
+	interface Props {
+		placeholder?: string;
+		value: string;
+		required?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		isErrorReactive?: boolean;
+		isError?: boolean;
+		errorMessage?: string;
+	}
 
-	let editor: HTMLElement;
+	let {
+		placeholder = '',
+		value = $bindable(),
+		required = false,
+		disabled = false,
+		readonly = false,
+		isErrorReactive = $bindable(false),
+		isError = $bindable(false),
+		errorMessage = $bindable('')
+	}: Props = $props();
+
+	let editor: HTMLElement = $state();
 	let quill: Quill;
-	let valueText: string = '';
+	let valueText: string = $state('');
 
 	const dispatch = createEventDispatcher();
 
@@ -51,8 +66,10 @@
 		onFocus(editor);
 	};
 
-	$: if (required && isErrorReactive)
-		({ isError, errorMessage } = getZValidField({ value: valueText, zScheme: zReuiredField }));
+	run(() => {
+		if (required && isErrorReactive)
+			({ isError, errorMessage } = getZValidField({ value: valueText, zScheme: zReuiredField }));
+	});
 
 	onMount(async () => init());
 	onDestroy(() => quill && quill.off('text-change', onChange));
@@ -60,7 +77,7 @@
 
 <div class="input-customize">
 	<div class="editor-wrap" class:error-border={isError}>
-		<div bind:this={editor} />
+		<div bind:this={editor}></div>
 	</div>
 
 	<ErrorMessageField {isError} message={errorMessage} />
@@ -108,7 +125,7 @@
 			font-style: normal;
 		}
 
-		&:has(.ql-editor:focus) {
+		&:has(:global(.ql-editor:focus)) {
 			& :global(.ql-toolbar) {
 				border-color: royalblue royalblue rgba(128, 128, 128, 0.5) royalblue;
 			}

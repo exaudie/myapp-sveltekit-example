@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import {
 		educationList,
 		setAge,
@@ -21,7 +23,7 @@
 	import FormRightRow from '$lib/components/layout-style/form-left-title/FormRightRow.svelte';
 	import SelectCust from '$lib/components/select/SelectCust.svelte';
 
-	let formScheme: FormSchemeType = setFormScheme();
+	let formScheme: FormSchemeType = $state(setFormScheme());
 
 	const onSave = async () => {
 		const parse = await zFormScheme.safeParseAsync(formScheme);
@@ -33,7 +35,9 @@
 		}
 	};
 
-	$: formScheme.age.value = setAge({ dayOfBirth: formScheme.dayOfBirth.value });
+	run(() => {
+		formScheme.age.value = setAge({ dayOfBirth: formScheme.dayOfBirth.value });
+	});
 </script>
 
 <main>

@@ -5,7 +5,11 @@
 	import AddIcon from '$lib/images/icon/add_icon.svg';
 	import ExperianceItem from './ExperienceItem.svelte';
 
-	export let schemes: ExperienceScheme[];
+	interface Props {
+		schemes: ExperienceScheme[];
+	}
+
+	let { schemes = $bindable() }: Props = $props();
 
 	const initExperience = (): ExperienceScheme => ({
 		role: { value: '' },

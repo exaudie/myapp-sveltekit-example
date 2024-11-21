@@ -6,7 +6,11 @@
 	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
 	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
 
-	export let datas: SocialMedia[];
+	interface Props {
+		datas: SocialMedia[];
+	}
+
+	let { datas }: Props = $props();
 </script>
 
 <HeaderAction title="Social Media" titleSize="1.2em" />

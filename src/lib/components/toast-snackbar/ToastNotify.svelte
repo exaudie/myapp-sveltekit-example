@@ -5,7 +5,7 @@
 	import { fly } from 'svelte/transition';
 	import Toast from './Toast.svelte';
 
-	let notifyList: PushNotifyData[] = [];
+	let notifyList: PushNotifyData[] = $state([]);
 
 	const notifyUnsubscribe = toastNotify.subscribe(
 		(data) => (notifyList = data as PushNotifyData[])

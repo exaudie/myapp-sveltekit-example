@@ -4,7 +4,12 @@
 	import Dialog from './Dialog.svelte';
 	import Backdrop from '../Backdrop.svelte';
 
-	export let isShow: boolean;
+	interface Props {
+		isShow: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let { isShow, children }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -16,7 +21,7 @@
 <Backdrop {isShow}>
 	<Dialog isShow={true}>
 		<OutsiteClicker on:ClickOutsite={onClickOutsite}>
-			<slot />
+			{@render children?.()}
 		</OutsiteClicker>
 	</Dialog>
 </Backdrop>

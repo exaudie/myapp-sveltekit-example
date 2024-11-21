@@ -3,11 +3,21 @@
 	import ShowHidden from '../ShowHidden.svelte';
 	import Button from './Button.svelte';
 
-	export let type: HTMLButtonElement['type'] = 'button';
-	export let label: string = '';
-	export let icon: string;
-	export let isOutline: boolean = false;
-	export let theme: ThemeButtonType = 'primary';
+	interface Props {
+		type?: HTMLButtonElement['type'];
+		label?: string;
+		icon: string;
+		isOutline?: boolean;
+		theme?: ThemeButtonType;
+	}
+
+	let {
+		type = 'button',
+		label = '',
+		icon,
+		isOutline = false,
+		theme = 'primary'
+	}: Props = $props();
 </script>
 
 <Button {type} {isOutline} {theme} on:Click>

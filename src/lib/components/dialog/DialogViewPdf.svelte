@@ -4,9 +4,13 @@
 	import Backdrop from '../Backdrop.svelte';
 	import Dialog from './Dialog.svelte';
 
-	export let isShow: boolean;
-	export let title: string = 'document';
-	export let sourcePdf: string;
+	interface Props {
+		isShow: boolean;
+		title?: string;
+		sourcePdf: string;
+	}
+
+	let { isShow = $bindable(), title = 'document', sourcePdf }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -19,11 +23,11 @@
 
 <Backdrop {isShow}>
 	<Dialog {isShow}>
-		<button class="close" on:click={onClose}>
+		<button class="close" onclick={onClose}>
 			<img src={CloseIcon} alt="close" />
 		</button>
 
-		<iframe src={sourcePdf} frameborder="0" {title} />
+		<iframe src={sourcePdf} frameborder="0" {title}></iframe>
 	</Dialog>
 </Backdrop>
 

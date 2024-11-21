@@ -1,12 +1,18 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import InputBasic from './InputBasic.svelte';
 
-	export let value: string = '';
-	export let editValue: string | null | undefined = null;
-	export let placeholder: string = '';
+	interface Props {
+		value?: string;
+		editValue?: string | null | undefined;
+		placeholder?: string;
+	}
 
-	let fieldValue: string = '';
-	let isFocus: boolean = false;
+	let { value = $bindable(''), editValue = null, placeholder = '' }: Props = $props();
+
+	let fieldValue: string = $state('');
+	let isFocus: boolean = $state(false);
 	let isNegative: boolean = false;
 
 	const getFieldvalue = (value: string) => {
@@ -59,10 +65,18 @@
 		return value.replace(/[^(\-\\\d)]/g, '');
 	};
 
-	$: fieldValue = isFocus ? fieldValue : `(${getFieldvalue(editValue ?? fieldValue)})`;
-	$: fieldValue = fieldValue == '()' ? '' : fieldValue;
-	$: value = getFieldvalue(fieldValue ?? value);
-	$: setPlusMinus(value);
+	run(() => {
+		fieldValue = isFocus ? fieldValue : `(${getFieldvalue(editValue ?? fieldValue)})`;
+	});
+	run(() => {
+		fieldValue = fieldValue == '()' ? '' : fieldValue;
+	});
+	run(() => {
+		value = getFieldvalue(fieldValue ?? value);
+	});
+	run(() => {
+		setPlusMinus(value);
+	});
 </script>
 
 <div class="input-customize">

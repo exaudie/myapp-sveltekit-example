@@ -1,5 +1,10 @@
 <script lang="ts">
 	import { createEventDispatcher } from 'svelte';
+	interface Props {
+		children?: import('svelte').Snippet;
+	}
+
+	let { children }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -21,7 +26,7 @@
 </script>
 
 <div use:clickOutside>
-	<slot />
+	{@render children?.()}
 </div>
 
 <style>

@@ -7,7 +7,11 @@
 	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
 	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
 
-	export let data: PersonalInfo;
+	interface Props {
+		data: PersonalInfo;
+	}
+
+	let { data }: Props = $props();
 </script>
 
 <HeaderAction title="Personal Info" titleSize="1.2em" />

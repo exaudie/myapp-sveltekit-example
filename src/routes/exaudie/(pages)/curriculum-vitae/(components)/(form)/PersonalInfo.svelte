@@ -10,7 +10,11 @@
 	import TextArea from '$lib/components/input/TextAreaBasic.svelte';
 	import SvelteIcon from '$lib/images/svelte-logo.svg';
 
-	export let scheme: PersonalInfoScheme;
+	interface Props {
+		scheme: PersonalInfoScheme;
+	}
+
+	let { scheme = $bindable() }: Props = $props();
 </script>
 
 <HeaderExpand title="Personal Info" titleSize="1.2em" titleColor="--text-primary">

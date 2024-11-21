@@ -1,6 +1,11 @@
 <script lang="ts">
-	export let title: string = '';
-	export let subtitle: string = '';
+	interface Props {
+		title?: string;
+		subtitle?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let { title = '', subtitle = '', children }: Props = $props();
 </script>
 
 <main>
@@ -9,7 +14,7 @@
 		<p>{subtitle}</p>
 	</div>
 
-	<div class="right-content"><slot /></div>
+	<div class="right-content">{@render children?.()}</div>
 </main>
 
 <style lang="less">

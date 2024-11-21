@@ -8,14 +8,14 @@
 	import Timer from '../../../../lib/components/timer/Timer.svelte';
 	import TimerHelper from '$lib/components/timer/TimerHelper';
 
-	let confirmOtpSubmit: HTMLFormElement;
-	let isErrorOtp: boolean = false;
-	let isLoading: boolean = false;
-	let isResend: boolean = false;
+	let confirmOtpSubmit: HTMLFormElement = $state();
+	let isErrorOtp: boolean = $state(false);
+	let isLoading: boolean = $state(false);
+	let isResend: boolean = $state(false);
 	let otpValue: string[] = [];
 	let contentConfirm: ContentConfirmType;
 
-	let timerHelper = new TimerHelper().setDuration({ second: 10 }).run();
+	let timerHelper = $state(new TimerHelper().setDuration({ second: 10 }).run());
 	timerHelper.onFinish = () => (isResend = true);
 
 	const confirmOtpEnhance: SubmitFunction = ({ formData }) => {
@@ -56,7 +56,7 @@
 	action="?/confirmOtp"
 	use:enhance={confirmOtpEnhance}
 	hidden={true}
-/>
+></form>
 
 <LoadingDialog isShow={isLoading} />
 
@@ -66,7 +66,7 @@
 	<OtpPin isError={isErrorOtp} on:Input={(evn) => onConfirmOtp(evn)} />
 
 	<div class="resend-timer">
-		<button type="button" class:resend={isResend} on:click={() => (isResend ? onResend() : null)}>
+		<button type="button" class:resend={isResend} onclick={() => (isResend ? onResend() : null)}>
 			Resend Code
 		</button>
 

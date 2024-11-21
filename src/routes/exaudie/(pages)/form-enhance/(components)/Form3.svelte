@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import type { ContentConfirmType } from '$lib/types/ ContentConfirmType';
 	import type { SubmitFunction } from '../$types';
 	import {
@@ -36,13 +38,17 @@
 	import LoadingDialog from '$lib/components/loading/LoadingDialog.svelte';
 	import SelectCust from '$lib/components/select/SelectCust.svelte';
 
-	export let data: DataType | undefined;
+	interface Props {
+		data: DataType | undefined;
+	}
 
-	let formScheme: FormSchemeType = setFormScheme({ data });
-	let saveDataSubmit: HTMLFormElement;
-	let isLoading: boolean = false;
-	let isShowConfirmDialog: boolean = false;
-	let contentConfirm: ContentConfirmType;
+	let { data }: Props = $props();
+
+	let formScheme: FormSchemeType = $state(setFormScheme({ data }));
+	let saveDataSubmit: HTMLFormElement = $state();
+	let isLoading: boolean = $state(false);
+	let isShowConfirmDialog: boolean = $state(false);
+	let contentConfirm: ContentConfirmType = $state();
 
 	const toogleConfirmDialog = () => (isShowConfirmDialog = !isShowConfirmDialog);
 
@@ -102,7 +108,9 @@
 		}
 	};
 
-	$: formScheme.age.value = setAge({ dayOfBirth: formScheme.dayOfBirth.value });
+	run(() => {
+		formScheme.age.value = setAge({ dayOfBirth: formScheme.dayOfBirth.value });
+	});
 </script>
 
 <form
@@ -111,7 +119,7 @@
 	action="?/saveData"
 	use:enhance={saveDataEnhance}
 	hidden={true}
-/>
+></form>
 
 <LoadingDialog isShow={isLoading} />
 

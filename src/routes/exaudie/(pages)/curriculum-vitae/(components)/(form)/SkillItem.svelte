@@ -8,7 +8,11 @@
 	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
 	import InputNumber from '$lib/components/input/InputNumber.svelte';
 
-	export let scheme: SkillsScheme;
+	interface Props {
+		scheme: SkillsScheme;
+	}
+
+	let { scheme = $bindable() }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 

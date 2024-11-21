@@ -10,8 +10,8 @@
 	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutThreeColumn.svelte';
 	import InputBasic from '$lib/components/input/InputBasic.svelte';
 
-	let inputValue = { store: '', derived: '', localStorage: '', sessionStorage: '' };
-	let resultValue = { store: '', derived: '', localStorage: '', sessionStorage: '' };
+	let inputValue = $state({ store: '', derived: '', localStorage: '', sessionStorage: '' });
+	let resultValue = $state({ store: '', derived: '', localStorage: '', sessionStorage: '' });
 
 	/**
 	 * Svelte Store basic

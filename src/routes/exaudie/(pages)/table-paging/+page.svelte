@@ -26,9 +26,9 @@
 		{ label: 'NavPaging2', value: 4 }
 	];
 
-	let navHelper = new NavButtonHelper().setItems({
+	let navHelper = $state(new NavButtonHelper().setItems({
 		navItems: tabItems as NavButtonType[]
-	});
+	}));
 </script>
 
 <NavButton bind:navHelper isFitLabel={true} gap="1em" />

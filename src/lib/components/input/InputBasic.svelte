@@ -2,20 +2,39 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import { createEventDispatcher } from 'svelte';
 
-	export let type: HTMLInputElement['type'] = 'text';
-	export let id: string = '';
-	export let name: string = '';
-	export let placeholder: string = '';
-	export let autocomplete: string = 'off';
-	export let value: string;
-	export let valueAlign: 'start' | 'end' | 'center' = 'start';
-	export let required: boolean = false;
-	export let disabled: boolean = false;
-	export let readonly: boolean = false;
-	export let maxlength: HTMLInputAttributes['maxlength'] = null;
-	export let max: HTMLInputAttributes['max'] = null;
-	export let min: HTMLInputAttributes['min'] = null;
-	export let isError: boolean = false;
+	interface Props {
+		type?: HTMLInputElement['type'];
+		id?: string;
+		name?: string;
+		placeholder?: string;
+		autocomplete?: string;
+		value: string;
+		valueAlign?: 'start' | 'end' | 'center';
+		required?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		maxlength?: HTMLInputAttributes['maxlength'];
+		max?: HTMLInputAttributes['max'];
+		min?: HTMLInputAttributes['min'];
+		isError?: boolean;
+	}
+
+	let {
+		type = 'text',
+		id = '',
+		name = '',
+		placeholder = '',
+		autocomplete = 'off',
+		value = $bindable(),
+		valueAlign = 'start',
+		required = false,
+		disabled = false,
+		readonly = false,
+		maxlength = null,
+		max = null,
+		min = null,
+		isError = false
+	}: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -45,10 +64,10 @@
 	class="customize"
 	class:error-border={isError}
 	style="--value-align:{valueAlign};"
-	on:input={onInput}
-	on:focus={onFocus}
-	on:blur={onBlur}
-	on:keypress={onKeypress}
+	oninput={onInput}
+	onfocus={onFocus}
+	onblur={onBlur}
+	onkeypress={onKeypress}
 />
 
 <style lang="less">

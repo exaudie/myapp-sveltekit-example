@@ -1,10 +1,23 @@
 <script lang="ts">
-	export let label: string;
-	export let labelColor: string = 'var(--text-secondary)';
-	export let labelAlign: 'start' | 'end' | 'center' = 'start';
-	export let labelSize: string = '1em';
-	export let forId: string | null = null;
-	export let isBold: boolean = false;
+	interface Props {
+		label: string;
+		labelColor?: string;
+		labelAlign?: 'start' | 'end' | 'center';
+		labelSize?: string;
+		forId?: string | null;
+		isBold?: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		label,
+		labelColor = 'var(--text-secondary)',
+		labelAlign = 'start',
+		labelSize = '1em',
+		forId = null,
+		isBold = false,
+		children
+	}: Props = $props();
 </script>
 
 <section>
@@ -19,7 +32,7 @@
 	>
 		{label}
 	</label>
-	<slot />
+	{@render children?.()}
 </section>
 
 <style>

@@ -9,8 +9,12 @@
 	import TextArea from '$lib/components/input/TextAreaBasic.svelte';
 	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
 
-	export let indexScheme: number;
-	export let scheme: ExperienceScheme;
+	interface Props {
+		indexScheme: number;
+		scheme: ExperienceScheme;
+	}
+
+	let { indexScheme, scheme = $bindable() }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -49,7 +53,7 @@
 			<InputDate placeholder="Enter First Name" bind:value={scheme.endDate.value} />
 		</LabelTop>
 
-		<div class="space" />
+		<div class="space"></div>
 
 		<div>
 			<input id="isWorkHere" type="checkbox" bind:checked={scheme.isWorkHere.checked} />

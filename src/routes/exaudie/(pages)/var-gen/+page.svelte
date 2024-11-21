@@ -2,7 +2,7 @@
 	import LabelTop from '$lib/components/LabelTop.svelte';
 	import Select from '$lib/components/select/Select.svelte';
 
-	let sourceTypeSelected: string;
+	let sourceTypeSelected: string = $state();
 
 	const optsSource: { [key: number]: string } = {
 		1: 'Label',

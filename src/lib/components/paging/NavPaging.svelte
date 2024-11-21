@@ -3,8 +3,12 @@
 	import { createEventDispatcher } from 'svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 
-	export let navHelper: NavPagingHelper;
-	export let colorActive: string = 'var(--color-primary)';
+	interface Props {
+		navHelper: NavPagingHelper;
+		colorActive?: string;
+	}
+
+	let { navHelper = $bindable(), colorActive = 'var(--color-primary)' }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -42,7 +46,7 @@
 <nav class="pagination" style="--color-active:{colorActive};">
 	<ShowHidden isShow={navHelper.isToEnd}>
 		<button
-			on:click={onToFirst}
+			onclick={onToFirst}
 			type="button"
 			disabled={!navHelper.isToFirst}
 			class="page-item sides"
@@ -51,14 +55,14 @@
 		</button>
 	</ShowHidden>
 
-	<button on:click={onPrev} type="button" disabled={!navHelper.isToFirst} class="page-item sides">
+	<button onclick={onPrev} type="button" disabled={!navHelper.isToFirst} class="page-item sides">
 		&lt;
 	</button>
 
 	{#each navHelper.getNavItems as page}
 		<ShowHidden isShow={page > 0}>
 			<button
-				on:click={() => onSelectPage(page)}
+				onclick={() => onSelectPage(page)}
 				type="button"
 				class="page-item"
 				class:active={page === navHelper.getCurrentPage}
@@ -72,13 +76,13 @@
 		</ShowHidden>
 	{/each}
 
-	<button on:click={onNext} type="button" disabled={!navHelper.isToLast} class="page-item sides">
+	<button onclick={onNext} type="button" disabled={!navHelper.isToLast} class="page-item sides">
 		&gt;
 	</button>
 
 	<ShowHidden isShow={navHelper.isToEnd}>
 		<button
-			on:click={onToLast}
+			onclick={onToLast}
 			type="button"
 			disabled={!navHelper.isToLast}
 			class="page-item sides"

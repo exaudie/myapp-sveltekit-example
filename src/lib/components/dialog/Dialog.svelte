@@ -1,9 +1,14 @@
 <script lang="ts">
-	export let isShow: boolean;
+	interface Props {
+		isShow: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let { isShow, children }: Props = $props();
 </script>
 
 <dialog open={isShow}>
-	<slot />
+	{@render children?.()}
 </dialog>
 
 <style lang="less">

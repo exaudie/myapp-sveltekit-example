@@ -5,11 +5,16 @@
 	import NavToBack from '$lib/components/NavToBack.svelte';
 	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
 	import Card from '$lib/components/card/Card.svelte';
+	interface Props {
+		children?: import('svelte').Snippet;
+	}
 
-	let innerWidth: number;
-	let outerWidth: number;
-	let innerHeight: number;
-	let outerHeight: number;
+	let { children }: Props = $props();
+
+	let innerWidth: number = $state();
+	let outerWidth: number = $state();
+	let innerHeight: number = $state();
+	let outerHeight: number = $state();
 </script>
 
 <svelte:window bind:innerWidth bind:outerWidth bind:innerHeight bind:outerHeight />
@@ -20,7 +25,7 @@
 
 <Card>
 	<main id="main_content">
-		<slot />
+		{@render children?.()}
 	</main>
 
 	<div class="info-screen">

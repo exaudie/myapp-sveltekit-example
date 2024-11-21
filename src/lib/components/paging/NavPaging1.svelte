@@ -1,13 +1,25 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import ShowHidden from '$lib/components/ShowHidden.svelte';
 
-	export let currentPage: number = 1;
-	export let dataList: number[] = [];
-	export let lengthNavigate: number = 5;
-	export let itemsPerPage: number = 5;
-	export let totalPage: number = 1;
+	interface Props {
+		currentPage?: number;
+		dataList?: number[];
+		lengthNavigate?: number;
+		itemsPerPage?: number;
+		totalPage?: number;
+	}
 
-	let navList: number[] = [];
+	let {
+		currentPage = $bindable(1),
+		dataList = [],
+		lengthNavigate = 5,
+		itemsPerPage = 5,
+		totalPage = 1
+	}: Props = $props();
+
+	let navList: number[] = $state([]);
 
 	const startPage: number = 1;
 	const dataListPages = Math.ceil(dataList.length / itemsPerPage);
@@ -60,23 +72,25 @@
 		if (isToLast) currentPage += 1;
 	};
 
-	$: isToFirst = currentPage > 1;
-	$: isToLast = currentPage < endPage;
-	$: navList = generateNav({ page: currentPage });
+	let isToFirst = $derived(currentPage > 1);
+	let isToLast = $derived(currentPage < endPage);
+	run(() => {
+		navList = generateNav({ page: currentPage });
+	});
 </script>
 
 <nav class="pagination">
-	<button on:click={onToFirst} type="button" disabled={!isToFirst} class="page-item sides">
+	<button onclick={onToFirst} type="button" disabled={!isToFirst} class="page-item sides">
 		&lt;&lt;
 	</button>
-	<button on:click={onPrev} type="button" disabled={!isToFirst} class="page-item sides">
+	<button onclick={onPrev} type="button" disabled={!isToFirst} class="page-item sides">
 		&lt;
 	</button>
 
 	{#each navList as page}
 		<ShowHidden isShow={page > 0}>
 			<button
-				on:click={() => onSelectPage(page)}
+				onclick={() => onSelectPage(page)}
 				type="button"
 				class="page-item"
 				class:active={page === currentPage}
@@ -90,10 +104,10 @@
 		</ShowHidden>
 	{/each}
 
-	<button on:click={onNext} type="button" disabled={!isToLast} class="page-item sides">
+	<button onclick={onNext} type="button" disabled={!isToLast} class="page-item sides">
 		&gt;
 	</button>
-	<button on:click={onToLast} type="button" disabled={!isToLast} class="page-item sides">
+	<button onclick={onToLast} type="button" disabled={!isToLast} class="page-item sides">
 		&gt;&gt;
 	</button>
 </nav>

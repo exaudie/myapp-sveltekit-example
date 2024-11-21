@@ -2,8 +2,12 @@
 	import type NavPagingHelper from '$lib/components/paging/NavPagingHelper';
 	import NavPaging from './NavPaging.svelte';
 
-	export let navHelper: NavPagingHelper;
-	export let colorActive: string = 'var(--color-primary)';
+	interface Props {
+		navHelper: NavPagingHelper;
+		colorActive?: string;
+	}
+
+	let { navHelper = $bindable(), colorActive = 'var(--color-primary)' }: Props = $props();
 </script>
 
 <div class="nav-paging">

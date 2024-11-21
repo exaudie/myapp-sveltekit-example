@@ -20,14 +20,18 @@
 	import Skills from './Skills.svelte';
 	import SocialMedia from './SocialMedia.svelte';
 
-	export let isEdit: boolean;
+	interface Props {
+		isEdit: boolean;
+	}
 
-	let cvData: CurrculumVitae = initCvData;
-	let generatePdfForm: HTMLFormElement;
-	let sourcePdf: string = '';
-	let isLoading: boolean = true;
+	let { isEdit = $bindable() }: Props = $props();
+
+	let cvData: CurrculumVitae = $state(initCvData);
+	let generatePdfForm: HTMLFormElement = $state();
+	let sourcePdf: string = $state('');
+	let isLoading: boolean = $state(true);
 	let isDownload: boolean = false;
-	let isShowPdfDialog: boolean = false;
+	let isShowPdfDialog: boolean = $state(false);
 
 	const personName: string[] = [
 		'exaudiecv',
@@ -114,7 +118,7 @@
 	method="post"
 	action="?/generatePdf"
 	use:enhance={generatePdfEnhance}
-/>
+></form>
 
 <SelfPhoto photo={cvData.personalInfo.photo} />
 

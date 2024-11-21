@@ -1,13 +1,18 @@
 <script lang="ts">
-	export let gap: string = '1em';
-	export let padding: string = '0';
+	interface Props {
+		gap?: string;
+		padding?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let { gap = '1em', padding = '0', children }: Props = $props();
 </script>
 
 <main
 	style="--gap:{gap};
 				--padding:{padding};"
 >
-	<slot />
+	{@render children?.()}
 </main>
 
 <style>

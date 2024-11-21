@@ -3,7 +3,7 @@
 	import MainForm from './(components)/(form)/MainForm.svelte';
 	import MainView from './(components)/(view)/MainView.svelte';
 
-	let isEdit: boolean = false;
+	let isEdit: boolean = $state(false);
 </script>
 
 <ShowHidden isShow={isEdit}>

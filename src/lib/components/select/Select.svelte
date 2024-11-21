@@ -1,9 +1,21 @@
 <script lang="ts">
-	export let id: string = '';
-	export let name: string = '';
-	export let placeholder: string = '';
-	export let value: string = '';
-	export let isError: boolean = false;
+	interface Props {
+		id?: string;
+		name?: string;
+		placeholder?: string;
+		value?: string;
+		isError?: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		id = '',
+		name = '',
+		placeholder = '',
+		value = $bindable(''),
+		isError = false,
+		children
+	}: Props = $props();
 </script>
 
 <select
@@ -15,7 +27,7 @@
 	class:text-empty={value == ''}
 >
 	<option value="" disabled={true} selected={true} hidden={true}>{placeholder}</option>
-	<slot />
+	{@render children?.()}
 </select>
 
 <style>

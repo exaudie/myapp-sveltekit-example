@@ -8,12 +8,16 @@
 	import DialogConfirm from '$lib/components/dialog/DialogConfirm.svelte';
 	import DialogUploadFile from '$lib/components/dialog/DialogUploadFile.svelte';
 
-	export let photo: InputFieldScheme;
+	interface Props {
+		photo: InputFieldScheme;
+	}
 
-	let isShowMenu: boolean = false;
-	let isShowCamera: boolean = false;
-	let isShowUpload: boolean = false;
-	let isShowDeleteConfirm: boolean = false;
+	let { photo = $bindable() }: Props = $props();
+
+	let isShowMenu: boolean = $state(false);
+	let isShowCamera: boolean = $state(false);
+	let isShowUpload: boolean = $state(false);
+	let isShowDeleteConfirm: boolean = $state(false);
 
 	const menuList = ['Capture', 'Upload File', 'Remove'];
 
@@ -59,7 +63,7 @@
 	<img
 		src={isEmptyTo(photo.value, { defValue: PersonIcon })}
 		alt="avatar"
-		on:error={() => (photo.value = PersonIcon)}
+		onerror={() => (photo.value = PersonIcon)}
 	/>
 
 	<div>

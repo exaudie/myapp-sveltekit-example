@@ -6,9 +6,19 @@
 	import SuccessIcon from '../icon-svelte/SuccessIcon.svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 
-	export let type: 'error' | 'success' | 'info' = 'info';
-	export let dismissible: boolean = true;
-	export let message: string = 'Enter a message';
+	interface Props {
+		type?: 'error' | 'success' | 'info';
+		dismissible?: boolean;
+		message?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		type = 'info',
+		dismissible = true,
+		message = 'Enter a message',
+		children
+	}: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -29,11 +39,11 @@
 	</ShowHidden>
 
 	<p class="message">
-		<slot>{message}</slot>
+		{#if children}{@render children()}{:else}{message}{/if}
 	</p>
 
 	<ShowHidden isShow={dismissible}>
-		<button class="close" on:click={onDismiss}>
+		<button class="close" onclick={onDismiss}>
 			<CloseIcon width="0.8em" />
 		</button>
 	</ShowHidden>

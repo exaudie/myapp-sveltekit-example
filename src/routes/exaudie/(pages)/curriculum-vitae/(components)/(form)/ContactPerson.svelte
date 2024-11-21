@@ -6,7 +6,11 @@
 	import InputBasic from '$lib/components/input/InputBasic.svelte';
 	import PrefixField from '$lib/components/input/PrefixField.svelte';
 
-	export let scheme: ContactPersonScheme;
+	interface Props {
+		scheme: ContactPersonScheme;
+	}
+
+	let { scheme = $bindable() }: Props = $props();
 </script>
 
 <HeaderExpand title="Contact Person" titleSize="1.2em" titleColor="--text-primary">

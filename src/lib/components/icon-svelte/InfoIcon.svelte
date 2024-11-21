@@ -1,5 +1,9 @@
 <script lang="ts">
-	export let width: string = '1em';
+	interface Props {
+		width?: string;
+	}
+
+	let { width = '1em' }: Props = $props();
 </script>
 
 <svg

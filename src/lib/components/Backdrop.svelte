@@ -3,9 +3,19 @@
 	import { onDestroy, onMount } from 'svelte';
 	import CloseIcon from '$lib/images/icon/close_icon.svg';
 
-	export let isShow: boolean;
-	export let withClose: boolean = false;
-	export let withCloseEsc: boolean = false;
+	interface Props {
+		isShow: boolean;
+		withClose?: boolean;
+		withCloseEsc?: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		isShow = $bindable(),
+		withClose = false,
+		withCloseEsc = false,
+		children
+	}: Props = $props();
 
 	const onClose = () => (isShow = false);
 
@@ -19,12 +29,12 @@
 	onDestroy(() => unLockScroll());
 </script>
 
-<svelte:window on:keydown={onKeypress} />
+<svelte:window onkeydown={onKeypress} />
 <main class="backdrop" class:visible={isShow}>
-	<button class="close" class:visible={withClose} on:click={onClose}>
+	<button class="close" class:visible={withClose} onclick={onClose}>
 		<img src={CloseIcon} alt="close" />
 	</button>
-	<slot />
+	{@render children?.()}
 </main>
 
 <style lang="less">

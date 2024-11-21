@@ -24,14 +24,14 @@
 		{ label: 'Disabled', value: NavValue.Disabled, enabled: false }
 	];
 
-	let navHelper = NavButtonHelper.getInstance();
+	let navHelper = $state(NavButtonHelper.getInstance());
 	navHelper.setItems({
 		navItems: tabItems as NavButtonType[]
 	});
 
 	const onNavClick = (val: CustomEvent) => (tabHelper.setActive = val.detail.value);
 
-	let tabHelper = TabBarHelper.getInstance();
+	let tabHelper = $state(TabBarHelper.getInstance());
 	tabHelper.setItems({
 		navItems: tabItems as TabItem[]
 	});

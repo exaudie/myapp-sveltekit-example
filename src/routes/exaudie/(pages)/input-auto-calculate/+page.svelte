@@ -4,9 +4,9 @@
 	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutThreeColumn.svelte';
 	import InputNegativeDisplay from '$lib/components/input/InputNegativeDisplay.svelte';
 
-	let value1: string = '';
-	let sum1: string = '';
-	let sum2: string = '';
+	let value1: string = $state('');
+	let sum1: string = $state('');
+	let sum2: string = $state('');
 </script>
 
 <GridLayoutThreeColumn>

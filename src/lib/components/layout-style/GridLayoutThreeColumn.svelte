@@ -1,9 +1,14 @@
 <script lang="ts">
-	export let gap: string = '1em';
+	interface Props {
+		gap?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let { gap = '1em', children }: Props = $props();
 </script>
 
 <main style="--gap:{gap};">
-	<slot />
+	{@render children?.()}
 </main>
 
 <style>
