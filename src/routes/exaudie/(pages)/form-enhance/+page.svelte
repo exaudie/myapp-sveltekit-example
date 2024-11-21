@@ -7,9 +7,13 @@
 	import Form2 from './(components)/Form2.svelte';
 	import Form3 from './(components)/Form3.svelte';
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
 
-	let navHelper: TabBarHelper = new TabBarHelper();
+	let { data }: Props = $props();
+
+	let navHelper: TabBarHelper = $state(new TabBarHelper());
 	navHelper.setItems({
 		navItems: [
 			{ label: 'Form Basic', value: 1 },

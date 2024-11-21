@@ -7,7 +7,11 @@
 	import InputBasic from '$lib/components/input/InputBasic.svelte';
 	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
 
-	export let scheme: SocialMediaScheme;
+	interface Props {
+		scheme: SocialMediaScheme;
+	}
+
+	let { scheme = $bindable() }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 

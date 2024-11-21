@@ -1,7 +1,11 @@
 <script lang="ts">
 	import { createEventDispatcher } from 'svelte';
 
-	export let imageSrc: string;
+	interface Props {
+		imageSrc: string;
+	}
+
+	let { imageSrc = $bindable() }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -14,9 +18,9 @@
 	<img src={imageSrc} alt="preview" />
 
 	<div class="footer-preview">
-		<button class="take-again-btn" on:click={onTakeItAgain}>Take it again</button>
+		<button class="take-again-btn" onclick={onTakeItAgain}>Take it again</button>
 
-		<button class="save-btn" on:click={onSave}>Save</button>
+		<button class="save-btn" onclick={onSave}>Save</button>
 	</div>
 </section>
 

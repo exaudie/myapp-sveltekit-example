@@ -2,17 +2,33 @@
 	import { createEventDispatcher } from 'svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 
-	export let id: string = '';
-	export let name: string = '';
-	export let placeholder: string = '';
-	export let value: string = '';
-	export let valueAlign: 'start' | 'end' | 'center' = 'start';
-	export let required: boolean = false;
-	export let disabled: boolean = false;
-	export let readonly: boolean = false;
-	export let isError: boolean = false;
+	interface Props {
+		id?: string;
+		name?: string;
+		placeholder?: string;
+		value?: string;
+		valueAlign?: 'start' | 'end' | 'center';
+		required?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		isError?: boolean;
+		children?: import('svelte').Snippet;
+	}
 
-	let isPlaceholder: boolean = true;
+	let {
+		id = '',
+		name = '',
+		placeholder = '',
+		value = $bindable(''),
+		valueAlign = 'start',
+		required = false,
+		disabled = false,
+		readonly = false,
+		isError = false,
+		children
+	}: Props = $props();
+
+	let isPlaceholder: boolean = $state(true);
 
 	const dispatch = createEventDispatcher();
 
@@ -36,14 +52,14 @@
 	class:error-border={isError}
 	class:empty-value={value === ''}
 	style="--value-align:{valueAlign};"
-	on:change={onChange}
-	on:focus={onFocus}
+	onchange={onChange}
+	onfocus={onFocus}
 >
 	<ShowHidden isShow={isPlaceholder}>
 		<option value="" disabled={true} selected={true} hidden={true}>{placeholder}</option>
 	</ShowHidden>
 
-	<slot />
+	{@render children?.()}
 </select>
 
 <style lang="less">

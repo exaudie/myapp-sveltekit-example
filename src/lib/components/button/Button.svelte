@@ -2,10 +2,21 @@
 	import type { ThemeButton, ThemeButtonType } from '$lib/types/ThemeButtonType';
 	import { createEventDispatcher } from 'svelte';
 
-	export let type: HTMLButtonElement['type'] = 'button';
-	export let label: string = 'button';
-	export let isOutline: boolean = false;
-	export let theme: ThemeButtonType = 'primary';
+	interface Props {
+		type?: HTMLButtonElement['type'];
+		label?: string;
+		isOutline?: boolean;
+		theme?: ThemeButtonType;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		type = 'button',
+		label = 'button',
+		isOutline = false,
+		theme = 'primary',
+		children
+	}: Props = $props();
 
 	let dispatch = createEventDispatcher();
 
@@ -61,9 +72,9 @@
 	      --border-color-hover:{themes[theme].borderColorHov};
 				--bg-color-active:{themes[theme].bgColorAct};
 	      --border-color-active:{themes[theme].borderColorAct};"
-	on:click={onClick}
+	onclick={onClick}
 >
-	<slot>{label}</slot>
+	{#if children}{@render children()}{:else}{label}{/if}
 </button>
 
 <style lang="less">

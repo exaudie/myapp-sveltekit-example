@@ -2,8 +2,13 @@
 	import type TabBarHelper from '$lib/components/tabs/TabBarHelper';
 	import { createEventDispatcher } from 'svelte';
 
-	export let navHelper: TabBarHelper;
-	export let isAutoNav: boolean = true;
+	interface Props {
+		navHelper: TabBarHelper;
+		isAutoNav?: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let { navHelper = $bindable(), isAutoNav = true, children }: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -21,7 +26,7 @@
 			<button
 				class:disabled={!isEnabled}
 				class:item-selected={item.value == navHelper.getActive}
-				on:click={() => (isEnabled ? onTabClick(item.value) : null)}
+				onclick={() => (isEnabled ? onTabClick(item.value) : null)}
 			>
 				{item.label}
 			</button>
@@ -29,7 +34,7 @@
 	</div>
 
 	<div class="tab-page">
-		<slot />
+		{@render children?.()}
 	</div>
 </div>
 

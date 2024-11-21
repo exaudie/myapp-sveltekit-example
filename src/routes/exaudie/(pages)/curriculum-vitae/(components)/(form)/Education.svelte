@@ -5,7 +5,11 @@
 	import AddIcon from '$lib/images/icon/add_icon.svg';
 	import EducationItem from './EducationItem.svelte';
 
-	export let schemes: EducationScheme[];
+	interface Props {
+		schemes: EducationScheme[];
+	}
+
+	let { schemes = $bindable() }: Props = $props();
 
 	const initEducation = (): EducationScheme => ({
 		schoolName: { value: '' },

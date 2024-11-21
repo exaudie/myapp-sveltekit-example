@@ -19,14 +19,14 @@
 		return { id: page, name: `page ${page}` };
 	});
 
-	let pagingHelper1 = new NavPagingHelper()
+	let pagingHelper1 = $state(new NavPagingHelper()
 		.setDataList({ dataList })
 		.setLengthNavigate(7)
 		.withToEnd()
-		.buildNavPage();
+		.buildNavPage());
 
-	let pagingHelper2 = new NavPagingHelper().setTotalPage(14).setLengthNavigate(7).buildNavPage();
-	let pagingHelper3 = new NavPagingHelper().setTotalPage(14).setLengthNavigate(5).buildNavPage();
+	let pagingHelper2 = $state(new NavPagingHelper().setTotalPage(14).setLengthNavigate(7).buildNavPage());
+	let pagingHelper3 = $state(new NavPagingHelper().setTotalPage(14).setLengthNavigate(5).buildNavPage());
 
 	let tabItems = [
 		{ label: 'Nav 1', value: 1 },
@@ -35,28 +35,28 @@
 		{ label: 'Nav 4', value: 4, enabled: false }
 	];
 
-	let navHelper1 = new NavButtonHelper().setItems({
+	let navHelper1 = $state(new NavButtonHelper().setItems({
 		navItems: tabItems as NavButtonType[]
-	});
+	}));
 
-	let navHelper2 = new NavButtonHelper().setItems({
+	let navHelper2 = $state(new NavButtonHelper().setItems({
 		navItems: tabItems as NavButtonType[]
-	});
+	}));
 
-	let navResonance1 = new NavButtonHelper().setItems({
+	let navResonance1 = $state(new NavButtonHelper().setItems({
 		navItems: tabItems as NavButtonType[]
-	});
+	}));
 
-	let navResonance2 = new NavButtonHelper().setItems({
+	let navResonance2 = $state(new NavButtonHelper().setItems({
 		navItems: [
 			{ label: 'Nav 1', value: 1 },
 			{ label: 'Nav 2', value: 2 }
 		]
-	});
+	}));
 
-	let tabHelper = new TabBarHelper().setItems({
+	let tabHelper = $state(new TabBarHelper().setItems({
 		navItems: tabItems as TabItem[]
-	});
+	}));
 </script>
 
 <LabelTop label="Paging Navigation" />

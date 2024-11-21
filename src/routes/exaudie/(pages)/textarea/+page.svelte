@@ -5,7 +5,7 @@
 	import TextAreaCust from '$lib/components/input/TextAreaCust.svelte';
 	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
 
-	let value = '';
+	let value = $state('');
 </script>
 
 <GridLayoutTwoColumn>

@@ -15,3 +15,20 @@ export const lockScroll = () => {
 };
 
 export const unLockScroll = () => (window.onscroll = null);
+
+export const toTopScroll = (scrollPoint: number) =>
+	window.scroll({
+		top: scrollPoint,
+		behavior: 'smooth'
+	});
+
+export const scrollIntoView = (fieldName: string) => {
+	const elmId = `#${fieldName}`;
+	const elm = document.querySelector(elmId);
+
+	if (!elm) return;
+
+	const gaint: number = 0;
+	const y = elm.getBoundingClientRect().top - gaint + window.scrollY;
+	toTopScroll(y);
+};

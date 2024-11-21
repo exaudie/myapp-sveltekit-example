@@ -3,10 +3,21 @@
 	import ArrowBottomIcon from '../images/icon/arrow_bottom.svg';
 	import ShowHidden from './ShowHidden.svelte';
 
-	export let title: string;
-	export let titleSize: string = '1em';
-	export let titleColor: string = 'var(--text-primary)';
-	export let isExpand: boolean = false;
+	interface Props {
+		title: string;
+		titleSize?: string;
+		titleColor?: string;
+		isExpand?: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		title,
+		titleSize = '1em',
+		titleColor = 'var(--text-primary)',
+		isExpand = $bindable(false),
+		children
+	}: Props = $props();
 
 	const onExpand = () => (isExpand = !isExpand);
 </script>
@@ -17,14 +28,14 @@
 			{title}
 		</h3>
 
-		<button on:click={onExpand}>
+		<button onclick={onExpand}>
 			<img src={ArrowBottomIcon} class:to-down={!isExpand} class:to-up={isExpand} alt="expand" />
 		</button>
 	</section>
 
 	<ShowHidden isShow={isExpand}>
 		<div transition:slide|global>
-			<slot />
+			{@render children?.()}
 		</div>
 	</ShowHidden>
 </div>

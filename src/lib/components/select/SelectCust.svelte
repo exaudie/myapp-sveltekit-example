@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import type { OptionsItemType } from '$lib/types/OptionsItemType';
 	import type { ValidateType } from '$lib/types/ValidateType';
 	import { createEventDispatcher, onMount } from 'svelte';
@@ -6,22 +8,41 @@
 	import SelectBasic from './SelectBasic.svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 
-	export let id: string = '';
-	export let name: string = '';
-	export let placeholder: string = '';
-	export let value: string = '';
-	export let valueAlign: 'start' | 'end' | 'center' = 'start';
-	export let required: boolean = false;
-	export let disabled: boolean = false;
-	export let readonly: boolean = false;
-	export let options: OptionsItemType[] | String[] = [];
-	export let emptyOptions: string = '';
-	export let isErrorReactive: boolean = false;
-	export let isError: boolean = false;
-	export let errorMessage: string = '';
-	export let onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' });
+	interface Props {
+		id?: string;
+		name?: string;
+		placeholder?: string;
+		value?: string;
+		valueAlign?: 'start' | 'end' | 'center';
+		required?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		options?: OptionsItemType[] | String[];
+		emptyOptions?: string;
+		isErrorReactive?: boolean;
+		isError?: boolean;
+		errorMessage?: string;
+		onValidate?: any;
+	}
 
-	let optionList: OptionsItemType[] = [];
+	let {
+		id = '',
+		name = '',
+		placeholder = '',
+		value = $bindable(''),
+		valueAlign = 'start',
+		required = false,
+		disabled = false,
+		readonly = false,
+		options = [],
+		emptyOptions = '',
+		isErrorReactive = $bindable(false),
+		isError = $bindable(false),
+		errorMessage = $bindable(''),
+		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+	}: Props = $props();
+
+	let optionList: OptionsItemType[] = $state([]);
 
 	const dispatch = createEventDispatcher();
 
@@ -41,7 +62,9 @@
 		return options as OptionsItemType[];
 	};
 
-	$: if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	run(() => {
+		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	});
 
 	onMount(() => (optionList = setOptionList(options)));
 </script>

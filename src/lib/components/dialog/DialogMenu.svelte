@@ -3,12 +3,17 @@
 	import ShowHidden from '../ShowHidden.svelte';
 	import OutsiteClicker from '../clicker/OutsiteClicker.svelte';
 
-	export let isShow: boolean = false;
-	export let menuList: string[] = [];
+	interface Props {
+		isShow?: boolean;
+		menuList?: string[];
+		children?: import('svelte').Snippet;
+	}
+
+	let { isShow = $bindable(false), menuList = [], children }: Props = $props();
 
 	type FeedBack = { index: number; name: string };
 
-	let triggerHeight: number;
+	let triggerHeight: number = $state();
 
 	const dispatch = createEventDispatcher();
 
@@ -27,7 +32,7 @@
 
 <section>
 	<div bind:offsetHeight={triggerHeight}>
-		<slot />
+		{@render children?.()}
 	</div>
 
 	<div class="content-menu" style="--trigger-height:{triggerHeight}">
@@ -35,7 +40,7 @@
 			<OutsiteClicker on:ClickOutsite={onClickOutsite}>
 				<article>
 					{#each menuList as menu, index}
-						<button on:click={() => onClick({ index, name: menu })}>{menu}</button>
+						<button onclick={() => onClick({ index, name: menu })}>{menu}</button>
 					{/each}
 				</article>
 			</OutsiteClicker>

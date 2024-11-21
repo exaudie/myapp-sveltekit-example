@@ -5,15 +5,31 @@
 	import ShowHidden from '../ShowHidden.svelte';
 	import Dialog from './Dialog.svelte';
 
-	export let isShow: boolean = false;
-	export let withCloseEsc: boolean = false;
-	export let title: string = '';
-	export let titleColor: string = 'var(--text-primary)';
-	export let desc: string = '';
-	export let primaryText: string = '';
-	export let primaryBgColor: string = 'var(--color-primary)';
-	export let secondaryText: string = '';
-	export let secondaryBgColor: string = 'var(--color-secondary)';
+	interface Props {
+		isShow?: boolean;
+		withCloseEsc?: boolean;
+		title?: string;
+		titleColor?: string;
+		desc?: string;
+		primaryText?: string;
+		primaryBgColor?: string;
+		secondaryText?: string;
+		secondaryBgColor?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		isShow = $bindable(false),
+		withCloseEsc = false,
+		title = '',
+		titleColor = 'var(--text-primary)',
+		desc = '',
+		primaryText = '',
+		primaryBgColor = 'var(--color-primary)',
+		secondaryText = '',
+		secondaryBgColor = 'var(--color-secondary)',
+		children
+	}: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -49,7 +65,7 @@
 					<div class="header-title">
 						<h3>{title}</h3>
 
-						<button class="close" on:click={onClose}>
+						<button class="close" onclick={onClose}>
 							<img src={CloseIcon} alt="close" />
 						</button>
 					</div>
@@ -57,17 +73,17 @@
 					<div class="content-dialog">
 						<ShowHidden isShow={desc !== ''}><p>{desc}</p></ShowHidden>
 
-						<slot />
+						{@render children?.()}
 					</div>
 
 					<ShowHidden isShow={primaryText !== '' || secondaryText !== ''}>
 						<div class="footer-btn">
 							<ShowHidden isShow={secondaryText !== ''}>
-								<button on:click={onCancel} class="secondary-btn">{secondaryText}</button>
+								<button onclick={onCancel} class="secondary-btn">{secondaryText}</button>
 							</ShowHidden>
 
 							<ShowHidden isShow={primaryText !== ''}>
-								<button on:click={onConfirm} class="primary-btn">{primaryText}</button>
+								<button onclick={onConfirm} class="primary-btn">{primaryText}</button>
 							</ShowHidden>
 						</div>
 					</ShowHidden>

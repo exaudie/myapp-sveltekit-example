@@ -3,14 +3,27 @@
 	import Clicker from '../clicker/Clicker.svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 
-	export let suffixOpacity: string = '1';
-	export let suffixIcon: string = '';
-	export let suffixText: string = '';
-	export let suffixTextColor: string = '#03213E';
-	export let suffixBold: boolean = true;
-	export let withClick: boolean = false;
+	interface Props {
+		suffixOpacity?: string;
+		suffixIcon?: string;
+		suffixText?: string;
+		suffixTextColor?: string;
+		suffixBold?: boolean;
+		withClick?: boolean;
+		children?: import('svelte').Snippet;
+	}
 
-	let widthSuffix: number;
+	let {
+		suffixOpacity = '1',
+		suffixIcon = '',
+		suffixText = '',
+		suffixTextColor = '#03213E',
+		suffixBold = true,
+		withClick = false,
+		children
+	}: Props = $props();
+
+	let widthSuffix: number = $state();
 
 	const dispatch = createEventDispatcher();
 
@@ -18,7 +31,7 @@
 </script>
 
 <div class="suffix-customize" style="--padding-right:{widthSuffix};">
-	<slot />
+	{@render children?.()}
 
 	<div class="suffix-wrap" style="--suffix-opacity:{suffixOpacity}" bind:offsetWidth={widthSuffix}>
 		<Clicker replaceClick={withClick} on:Click={onClick}>

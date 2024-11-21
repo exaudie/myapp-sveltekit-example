@@ -1,17 +1,29 @@
 <script lang="ts">
 	import ShowHidden from '../ShowHidden.svelte';
 
-	export let prefixOpacity: string = '1';
-	export let prefixIcon: string = '';
-	export let prefixText: string = '';
-	export let prefixTextColor: string = '#03213E';
-	export let prefixBold: boolean = true;
+	interface Props {
+		prefixOpacity?: string;
+		prefixIcon?: string;
+		prefixText?: string;
+		prefixTextColor?: string;
+		prefixBold?: boolean;
+		children?: import('svelte').Snippet;
+	}
 
-	let widthPrefix: number;
+	let {
+		prefixOpacity = '1',
+		prefixIcon = '',
+		prefixText = '',
+		prefixTextColor = '#03213E',
+		prefixBold = true,
+		children
+	}: Props = $props();
+
+	let widthPrefix: number = $state();
 </script>
 
 <div class="prefix-customize" style="--padding-left:{widthPrefix};">
-	<slot />
+	{@render children?.()}
 
 	<div class="prefix-wrap" style="--prefix-opacity:{prefixOpacity}" bind:offsetWidth={widthPrefix}>
 		<ShowHidden isShow={prefixIcon !== ''}>

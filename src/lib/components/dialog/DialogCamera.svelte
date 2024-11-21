@@ -1,13 +1,19 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import { createEventDispatcher } from 'svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 	import TakePhotoCamera from '../camera/TakePhotoCamera.svelte';
 	import TakePhotoPreview from '../camera/TakePhotoPreview.svelte';
 	import DialogConfirm from './DialogConfirm.svelte';
 
-	export let isShow: boolean = false;
+	interface Props {
+		isShow?: boolean;
+	}
 
-	let imageSrc: string = '';
+	let { isShow = $bindable(false) }: Props = $props();
+
+	let imageSrc: string = $state('');
 
 	const dispatch = createEventDispatcher();
 
@@ -28,7 +34,9 @@
 
 	const clearImageSrc = () => (imageSrc = '');
 
-	$: if (!isShow) clearImageSrc();
+	run(() => {
+		if (!isShow) clearImageSrc();
+	});
 </script>
 
 <DialogConfirm bind:isShow title="Camera">

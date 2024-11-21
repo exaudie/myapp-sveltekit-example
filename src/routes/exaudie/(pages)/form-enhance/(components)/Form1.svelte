@@ -15,13 +15,13 @@
 	import SelectBasic from '$lib/components/select/SelectBasic.svelte';
 	import SelectCust from '$lib/components/select/SelectCust.svelte';
 
-	let formScheme = {
+	let formScheme = $state({
 		selectValue: '',
 		textAreaVelue: '',
 		inputText: '',
 		inputNumber: '10000',
 		inputDate: ''
-	};
+	});
 
 	const options: string[] = Array.from({ length: 10 }, (_, idx) => idx + 1).map(
 		(val) => 'Pilihan ' + val

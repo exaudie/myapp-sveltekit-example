@@ -2,20 +2,39 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import { createEventDispatcher } from 'svelte';
 
-	export let id: string = '';
-	export let name: string = '';
-	export let placeholder: string = '';
-	export let autocomplete: string = 'off';
-	export let value: string;
-	export let rows: number | null = null;
-	export let valueAlign: 'start' | 'end' | 'center' = 'start';
-	export let required: boolean = false;
-	export let disabled: boolean = false;
-	export let readonly: boolean = false;
-	export let maxlength: HTMLInputAttributes['maxlength'] = null;
-	export let maxHeight: string = 'none';
-	export let autoHeight: boolean = false;
-	export let isError: boolean = false;
+	interface Props {
+		id?: string;
+		name?: string;
+		placeholder?: string;
+		autocomplete?: string;
+		value: string;
+		rows?: number | null;
+		valueAlign?: 'start' | 'end' | 'center';
+		required?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		maxlength?: HTMLInputAttributes['maxlength'];
+		maxHeight?: string;
+		autoHeight?: boolean;
+		isError?: boolean;
+	}
+
+	let {
+		id = '',
+		name = '',
+		placeholder = '',
+		autocomplete = 'off',
+		value = $bindable(),
+		rows = null,
+		valueAlign = 'start',
+		required = false,
+		disabled = false,
+		readonly = false,
+		maxlength = null,
+		maxHeight = 'none',
+		autoHeight = false,
+		isError = false
+	}: Props = $props();
 
 	let scrollHeight: number;
 
@@ -51,11 +70,11 @@
 	class:auto-height={autoHeight}
 	style="--value-align:{valueAlign};
 				--max-height:{maxHeight};"
-	on:input={onInput}
-	on:focus={onFocus}
-	on:blur={onBlur}
-	on:keyup={onKeyup}
-/>
+	oninput={onInput}
+	onfocus={onFocus}
+	onblur={onBlur}
+	onkeyup={onKeyup}
+></textarea>
 
 <style lang="less">
 	* {

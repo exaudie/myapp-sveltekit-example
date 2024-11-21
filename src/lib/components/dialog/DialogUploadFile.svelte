@@ -4,7 +4,11 @@
 	import InputDragDropFile from '../input/InputDragDropFile.svelte';
 	import DialogConfirm from './DialogConfirm.svelte';
 
-	export let isShow: boolean = false;
+	interface Props {
+		isShow?: boolean;
+	}
+
+	let { isShow = $bindable(false) }: Props = $props();
 
 	let imageSrc: string = '';
 </script>

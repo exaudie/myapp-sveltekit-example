@@ -14,10 +14,10 @@
 
 	const initialValDot = '-13500000.25';
 
-	let numValue: string = initialValDot;
+	let numValue: string = $state(initialValDot);
 
-	let numValueSprComma: string = initialValDot;
-	let numValueSprDot: string = switchSeparator(initialValDot, { to: '.' });
+	let numValueSprComma: string = $state(initialValDot);
+	let numValueSprDot: string = $state(switchSeparator(initialValDot, { to: '.' }));
 </script>
 
 <LabelTopLeft label="Number Input" labelAlign="center">

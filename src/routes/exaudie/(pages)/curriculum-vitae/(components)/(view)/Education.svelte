@@ -5,7 +5,11 @@
 	import LabelTop from '$lib/components/LabelTop.svelte';
 	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
 
-	export let datas: Education[];
+	interface Props {
+		datas: Education[];
+	}
+
+	let { datas }: Props = $props();
 </script>
 
 <HeaderAction title="Education" titleSize="1.2em" />

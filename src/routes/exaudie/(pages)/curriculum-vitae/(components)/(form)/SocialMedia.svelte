@@ -5,7 +5,11 @@
 	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
 	import AddIcon from '$lib/images/icon/add_icon.svg';
 
-	export let schemes: SocialMediaScheme[];
+	interface Props {
+		schemes: SocialMediaScheme[];
+	}
+
+	let { schemes = $bindable() }: Props = $props();
 
 	const initSosmed = (): SocialMediaScheme => ({
 		sosmedName: { value: '' },

@@ -7,7 +7,11 @@
 	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
 	import ProgressLines from '$lib/components/ProgressLines.svelte';
 
-	export let datas: Skills[];
+	interface Props {
+		datas: Skills[];
+	}
+
+	let { datas }: Props = $props();
 
 	const getPercent = (value: number, params?: { from?: number }) => {
 		return (value / (params?.from ?? 100)) * 100;

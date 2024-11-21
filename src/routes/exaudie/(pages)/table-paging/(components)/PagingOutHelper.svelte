@@ -2,14 +2,18 @@
 	import NavPaging from '$lib/components/paging/NavPaging.svelte';
 	import NavPagingHelper from '$lib/components/paging/NavPagingHelper';
 
-	export let dataList: any[];
+	interface Props {
+		dataList: any[];
+	}
 
-	let pagingHelper = new NavPagingHelper();
+	let { dataList }: Props = $props();
+
+	let pagingHelper = $state(new NavPagingHelper());
 	let itemsPerPage: number = 5;
 	let totalPage: number = 0;
-	let dataPerPage: any[] = [];
-	let startDataPage: number = 0;
-	let endDataPage: number = 0;
+	let dataPerPage: any[] = $state([]);
+	let startDataPage: number = $state(0);
+	let endDataPage: number = $state(0);
 
 	const setDataPage = (page: number) => {
 		let list: any[] = [];

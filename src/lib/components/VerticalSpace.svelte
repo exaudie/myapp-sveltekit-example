@@ -1,8 +1,12 @@
 <script lang="ts">
-	export let height: string | '8px';
+	interface Props {
+		height: string | '8px';
+	}
+
+	let { height }: Props = $props();
 </script>
 
-<div style="--height: {height};" />
+<div style="--height: {height};"></div>
 
 <style>
 	* {

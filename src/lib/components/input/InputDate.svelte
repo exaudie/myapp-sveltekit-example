@@ -1,22 +1,42 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import type { ValidateType } from '$lib/types/ValidateType';
 	import { createEventDispatcher } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import InputBasic from './InputBasic.svelte';
 
-	export let type: 'date' | 'week' | 'time' | 'month' = 'date';
-	export let id: string = '';
-	export let name: string = '';
-	export let placeholder: string = '';
-	export let autocomplete: string = 'off';
-	export let value: string;
-	export let required: boolean = false;
-	export let disabled: boolean = false;
-	export let readonly: boolean = false;
-	export let isErrorReactive: boolean = false;
-	export let isError: boolean = false;
-	export let errorMessage: string = '';
-	export let onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' });
+	interface Props {
+		type?: 'date' | 'week' | 'time' | 'month';
+		id?: string;
+		name?: string;
+		placeholder?: string;
+		autocomplete?: string;
+		value: string;
+		required?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		isErrorReactive?: boolean;
+		isError?: boolean;
+		errorMessage?: string;
+		onValidate?: any;
+	}
+
+	let {
+		type = 'date',
+		id = '',
+		name = '',
+		placeholder = '',
+		autocomplete = 'off',
+		value = $bindable(),
+		required = false,
+		disabled = false,
+		readonly = false,
+		isErrorReactive = $bindable(false),
+		isError = $bindable(false),
+		errorMessage = $bindable(''),
+		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+	}: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -28,7 +48,9 @@
 	};
 	const onBlur = () => dispatch('Blur');
 
-	$: if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	run(() => {
+		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	});
 </script>
 
 <div class="input-customize">

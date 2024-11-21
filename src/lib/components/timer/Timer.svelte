@@ -2,11 +2,15 @@
 	import type TimerHelper from './TimerHelper';
 	import { onDestroy } from 'svelte';
 
-	export let timerHelper: TimerHelper;
+	interface Props {
+		timerHelper: TimerHelper;
+	}
 
-	let hour: number = 0;
-	let minute: number = 0;
-	let second: number = 0;
+	let { timerHelper = $bindable() }: Props = $props();
+
+	let hour: number = $state(0);
+	let minute: number = $state(0);
+	let second: number = $state(0);
 
 	const padView = (value: number, length: number = 2, char: string = '0') => {
 		const { length: valLength } = `${value}`;

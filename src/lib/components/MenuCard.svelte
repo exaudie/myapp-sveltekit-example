@@ -1,9 +1,13 @@
 <script lang="ts">
 	import CardWithHover from './card/CardWithHover.svelte';
 
-	export let title: string;
-	export let subtitle: string = '';
-	export let link: string = '';
+	interface Props {
+		title: string;
+		subtitle?: string;
+		link?: string;
+	}
+
+	let { title, subtitle = '', link = '' }: Props = $props();
 </script>
 
 <CardWithHover>

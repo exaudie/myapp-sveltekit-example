@@ -1,7 +1,11 @@
 <script lang="ts">
-	export let title: string;
-	export let desc: string;
-	export let illust: string = '';
+	interface Props {
+		title: string;
+		desc: string;
+		illust?: string;
+	}
+
+	let { title, desc, illust = '' }: Props = $props();
 </script>
 
 <div class="content-state">

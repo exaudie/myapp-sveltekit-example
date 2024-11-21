@@ -3,11 +3,21 @@
 	import ShowHidden from './ShowHidden.svelte';
 	import ButtonIcon from './button/ButtonIcon.svelte';
 
-	export let title: string;
-	export let titleSize: string = '1em';
-	export let titleColor: string = 'var(--text-primary)';
-	export let actBtnLabel: string = '';
-	export let actBtnIcon: string = '';
+	interface Props {
+		title: string;
+		titleSize?: string;
+		titleColor?: string;
+		actBtnLabel?: string;
+		actBtnIcon?: string;
+	}
+
+	let {
+		title,
+		titleSize = '1em',
+		titleColor = 'var(--text-primary)',
+		actBtnLabel = '',
+		actBtnIcon = ''
+	}: Props = $props();
 
 	const dispatch = createEventDispatcher();
 

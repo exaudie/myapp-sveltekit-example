@@ -19,9 +19,13 @@
 	import Skills from './Skills.svelte';
 	import SocialMedia from './SocialMedia.svelte';
 
-	export let isEdit: boolean;
+	interface Props {
+		isEdit: boolean;
+	}
 
-	let cvScheme: CurrculumVitaeScheme = setCurriculumVitaeScheme({ cvData: initCvData });
+	let { isEdit = $bindable() }: Props = $props();
+
+	let cvScheme: CurrculumVitaeScheme = $state(setCurriculumVitaeScheme({ cvData: initCvData }));
 
 	const unsubscribeCv = CvStore.subscribe((data) => {
 		if (data) cvScheme = setCurriculumVitaeScheme({ cvData: data });

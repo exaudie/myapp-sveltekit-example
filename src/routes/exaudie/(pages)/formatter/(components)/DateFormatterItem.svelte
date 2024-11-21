@@ -12,7 +12,7 @@
 	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutThreeColumn.svelte';
 	import InputDate from '$lib/components/input/InputDate.svelte';
 
-	let dateValue: string = '';
+	let dateValue: string = $state('');
 
 	const dateToFormat = {
 		date1: '20-12-2021',

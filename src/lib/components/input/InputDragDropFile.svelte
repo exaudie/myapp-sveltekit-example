@@ -1,22 +1,22 @@
 <script lang="ts">
-	let filesUp: HTMLInputElement;
-	let previewSrc: string = '';
+	let filesUp: HTMLInputElement = $state();
+	let previewSrc: string = $state('');
 </script>
 
 <section>
 	<label
 		for="fileUploaded"
 		id="dropContainer"
-		on:dragover={(e) => {
+		ondragover={(e) => {
 			e.preventDefault();
 		}}
-		on:dragenter={(e) => {}}
-		on:dragleave={(e) => {}}
-		on:drop={(e) => {
+		ondragenter={(e) => {}}
+		ondragleave={(e) => {}}
+		ondrop={(e) => {
 			e.preventDefault();
 			filesUp.files = e?.dataTransfer?.files ?? null;
 		}}
-		on:change={() => {
+		onchange={() => {
 			if (filesUp && filesUp.files) {
 				console.log('filesUp.files', filesUp.files);
 

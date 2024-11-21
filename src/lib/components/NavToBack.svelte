@@ -4,8 +4,12 @@
 	import ArrowLeft from '$lib/images/icon/arrow_left.svg';
 	import Clicker from './clicker/Clicker.svelte';
 
-	export let label: String = '';
-	export let linkBack = '';
+	interface Props {
+		label?: String;
+		linkBack?: string;
+	}
+
+	let { label = '', linkBack = '' }: Props = $props();
 
 	const toBack = () => {
 		if (isEmptyTo(linkBack) == '') return;

@@ -4,9 +4,13 @@
 
 	type Daata = { name?: string; ggg?: string };
 
-	export let dataList: Daata[];
+	interface Props {
+		dataList: Daata[];
+	}
 
-	let pagingHelper = new NavPagingHelper();
+	let { dataList }: Props = $props();
+
+	let pagingHelper = $state(new NavPagingHelper());
 
 	pagingHelper.setDataList({ dataList }).setLengthNavigate(5).buildNavPage();
 </script>

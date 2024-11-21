@@ -1,7 +1,12 @@
-<script>
+<script lang="ts">
 	import ToastNotify from '$lib/components/toast-snackbar/ToastNotify.svelte';
 	import Header from './Header.svelte';
 	import './styles.css';
+	interface Props {
+		children?: import('svelte').Snippet;
+	}
+
+	let { children }: Props = $props();
 </script>
 
 <div class="app">
@@ -10,7 +15,7 @@
 	<ToastNotify />
 
 	<main>
-		<slot />
+		{@render children?.()}
 	</main>
 
 	<footer>

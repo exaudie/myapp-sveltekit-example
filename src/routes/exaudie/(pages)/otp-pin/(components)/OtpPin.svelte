@@ -1,9 +1,13 @@
 <script lang="ts">
 	import { createEventDispatcher } from 'svelte';
 
-	export let isError: boolean = false;
+	interface Props {
+		isError?: boolean;
+	}
 
-	let otpValue: string[] = Array(6).fill('');
+	let { isError = $bindable(false) }: Props = $props();
+
+	let otpValue: string[] = $state(Array(6).fill(''));
 
 	const regNominal = new RegExp(`^[\\d]{1}`);
 
@@ -92,9 +96,9 @@
 				pattern="[0-9]*"
 				inputmode="numeric"
 				bind:value={val}
-				on:input={() => onInput(idx)}
-				on:focus={onFocus}
-				on:keydown={(evn) => onKeydown(evn, idx)}
+				oninput={() => onInput(idx)}
+				onfocus={onFocus}
+				onkeydown={(evn) => onKeydown(evn, idx)}
 			/>
 		</div>
 	{/each}

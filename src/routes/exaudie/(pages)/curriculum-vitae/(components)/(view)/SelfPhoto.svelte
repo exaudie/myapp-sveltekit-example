@@ -2,13 +2,17 @@
 	import { isEmptyTo } from '$lib/helpers/DefaultValue';
 	import PersonIcon from '$lib/images/icon/person_icon.svg';
 
-	export let photo: string;
+	interface Props {
+		photo: string;
+	}
+
+	let { photo = $bindable() }: Props = $props();
 </script>
 
 <img
 	src={isEmptyTo(photo, { defValue: PersonIcon })}
 	alt="avatar"
-	on:error={() => (photo = PersonIcon)}
+	onerror={() => (photo = PersonIcon)}
 />
 
 <style>

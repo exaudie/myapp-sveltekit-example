@@ -1,27 +1,51 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import type { ValidateType } from '$lib/types/ValidateType';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import { createEventDispatcher } from 'svelte';
 	import TextAreaBasic from './TextAreaBasic.svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 
-	export let id: string = '';
-	export let name: string = '';
-	export let placeholder: string = '';
-	export let value: string;
-	export let required: boolean = false;
-	export let disabled: boolean = false;
-	export let readonly: boolean = false;
-	export let autocomplete: string = 'off';
-	export let rows: number | null = null;
-	export let valueAlign: 'start' | 'end' | 'center' = 'start';
-	export let maxlength: HTMLInputAttributes['maxlength'] = null;
-	export let maxHeight: string = 'none';
-	export let autoHeight: boolean = false;
-	export let isErrorReactive: boolean = false;
-	export let isError: boolean = false;
-	export let errorMessage: string = '';
-	export let onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' });
+	interface Props {
+		id?: string;
+		name?: string;
+		placeholder?: string;
+		value: string;
+		required?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		autocomplete?: string;
+		rows?: number | null;
+		valueAlign?: 'start' | 'end' | 'center';
+		maxlength?: HTMLInputAttributes['maxlength'];
+		maxHeight?: string;
+		autoHeight?: boolean;
+		isErrorReactive?: boolean;
+		isError?: boolean;
+		errorMessage?: string;
+		onValidate?: any;
+	}
+
+	let {
+		id = '',
+		name = '',
+		placeholder = '',
+		value = $bindable(),
+		required = false,
+		disabled = false,
+		readonly = false,
+		autocomplete = 'off',
+		rows = null,
+		valueAlign = 'start',
+		maxlength = null,
+		maxHeight = 'none',
+		autoHeight = false,
+		isErrorReactive = $bindable(false),
+		isError = $bindable(false),
+		errorMessage = $bindable(''),
+		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+	}: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
@@ -35,7 +59,9 @@
 
 	const onBlur = () => dispatch('Blur');
 
-	$: if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	run(() => {
+		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	});
 </script>
 
 <div class="input-customize">
