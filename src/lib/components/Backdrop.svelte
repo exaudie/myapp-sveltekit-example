@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { lockScroll, unLockScroll } from '$lib/helpers/CommonHelpers';
-	import { onDestroy, onMount } from 'svelte';
 	import CloseIcon from '$lib/images/icon/close_icon.svg';
 
 	interface Props {
@@ -10,12 +8,7 @@
 		children?: import('svelte').Snippet;
 	}
 
-	let {
-		isShow = $bindable(),
-		withClose = false,
-		withCloseEsc = false,
-		children
-	}: Props = $props();
+	let { isShow = $bindable(), withClose = false, withCloseEsc = false, children }: Props = $props();
 
 	const onClose = () => (isShow = false);
 
@@ -25,11 +18,12 @@
 		if (isShow && event.key === 'Escape') onClose();
 	};
 
-	onMount(() => lockScroll());
-	onDestroy(() => unLockScroll());
+	const onWheel = (e: WheelEvent) => {
+		if (isShow) e.preventDefault();
+	};
 </script>
 
-<svelte:window onkeydown={onKeypress} />
+<svelte:window onkeydown={onKeypress} on:wheel|nonpassive={onWheel} />
 <main class="backdrop" class:visible={isShow}>
 	<button class="close" class:visible={withClose} onclick={onClose}>
 		<img src={CloseIcon} alt="close" />
