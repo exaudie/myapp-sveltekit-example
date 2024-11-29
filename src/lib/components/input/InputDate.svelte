@@ -1,8 +1,6 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
-
-	import type { ValidateType } from '$lib/types/ValidateType';
-	import { createEventDispatcher } from 'svelte';
+	import type { OnBlur, OnFocus, OnInput, OnValidate } from '$lib/interface/CommonInterface';
+	import type { FullAutoFill } from 'svelte/elements';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import InputBasic from './InputBasic.svelte';
 
@@ -11,7 +9,7 @@
 		id?: string;
 		name?: string;
 		placeholder?: string;
-		autocomplete?: string;
+		autocomplete?: FullAutoFill;
 		value: string;
 		required?: boolean;
 		disabled?: boolean;
@@ -19,7 +17,10 @@
 		isErrorReactive?: boolean;
 		isError?: boolean;
 		errorMessage?: string;
-		onValidate?: any;
+		onInput?: OnInput;
+		onFocus?: OnFocus;
+		onBlur?: OnBlur;
+		onValidate?: OnValidate;
 	}
 
 	let {
@@ -35,21 +36,24 @@
 		isErrorReactive = $bindable(false),
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
-		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+		onValidate,
+		onInput,
+		onFocus,
+		onBlur
 	}: Props = $props();
 
-	const dispatch = createEventDispatcher();
-
-	const onInput = () => dispatch('Input');
-	const onFocus = () => {
-		dispatch('Focus');
+	const onInputDelegate = () => onInput?.();
+	const onFocusDelegate = () => {
+		onFocus?.();
 
 		isErrorReactive = true;
 	};
-	const onBlur = () => dispatch('Blur');
+	const onBlurDelegate = () => onBlur?.();
 
-	run(() => {
-		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	$effect(() => {
+		if (isErrorReactive) {
+			({ isError, errorMessage } = onValidate?.(value) ?? { isError: false, errorMessage: '' });
+		}
 	});
 </script>
 
@@ -65,9 +69,9 @@
 		{readonly}
 		bind:value
 		bind:isError
-		on:Input={onInput}
-		on:Focus={onFocus}
-		on:Blur={onBlur}
+		onInput={onInputDelegate}
+		onFocus={onFocusDelegate}
+		onBlur={onBlurDelegate}
 	/>
 
 	<ErrorMessageField {isError} message={errorMessage} />

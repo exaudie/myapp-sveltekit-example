@@ -1,18 +1,21 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
-
-	import type { ValidateType } from '$lib/types/ValidateType';
-	import type { HTMLInputAttributes } from 'svelte/elements';
-	import { createEventDispatcher } from 'svelte';
-	import InputBasic from './InputBasic.svelte';
+	import type {
+		OnBlur,
+		OnFocus,
+		OnInput,
+		OnKeypress,
+		OnValidate
+	} from '$lib/interface/CommonInterface';
+	import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
+	import InputBasic from './InputBasic.svelte';
 
 	interface Props {
 		type?: HTMLInputElement['type'];
 		id?: string;
 		name?: string;
 		placeholder?: string;
-		autocomplete?: string;
+		autocomplete?: FullAutoFill;
 		value: string;
 		valueAlign?: 'start' | 'end' | 'center';
 		required?: boolean;
@@ -24,7 +27,11 @@
 		isErrorReactive?: boolean;
 		isError?: boolean;
 		errorMessage?: string;
-		onValidate?: any;
+		onInput?: OnInput;
+		onFocus?: OnFocus;
+		onBlur?: OnBlur;
+		onKeypress?: OnKeypress;
+		onValidate?: OnValidate;
 	}
 
 	let {
@@ -44,32 +51,36 @@
 		isErrorReactive = $bindable(false),
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
-		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+		onValidate,
+		onInput,
+		onFocus,
+		onBlur,
+		onKeypress
 	}: Props = $props();
 
 	const regNumOnly = new RegExp(`^[\\d]*$`);
 
-	const dispatch = createEventDispatcher();
+	const onInputDelegate = () => onInput?.();
 
-	const onInput = () => dispatch('Input');
-
-	const onFocus = () => {
-		dispatch('Focus');
-
+	const onFocusDelegate = () => {
 		isErrorReactive = true;
+
+		onFocus?.();
 	};
 
-	const onBlur = () => dispatch('Blur');
+	const onBlurDelegate = () => onBlur?.();
 
-	const onKeypress = (evn: CustomEvent) => {
+	const onKeypressDelegate = (evn: KeyboardEvent) => {
 		/// to ensure users can only enter numbers
-		if (type === 'number' && !regNumOnly.test(evn.detail.key)) evn.detail.preventDefault();
+		if (type === 'number' && !regNumOnly.test(evn.key)) evn.preventDefault();
 
-		dispatch('Keypress', evn);
+		onKeypress?.(evn);
 	};
 
-	run(() => {
-		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
+	$effect(() => {
+		if (isErrorReactive) {
+			({ isError, errorMessage } = onValidate?.(value) ?? { isError: false, errorMessage: '' });
+		}
 	});
 </script>
 
@@ -89,10 +100,10 @@
 		{valueAlign}
 		bind:value
 		bind:isError
-		on:Input={onInput}
-		on:Focus={onFocus}
-		on:Blur={onBlur}
-		on:Keypress={(evn) => onKeypress(evn)}
+		onInput={onInputDelegate}
+		onFocus={onFocusDelegate}
+		onBlur={onBlurDelegate}
+		onKeypress={onKeypressDelegate}
 	/>
 
 	<ErrorMessageField {isError} message={errorMessage} />
