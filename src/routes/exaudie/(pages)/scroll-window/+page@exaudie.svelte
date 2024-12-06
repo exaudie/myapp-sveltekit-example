@@ -16,32 +16,27 @@
 	import InputDate from '$lib/components/input/InputDate.svelte';
 	import SelectCust from '$lib/components/select/SelectCust.svelte';
 
+	type FormShemeType = {
+		fieldText: InputFieldScheme;
+		fieldNumber: InputFieldScheme;
+		fieldDate: InputFieldScheme;
+		fieldSelect: InputFieldScheme;
+	};
+
+	let zzzztesvariable: string = '';
+	let zzzztesvariable2: string = zzzztesvariable || 'empty';
+
 	let idxFieldError: number = $state(0);
 	let isLock: boolean = $state(false);
 
-	type FormShemeType = {
-		field1: InputFieldScheme;
-		field2: InputFieldScheme;
-		field3: InputFieldScheme;
-		field4: InputFieldScheme;
-	};
 	let formScheme: FormShemeType = $state({
-		field1: { id: 'field1', value: '', isError: false, errorMsg: '' },
-		field2: { id: 'field2', value: '', isError: false, errorMsg: '' },
-		field3: { id: 'field3', value: '', isError: false, errorMsg: '' },
-		field4: { id: 'field4', value: '', isError: false, errorMsg: '' }
+		fieldText: { id: 'field1', value: '', isError: false, errorMsg: '' },
+		fieldNumber: { id: 'field2', value: '', isError: false, errorMsg: '' },
+		fieldDate: { id: 'field3', value: '', isError: false, errorMsg: '' },
+		fieldSelect: { id: 'field4', value: '', isError: false, errorMsg: '' }
 	});
 
 	const initValue: number = 123444555.79;
-
-	const isoToDateUTC = (p: { isoDate: string }) => {
-		try {
-			const sourceDate = new Date(p.isoDate);
-			return new Date(sourceDate.toLocaleString('en-US', { timeZone: 'UTC' }));
-		} catch (err) {
-			return null;
-		}
-	};
 
 	const source = '2024-07-18T00:46:08.327Z';
 	const sourceDate = new Date(source);
@@ -56,6 +51,15 @@
 		hour12: true
 	};
 	const newFormat = new Intl.DateTimeFormat('default', opt).format(dateUtc);
+
+	const isoToDateUTC = (p: { isoDate: string }) => {
+		try {
+			const sourceDate = new Date(p.isoDate);
+			return new Date(sourceDate.toLocaleString('en-US', { timeZone: 'UTC' }));
+		} catch (err) {
+			return null;
+		}
+	};
 
 	const onLock = () => {
 		isLock = !isLock;
@@ -99,10 +103,13 @@
 		scrollIntoView({ elementId: `#${fieldError?.id ?? ''}` });
 	};
 
-	const onScrollToField = () => scrollIntoView({ elementId: `#${formScheme?.field1?.id ?? ''}` });
+	const onScrollToField = () =>
+		scrollIntoView({ elementId: `#${formScheme?.fieldDate?.id ?? ''}` });
 
 	const onScrollToFieldFocus = () =>
-		scrollIntoView({ elementId: `#${formScheme?.field1?.id ?? ''}`, isFocus: true });
+		scrollIntoView({ elementId: `#${formScheme?.fieldNumber?.id ?? ''}`, isFocus: true });
+
+	formScheme.fieldDate.value = moment(source).format('YYYY-MM-DD');
 </script>
 
 <FloatButton icon={ArrowTopLine} onClick={() => toTopScroll({ scrollPoint: 0 })} />
@@ -150,12 +157,12 @@
 
 	<div>
 		<h5>title</h5>
-		<p>moment: {moment(source).format('LLLL')}</p>
+		<p>zzzztesvariable: {zzzztesvariable || 'Empty variabel'}</p>
 	</div>
 
 	<div>
 		<h5>title</h5>
-		<p>moment: {moment(source).format('LLLL')}</p>
+		<p>zzzztesvariable2: {zzzztesvariable2}</p>
 	</div>
 
 	<div>
@@ -223,17 +230,18 @@
 	</div>
 
 	<div>
-		<h5>{formScheme?.field1?.id ?? ''}</h5>
+		<h5>{formScheme?.fieldText?.id ?? ''}</h5>
 		<div>
 			<InputText
-				id={formScheme?.field1?.id ?? ''}
-				bind:value={formScheme.field1.value}
-				bind:isError={formScheme.field1.isError}
-				bind:errorMessage={formScheme.field1.errorMsg}
+				id={formScheme?.fieldText?.id ?? ''}
+				placeholder="Enter a text..."
+				bind:value={formScheme.fieldText.value}
+				bind:isError={formScheme.fieldText.isError}
+				bind:errorMessage={formScheme.fieldText.errorMsg}
 			/>
 		</div>
 
-		<p>field1: {formScheme.field1.value}</p>
+		<p>fieldText: {formScheme.fieldText.value}</p>
 	</div>
 
 	<div>
@@ -250,29 +258,30 @@
 	</div>
 
 	<div>
-		<h5>{formScheme?.field2?.id ?? ''}</h5>
+		<h5>{formScheme?.fieldNumber?.id ?? ''}</h5>
 		<div>
 			<InputNumber
-				id={formScheme?.field2?.id ?? ''}
-				bind:value={formScheme.field2.value}
-				bind:isError={formScheme.field2.isError}
-				bind:errorMessage={formScheme.field2.errorMsg}
+				id={formScheme?.fieldNumber?.id ?? ''}
+				placeholder="Enter a nominal..."
+				bind:value={formScheme.fieldNumber.value}
+				bind:isError={formScheme.fieldNumber.isError}
+				bind:errorMessage={formScheme.fieldNumber.errorMsg}
 			/>
 		</div>
-		<p>field2: {formScheme.field2.value}</p>
+		<p>fieldNumber: {formScheme.fieldNumber.value}</p>
 	</div>
 
 	<div>
-		<h5>{formScheme?.field3?.id ?? ''}</h5>
+		<h5>{formScheme?.fieldDate?.id ?? ''}</h5>
 		<div>
 			<InputDate
-				id={formScheme?.field3?.id ?? ''}
-				bind:value={formScheme.field3.value}
-				bind:isError={formScheme.field3.isError}
-				bind:errorMessage={formScheme.field3.errorMsg}
+				id={formScheme?.fieldDate?.id ?? ''}
+				bind:value={formScheme.fieldDate.value}
+				bind:isError={formScheme.fieldDate.isError}
+				bind:errorMessage={formScheme.fieldDate.errorMsg}
 			/>
 		</div>
-		<p>field3: {formScheme.field3.value}</p>
+		<p>fieldDate: {formScheme.fieldDate.value}</p>
 	</div>
 
 	<div>
@@ -310,21 +319,21 @@
 	</div>
 
 	<div>
-		<h5>{formScheme?.field4?.id ?? ''}</h5>
+		<h5>{formScheme?.fieldSelect?.id ?? ''}</h5>
 		<div>
 			<SelectCust
-				id={formScheme?.field4?.id ?? ''}
+				id={formScheme?.fieldSelect?.id ?? ''}
 				placeholder="Selection"
-				bind:value={formScheme.field4.value}
-				bind:isError={formScheme.field4.isError}
-				bind:errorMessage={formScheme.field4.errorMsg}
+				bind:value={formScheme.fieldSelect.value}
+				bind:isError={formScheme.fieldSelect.isError}
+				bind:errorMessage={formScheme.fieldSelect.errorMsg}
 			>
 				<option value="" disabled>Pilih</option>
 				<option value="1">Pilih 1</option>
 				<option value="2">Pilih 2</option>
 			</SelectCust>
 		</div>
-		<p>field4: {formScheme.field4.value}</p>
+		<p>fieldSelect: {formScheme.fieldSelect.value}</p>
 	</div>
 
 	<div>
