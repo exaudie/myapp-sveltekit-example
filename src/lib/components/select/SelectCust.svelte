@@ -1,12 +1,10 @@
 <script lang="ts">
+	import type { OnChange, OnFocus, OnValidate } from '$lib/interface/CommonInterface';
 	import type { OptionsItemType } from '$lib/types/OptionsItemType';
-	import type { ValidateType } from '$lib/types/ValidateType';
 	import { onMount, type Snippet } from 'svelte';
+	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 	import SelectBasic from './SelectBasic.svelte';
-	import ErrorMessageField from '../ErrorMessageField.svelte';
-	import { dispatch } from '$lib/helpers/CommonHelpers';
-	import type { OnValidate } from '$lib/interface/CommonInterface';
 
 	interface Props {
 		id?: string;
@@ -23,6 +21,8 @@
 		isError?: boolean;
 		errorMessage?: string;
 		children?: Snippet;
+		onChange?: OnChange;
+		onFocus?: OnFocus;
 		onValidate?: OnValidate;
 	}
 
@@ -41,15 +41,17 @@
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
 		children,
-		onValidate
+		onValidate,
+		onChange,
+		onFocus
 	}: Props = $props();
 
 	let optionList: OptionsItemType[] = $state([]);
 
-	const onChange = () => dispatch('Change');
+	const onChangeDelegate = () => onChange?.();
 
-	const onFocus = () => {
-		dispatch('Focus');
+	const onFocusDelegate = () => {
+		onFocus?.();
 
 		isErrorReactive = true;
 	};
@@ -62,11 +64,13 @@
 		return options as OptionsItemType[];
 	};
 
-	$effect(() => {
-		if (isErrorReactive) {
-			({ isError, errorMessage } = onValidate?.(value) ?? { isError: false, errorMessage: '' });
-		}
-	});
+	const onValidateDelegate = (p: { value: string }) => {
+		if (!isErrorReactive) return;
+
+		({ isError, errorMessage } = onValidate?.(p.value) ?? { isError: false, errorMessage: '' });
+	};
+
+	$effect(() => onValidateDelegate({ value }));
 
 	onMount(() => (optionList = setOptionList(options)));
 </script>
@@ -82,8 +86,8 @@
 		{valueAlign}
 		bind:value
 		bind:isError
-		{onChange}
-		{onFocus}
+		onChange={onChangeDelegate}
+		onFocus={onFocusDelegate}
 	>
 		{@render children?.()}
 

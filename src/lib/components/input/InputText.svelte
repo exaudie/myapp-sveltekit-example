@@ -77,11 +77,13 @@
 		onKeypress?.(evn);
 	};
 
-	$effect(() => {
-		if (isErrorReactive) {
-			({ isError, errorMessage } = onValidate?.(value) ?? { isError: false, errorMessage: '' });
-		}
-	});
+	const onValidateDelegate = (p: { value: string }) => {
+		if (!isErrorReactive) return;
+
+		({ isError, errorMessage } = onValidate?.(p.value) ?? { isError: false, errorMessage: '' });
+	};
+
+	$effect(() => onValidateDelegate({ value }));
 </script>
 
 <div class="input-customize">
