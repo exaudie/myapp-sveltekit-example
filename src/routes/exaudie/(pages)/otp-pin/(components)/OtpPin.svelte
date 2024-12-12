@@ -1,17 +1,16 @@
 <script lang="ts">
-	import { createEventDispatcher } from 'svelte';
+	import type { OnInput } from '$lib/interface/CommonInterface';
 
 	interface Props {
 		isError?: boolean;
+		onInput: OnInput;
 	}
 
-	let { isError = $bindable(false) }: Props = $props();
+	let { isError = $bindable(false), onInput }: Props = $props();
 
 	let otpValue: string[] = $state(Array(6).fill(''));
 
 	const regNominal = new RegExp(`^[\\d]{1}`);
-
-	const dispatch = createEventDispatcher();
 
 	const setNominalOnly = (value: string) => {
 		let newValue: string = '';
@@ -35,12 +34,12 @@
 		if (elm) elm.focus();
 	};
 
-	const onInput = (idx: number) => {
+	const onInputDelegate = (idx: number) => {
 		otpValue[idx] = setNominalOnly(otpValue[idx]);
 
 		if (idx < otpValue.length) setFieldFocus(`${idx + 1}`);
 
-		dispatch('Input', { otpValue });
+		onInput({ detail: { otpValue } } as CustomEvent);
 	};
 
 	const onFocus = () => {
@@ -87,7 +86,7 @@
 </script>
 
 <section class="otp-pin">
-	{#each otpValue as val, idx}
+	{#each otpValue as _, idx}
 		<div class="otp-pin-box" class:error={isError}>
 			<input
 				id="pin{idx}"
@@ -95,8 +94,8 @@
 				maxlength="1"
 				pattern="[0-9]*"
 				inputmode="numeric"
-				bind:value={val}
-				oninput={() => onInput(idx)}
+				bind:value={otpValue[idx]}
+				oninput={() => onInputDelegate(idx)}
 				onfocus={onFocus}
 				onkeydown={(evn) => onKeydown(evn, idx)}
 			/>

@@ -6,7 +6,7 @@
 		timerHelper: TimerHelper;
 	}
 
-	let { timerHelper = $bindable() }: Props = $props();
+	let { timerHelper }: Props = $props();
 
 	let hour: number = $state(0);
 	let minute: number = $state(0);

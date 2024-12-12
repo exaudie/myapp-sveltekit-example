@@ -46,7 +46,7 @@ export default class TimerHelper {
 		const { hour, minute, second } = this.genCountdown();
 		this.onCountdown(hour, minute, second);
 
-		if (this.interval && this.count === 0) {
+		if (this.interval && this.count <= 0) {
 			clearInterval(this.interval);
 			this.onFinish();
 		}
