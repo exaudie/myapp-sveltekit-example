@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { NavButtonType } from '$lib/types/NavButtonType';
-	import type { TabItem } from '$lib/types/TabItemType';
+	import type { TabItemType } from '$lib/components/tabs/TabItemType';
 	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
 	import NavButton from '$lib/components/tabs/NavButton.svelte';
 	import TabBar from '$lib/components/tabs/TabBar.svelte';
@@ -55,7 +55,7 @@
 	}));
 
 	let tabHelper = $state(new TabBarHelper().setItems({
-		navItems: tabItems as TabItem[]
+		navItems: tabItems as TabItemType[]
 	}));
 </script>
 

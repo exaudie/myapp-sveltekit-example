@@ -1,11 +1,11 @@
 import type { ValidateType } from '$lib/types/ValidateType';
 
 export interface OnClick {
-	(e: CustomEvent): void;
+	(e?: CustomEvent): void;
 }
 
 export interface OnInput {
-	(e: CustomEvent): void;
+	(e?: CustomEvent): void;
 }
 
 export interface OnFocus {
@@ -21,7 +21,7 @@ export interface OnChange {
 }
 
 export interface OnKeypress {
-	(e: KeyboardEvent): void;
+	(e?: KeyboardEvent): void;
 }
 
 export interface OnValidate {

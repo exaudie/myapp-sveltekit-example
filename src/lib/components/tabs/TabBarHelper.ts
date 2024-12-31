@@ -1,19 +1,22 @@
-import type { TabItem } from '$lib/types/TabItemType';
+import type { TabItemType } from '$lib/components/tabs/TabItemType';
 
+/**
+ * cannot implement on svelte 5(five)
+ */
 export default class TabBarHelper {
 	private static instance: TabBarHelper;
 	private active: number = 1;
-	private navItems: TabItem[] = [];
+	private navItems: TabItemType[] = [];
 
 	public static getInstance = () => this.instance || (this.instance = new this());
 
-	public setItems(prm: { navItems: TabItem[] }): this {
+	public setItems(prm: { navItems: TabItemType[] }): this {
 		this.navItems = prm.navItems;
 
 		return this;
 	}
 
-	public get getItems(): TabItem[] {
+	public get getItems(): TabItemType[] {
 		return this.navItems;
 	}
 

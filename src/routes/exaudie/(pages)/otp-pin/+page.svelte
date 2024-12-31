@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ContentConfirmType } from '$lib/types/ ContentConfirmType';
+	import type { ContentConfirmType } from '$lib/types/ContentConfirmType';
 	import type { SubmitFunction } from './$types';
 	import { enhance } from '$app/forms';
 	import { parseErrorMsg, setContentConfirm } from '$lib/helpers/ContentConfirmHelpers';
@@ -13,7 +13,7 @@
 	let isErrorOtp: boolean = $state(false);
 	let isLoading: boolean = $state(false);
 	let isResend: boolean = $state(false);
-	let otpValue: string[] = [];
+	let otpValue: string[] = $state([]);
 	let contentConfirm: ContentConfirmType = $state(setContentConfirm());
 
 	let timerHelper: TimerHelper = new TimerHelper().setDuration({ second: 10 }).run();
@@ -40,7 +40,7 @@
 		};
 	};
 
-	const onConfirmOtp = (evn: CustomEvent) => {
+	const onConfirmOtp = (evn?: CustomEvent) => {
 		otpValue = evn?.detail?.otpValue ?? [];
 		const someAreEmpty = otpValue.some((elm) => (elm ?? '') === '');
 

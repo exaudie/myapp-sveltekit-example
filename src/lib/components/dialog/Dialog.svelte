@@ -1,10 +1,12 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
+
 	interface Props {
 		isShow: boolean;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
 	}
 
-	let { isShow, children }: Props = $props();
+	let { isShow = $bindable(false), children }: Props = $props();
 </script>
 
 <dialog open={isShow}>

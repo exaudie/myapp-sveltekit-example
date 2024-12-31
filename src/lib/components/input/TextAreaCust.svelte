@@ -1,11 +1,8 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
-
-	import type { ValidateType } from '$lib/types/ValidateType';
-	import type { HTMLInputAttributes } from 'svelte/elements';
-	import { createEventDispatcher } from 'svelte';
-	import TextAreaBasic from './TextAreaBasic.svelte';
+	import type { OnBlur, OnFocus, OnInput, OnValidate } from '$lib/interface/CommonInterface';
+	import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
+	import TextAreaBasic from './TextAreaBasic.svelte';
 
 	interface Props {
 		id?: string;
@@ -15,7 +12,7 @@
 		required?: boolean;
 		disabled?: boolean;
 		readonly?: boolean;
-		autocomplete?: string;
+		autocomplete?: FullAutoFill;
 		rows?: number | null;
 		valueAlign?: 'start' | 'end' | 'center';
 		maxlength?: HTMLInputAttributes['maxlength'];
@@ -24,7 +21,10 @@
 		isErrorReactive?: boolean;
 		isError?: boolean;
 		errorMessage?: string;
-		onValidate?: any;
+		onInput?: OnInput;
+		onFocus?: OnFocus;
+		onBlur?: OnBlur;
+		onValidate?: OnValidate;
 	}
 
 	let {
@@ -44,24 +44,29 @@
 		isErrorReactive = $bindable(false),
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
-		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+		onInput,
+		onFocus,
+		onBlur,
+		onValidate
 	}: Props = $props();
 
-	const dispatch = createEventDispatcher();
+	const onInputDelegate = () => onInput?.();
 
-	const onInput = () => dispatch('Input');
-
-	const onFocus = () => {
-		dispatch('Focus');
-
+	const onFocusDelegate = () => {
 		isErrorReactive = true;
+
+		onFocus?.();
 	};
 
-	const onBlur = () => dispatch('Blur');
+	const onBlurDelegate = () => onBlur?.();
 
-	run(() => {
-		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
-	});
+	const onValidateDelegate = (p: { value: string }) => {
+		if (!isErrorReactive) return;
+
+		({ isError, errorMessage } = onValidate?.(p.value) ?? { isError: false, errorMessage: '' });
+	};
+
+	$effect(() => onValidateDelegate({ value }));
 </script>
 
 <div class="input-customize">
@@ -80,9 +85,9 @@
 		{autoHeight}
 		bind:value
 		bind:isError
-		on:Input={onInput}
-		on:Focus={onFocus}
-		on:Blur={onBlur}
+		onInput={onInputDelegate}
+		onFocus={onFocusDelegate}
+		onBlur={onBlurDelegate}
 	/>
 
 	<ErrorMessageField {isError} message={errorMessage} />

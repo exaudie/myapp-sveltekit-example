@@ -1,5 +1,5 @@
 import type { ActionResult } from '@sveltejs/kit';
-import type { ContentConfirmType } from '$lib/types/ ContentConfirmType';
+import type { ContentConfirmType } from '$lib/types/ContentConfirmType';
 
 export const setContentConfirm = (p?: ContentConfirmType): ContentConfirmType => ({
 	contentCode: p?.contentCode,
