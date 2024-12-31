@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { HTMLInputAttributes } from 'svelte/elements';
-	import { createEventDispatcher } from 'svelte';
+	import type { OnBlur, OnFocus, OnInput } from '$lib/interface/CommonInterface';
+	import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
 
 	interface Props {
 		id?: string;
 		name?: string;
 		placeholder?: string;
-		autocomplete?: string;
+		autocomplete?: FullAutoFill;
 		value: string;
 		rows?: number | null;
 		valueAlign?: 'start' | 'end' | 'center';
@@ -17,6 +17,9 @@
 		maxHeight?: string;
 		autoHeight?: boolean;
 		isError?: boolean;
+		onInput?: OnInput;
+		onFocus?: OnFocus;
+		onBlur?: OnBlur;
 	}
 
 	let {
@@ -33,16 +36,15 @@
 		maxlength = null,
 		maxHeight = 'none',
 		autoHeight = false,
-		isError = false
+		isError = $bindable(false),
+		onInput,
+		onFocus,
+		onBlur
 	}: Props = $props();
 
 	let scrollHeight: number;
 
-	const dispatch = createEventDispatcher();
-
-	const onInput = () => dispatch('Input');
-	const onFocus = () => dispatch('Focus');
-	const onBlur = () => dispatch('Blur');
+	const onInputDelegare = () => onInput?.();
 
 	const onKeyup = (e: Event) => {
 		if (!autoHeight) return;
@@ -70,7 +72,7 @@
 	class:auto-height={autoHeight}
 	style="--value-align:{valueAlign};
 				--max-height:{maxHeight};"
-	oninput={onInput}
+	oninput={onInputDelegare}
 	onfocus={onFocus}
 	onblur={onBlur}
 	onkeyup={onKeyup}

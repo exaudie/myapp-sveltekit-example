@@ -47,6 +47,8 @@
 	const typeAction = (node: HTMLInputElement) => {
 		node.type = type;
 	};
+
+	const onInputDelegate = () => onInput?.();
 </script>
 
 <input
@@ -65,7 +67,7 @@
 	class="customize"
 	class:error-border={isError}
 	style="--value-align:{valueAlign};"
-	oninput={onInput}
+	oninput={onInputDelegate}
 	onfocus={onFocus}
 	onblur={onBlur}
 	onkeypress={onKeypress}

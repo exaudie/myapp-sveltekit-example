@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { NavButtonType } from '$lib/types/NavButtonType';
-	import type { TabItem } from '$lib/types/TabItemType';
+	import type { TabItemType } from '$lib/components/tabs/TabItemType';
 	import ShowHidden from '$lib/components/ShowHidden.svelte';
 	import NavButton from '$lib/components/tabs/NavButton.svelte';
 	import TabBar from '$lib/components/tabs/TabBar.svelte';
@@ -33,16 +33,16 @@
 
 	let tabHelper = $state(TabBarHelper.getInstance());
 	tabHelper.setItems({
-		navItems: tabItems as TabItem[]
+		navItems: tabItems as TabItemType[]
 	});
 	tabHelper.setActive = 2;
 
-	const onTabClick = (val: CustomEvent) => (navHelper.setActive = val.detail.value);
+	const onTabClick = (val?: CustomEvent) => (navHelper.setActive = val?.detail?.value ?? 0);
 </script>
 
 <NavButton bind:navHelper paddingBtn="4px 8px" on:NavClick={onNavClick} />
 
-<TabBar bind:navHelper={tabHelper} on:TabClick={onTabClick}>
+<TabBar bind:navHelper={tabHelper} {onTabClick}>
 	<ShowHidden isShow={tabHelper.getActive === NavValue.DateFormat1}>
 		<DateFormatterItem />
 	</ShowHidden>

@@ -131,14 +131,15 @@
 	};
 
 	const onFocusDelegate = () => {
-		onFocus?.();
-
 		isErrorReactive = true;
+
+		onFocus?.();
 	};
 
 	const onBlurDelegate = () => onBlur?.();
 
-	const onKeypressDelegate = (evn: KeyboardEvent) => {
+	const onKeypressDelegate = (evn?: KeyboardEvent) => {
+		if (!evn) return;
 		/// to ensure users can only enter numbers
 		if (type === 'number' && !regNumOnly.test(evn.key)) evn.preventDefault();
 
