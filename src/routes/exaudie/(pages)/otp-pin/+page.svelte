@@ -1,21 +1,22 @@
 <script lang="ts">
-	import type { ContentConfirmType } from '$lib/types/ ContentConfirmType';
+	import type { ContentConfirmType } from '$lib/types/ContentConfirmType';
 	import type { SubmitFunction } from './$types';
 	import { enhance } from '$app/forms';
-	import { parseErrorMsg } from '$lib/helpers/ContentConfirmHelpers';
+	import { parseErrorMsg, setContentConfirm } from '$lib/helpers/ContentConfirmHelpers';
+	import ErrorMessageField from '$lib/components/ErrorMessageField.svelte';
 	import LoadingDialog from '$lib/components/loading/LoadingDialog.svelte';
-	import OtpPin from './(components)/OtpPin.svelte';
-	import Timer from '../../../../lib/components/timer/Timer.svelte';
+	import Timer from '$lib/components/timer/Timer.svelte';
 	import TimerHelper from '$lib/components/timer/TimerHelper';
+	import OtpPin from './(components)/OtpPin.svelte';
 
-	let confirmOtpSubmit: HTMLFormElement = $state();
+	let confirmOtpSubmit: HTMLFormElement;
 	let isErrorOtp: boolean = $state(false);
 	let isLoading: boolean = $state(false);
 	let isResend: boolean = $state(false);
-	let otpValue: string[] = [];
-	let contentConfirm: ContentConfirmType;
+	let otpValue: string[] = $state([]);
+	let contentConfirm: ContentConfirmType = $state(setContentConfirm());
 
-	let timerHelper = $state(new TimerHelper().setDuration({ second: 10 }).run());
+	let timerHelper: TimerHelper = new TimerHelper().setDuration({ second: 10 }).run();
 	timerHelper.onFinish = () => (isResend = true);
 
 	const confirmOtpEnhance: SubmitFunction = ({ formData }) => {
@@ -28,16 +29,18 @@
 
 			if (result.type === 'success') {
 				isErrorOtp = false;
+				contentConfirm = setContentConfirm();
 
 				return;
 			}
 
 			isErrorOtp = true;
-			parseErrorMsg(result);
+			const errMsg: string = parseErrorMsg(result);
+			contentConfirm = setContentConfirm({ desc: errMsg, errMsg });
 		};
 	};
 
-	const onConfirmOtp = (evn: CustomEvent) => {
+	const onConfirmOtp = (evn?: CustomEvent) => {
 		otpValue = evn?.detail?.otpValue ?? [];
 		const someAreEmpty = otpValue.some((elm) => (elm ?? '') === '');
 
@@ -63,15 +66,20 @@
 <article>
 	<h4>Verifikasi OTP</h4>
 
-	<OtpPin isError={isErrorOtp} on:Input={(evn) => onConfirmOtp(evn)} />
+	<OtpPin isError={isErrorOtp} onInput={(evn) => onConfirmOtp(evn)} />
 
 	<div class="resend-timer">
 		<button type="button" class:resend={isResend} onclick={() => (isResend ? onResend() : null)}>
 			Resend Code
 		</button>
 
-		<Timer bind:timerHelper />
+		<Timer {timerHelper} />
 	</div>
+
+	<ErrorMessageField
+		isError={(contentConfirm?.errMsg ?? '') !== ''}
+		message={contentConfirm?.errMsg ?? ''}
+	/>
 </article>
 
 <style lang="less">

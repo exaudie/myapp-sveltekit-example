@@ -3,11 +3,11 @@
 	import LabelTop from '$lib/components/LabelTop.svelte';
 	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutThreeColumn.svelte';
 	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import { getDateISO, parseToDate } from '$lib/helpers/DateFormaterMoment';
+	import { getIsoFormDate, parseToDate } from '$lib/helpers/DateFormaterMoment';
 
 	const toDay = new Date();
 
-	let dateStringValue: string = $state(getDateISO(toDay));
+	let dateStringValue: string = $state(getIsoFormDate(toDay));
 </script>
 
 <LabelTop label="Date Input String">
@@ -26,7 +26,7 @@
 	</LabelTop>
 
 	<LabelTop label="Date UTC Iso">
-		<p>{getDateISO(new Date(toDay.toLocaleString('en-US', { timeZone: 'UTC' })))}</p>
+		<p>{getIsoFormDate(new Date(toDay.toLocaleString('en-US', { timeZone: 'UTC' })))}</p>
 	</LabelTop>
 
 	<LabelTop label="Date parseToDate">

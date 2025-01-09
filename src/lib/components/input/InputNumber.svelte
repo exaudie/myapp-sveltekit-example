@@ -1,10 +1,14 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
-
-	import type { ValidateType } from '$lib/types/ValidateType';
-	import type { HTMLInputAttributes } from 'svelte/elements';
+	import type {
+		OnBlur,
+		OnFocus,
+		OnInput,
+		OnKeypress,
+		OnValidate
+	} from '$lib/interface/CommonInterface';
+	import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
 	import { removeSeparator, setIntlThousandSeparator } from '$lib/helpers/NumberFormatter';
-	import { createEventDispatcher, onMount } from 'svelte';
+	import { onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import InputBasic from './InputBasic.svelte';
 
@@ -13,7 +17,7 @@
 		id?: string;
 		name?: string;
 		placeholder?: string;
-		autocomplete?: string;
+		autocomplete?: FullAutoFill;
 		value: string;
 		valueAlign?: 'start' | 'end' | 'center';
 		required?: boolean;
@@ -29,7 +33,11 @@
 		isErrorReactive?: boolean;
 		isError?: boolean;
 		errorMessage?: string;
-		onValidate?: any;
+		onInput?: OnInput;
+		onFocus?: OnFocus;
+		onBlur?: OnBlur;
+		onKeypress?: OnKeypress;
+		onValidate?: OnValidate;
 	}
 
 	let {
@@ -53,7 +61,11 @@
 		isErrorReactive = $bindable(false),
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
-		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+		onValidate,
+		onInput,
+		onFocus,
+		onBlur,
+		onKeypress
 	}: Props = $props();
 
 	const decimal = separator == '.' ? ',' : '.';
@@ -63,8 +75,6 @@
 		`^(${prefNeg}[1-9]{1}[${separator}\\d]*)[${decimal}]?\\d{0,${toFixed}}$`
 	);
 	const regNumOnly = new RegExp(`^[\\d]*$`);
-
-	const dispatch = createEventDispatcher();
 
 	const setNominalOnly = (value: string) => {
 		let newValue: string = '';
@@ -112,32 +122,37 @@
 		return newValue;
 	};
 
-	const onInput = () => {
-		dispatch('Input');
+	const onInputDelegate = () => {
+		onInput?.();
 
 		value = setNominalOnly(value);
 		value = setIsMaxNum(value);
 		value = withSeparator ? setToSpar(value) : value;
 	};
 
-	const onFocus = () => {
-		dispatch('Focus');
-
+	const onFocusDelegate = () => {
 		isErrorReactive = true;
+
+		onFocus?.();
 	};
 
-	const onBlur = () => dispatch('Blur');
+	const onBlurDelegate = () => onBlur?.();
 
-	const onKeypress = (evn: CustomEvent) => {
+	const onKeypressDelegate = (evn?: KeyboardEvent) => {
+		if (!evn) return;
 		/// to ensure users can only enter numbers
-		if (type === 'number' && !regNumOnly.test(evn.detail.key)) evn.detail.preventDefault();
+		if (type === 'number' && !regNumOnly.test(evn.key)) evn.preventDefault();
 
-		dispatch('Keypress', evn);
+		onKeypress?.(evn);
 	};
 
-	run(() => {
-		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
-	});
+	const onValidateDelegate = (p: { value: string }) => {
+		if (!isErrorReactive) return;
+
+		({ isError, errorMessage } = onValidate?.(p.value) ?? { isError: false, errorMessage: '' });
+	};
+
+	$effect(() => onValidateDelegate({ value }));
 
 	onMount(() => (value = withSeparator ? setToSpar(value) : value));
 </script>
@@ -158,10 +173,10 @@
 		{valueAlign}
 		bind:value
 		bind:isError
-		on:Input={onInput}
-		on:Focus={onFocus}
-		on:Blur={onBlur}
-		on:Keypress={(evn) => onKeypress(evn)}
+		onInput={onInputDelegate}
+		onFocus={onFocusDelegate}
+		onBlur={onBlurDelegate}
+		onKeypress={onKeypressDelegate}
 	/>
 
 	<ErrorMessageField {isError} message={errorMessage} />

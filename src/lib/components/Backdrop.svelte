@@ -1,11 +1,12 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import CloseIcon from '$lib/images/icon/close_icon.svg';
 
 	interface Props {
 		isShow: boolean;
 		withClose?: boolean;
 		withCloseEsc?: boolean;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
 	}
 
 	let { isShow = $bindable(), withClose = false, withCloseEsc = false, children }: Props = $props();

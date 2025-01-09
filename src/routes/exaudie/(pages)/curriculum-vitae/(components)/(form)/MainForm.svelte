@@ -2,7 +2,7 @@
 	import type { CurrculumVitaeScheme } from '$lib/types/CurriculumVitaeType';
 	import { onDestroy, onMount } from 'svelte';
 	import { CvStore } from '$lib/stores/CurriculumVitaeStore';
-	import { scrollTopElement } from '$lib/helpers/CommonHelpers';
+	import { scrollIntoView } from '$lib/helpers/CommonHelpers';
 	import { toastNotify } from '$lib/stores/ToastNotifyStore';
 	import {
 		initCvData,
@@ -42,7 +42,7 @@
 	onMount(() => {
 		CvStore.useLocalStorage();
 
-		scrollTopElement({ elementId: 'main#main_content' });
+		scrollIntoView({ elementId: 'main#main_content' });
 	});
 
 	onDestroy(() => unsubscribeCv());

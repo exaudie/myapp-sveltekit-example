@@ -1,11 +1,13 @@
 export const getPersent = (value: number, prm: { from: number }) => (value / prm.from) * 100;
 
-export const scrollTopElement = (prm: { elementId: string }) => {
-	const elm = document.querySelector(prm.elementId);
+export const scrollIntoView = async (p: { elementId: string; isFocus?: boolean }) => {
+	const elm: HTMLElement | null = document.querySelector(p.elementId);
 
 	if (!elm) return;
 
-	elm.scroll({ top: 0, behavior: 'smooth' });
+	elm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+	if (p?.isFocus ?? false) elm.focus({ preventScroll: true });
 };
 
 export const lockScroll = () => {
@@ -16,19 +18,24 @@ export const lockScroll = () => {
 
 export const unLockScroll = () => (window.onscroll = null);
 
-export const toTopScroll = (scrollPoint: number) =>
+export const toTopScroll = (p: { scrollPoint: number }) =>
 	window.scroll({
-		top: scrollPoint,
+		top: p.scrollPoint,
 		behavior: 'smooth'
 	});
 
-export const scrollIntoView = (fieldName: string) => {
-	const elmId = `#${fieldName}`;
+export const scrollIntoPoint = (p: { fieldName: string; gaintPoin?: number }) => {
+	const elmId = `#${p.fieldName}`;
 	const elm = document.querySelector(elmId);
 
 	if (!elm) return;
 
-	const gaint: number = 0;
-	const y = elm.getBoundingClientRect().top - gaint + window.scrollY;
-	toTopScroll(y);
+	const gaint: number = p?.gaintPoin ?? 0;
+	const pointY = elm.getBoundingClientRect().top - gaint + window.scrollY;
+
+	toTopScroll({ scrollPoint: pointY });
+};
+
+export const dispatch = (type: string, detail?: any) => {
+	$host().dispatchEvent(new CustomEvent(type, { detail }));
 };

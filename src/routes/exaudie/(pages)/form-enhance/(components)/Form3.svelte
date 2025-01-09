@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
-
-	import type { ContentConfirmType } from '$lib/types/ ContentConfirmType';
+	import type { ContentConfirmType } from '$lib/types/ContentConfirmType';
 	import type { SubmitFunction } from '../$types';
 	import {
 		failedState,
@@ -45,24 +43,12 @@
 	let { data }: Props = $props();
 
 	let formScheme: FormSchemeType = $state(setFormScheme({ data }));
-	let saveDataSubmit: HTMLFormElement = $state();
+	let saveDataSubmit: HTMLFormElement;
 	let isLoading: boolean = $state(false);
 	let isShowConfirmDialog: boolean = $state(false);
-	let contentConfirm: ContentConfirmType = $state();
+	let contentConfirm: ContentConfirmType = $state({});
 
 	const toogleConfirmDialog = () => (isShowConfirmDialog = !isShowConfirmDialog);
-
-	const parseResponse = (respon?: ResponseDataType) => {
-		if (!(respon?.success ?? false)) {
-			contentConfirm = failedState;
-			toogleConfirmDialog();
-
-			return;
-		}
-
-		contentConfirm = successState;
-		toogleConfirmDialog();
-	};
 
 	const saveDataEnhance: SubmitFunction = ({ formData }) => {
 		isLoading = true;
@@ -74,7 +60,13 @@
 
 			switch (result.type) {
 				case 'success':
-					parseResponse(result?.data?.actionResponse);
+					contentConfirm = successState;
+					toogleConfirmDialog();
+					break;
+
+				case 'failure':
+					contentConfirm = failedState;
+					toogleConfirmDialog();
 					break;
 
 				default:
@@ -108,7 +100,7 @@
 		}
 	};
 
-	run(() => {
+	$effect(() => {
 		formScheme.age.value = setAge({ dayOfBirth: formScheme.dayOfBirth.value });
 	});
 </script>
@@ -125,8 +117,8 @@
 
 <DialogConfirm
 	bind:isShow={isShowConfirmDialog}
-	title={(contentConfirm?.illust ?? '') === '' ? contentConfirm?.title ?? '' : ''}
-	desc={(contentConfirm?.illust ?? '') === '' ? contentConfirm?.desc ?? '' : ''}
+	title={(contentConfirm?.illust ?? '') === '' ? (contentConfirm?.title ?? '') : ''}
+	desc={(contentConfirm?.illust ?? '') === '' ? (contentConfirm?.desc ?? '') : ''}
 	primaryText={contentConfirm?.primaryText ?? 'Ok'}
 	secondaryText={contentConfirm?.secondaryText ?? ''}
 	on:Close={onClose}

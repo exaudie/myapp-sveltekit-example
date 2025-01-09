@@ -1,3 +1,4 @@
+import { fail } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type { DataType, FormSchemeType, ResponseDataType } from './(helpers)/FormHelpers';
 
@@ -26,14 +27,19 @@ export const actions = {
 
 		await new Promise((e) => setTimeout(e, 3000));
 
-		const actionResponse: ResponseDataType = {
-			success: false,
-			status_code: 200,
-			data: payload,
-			message: 'Save data success'
-		};
+		if ((payload?.address ?? []).length > 20)
+			return {
+				success: true,
+				status_code: 200,
+				data: payload,
+				message: 'Save data success'
+			} as ResponseDataType;
 
-		return { actionResponse };
+		return fail(400, {
+			success: false,
+			status_code: 400,
+			message: 'Save data failed'
+		} as ResponseDataType);
 	}
 };
 

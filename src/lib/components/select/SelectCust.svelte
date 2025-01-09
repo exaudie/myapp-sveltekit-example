@@ -1,12 +1,10 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
-
+	import type { OnChange, OnFocus, OnValidate } from '$lib/interface/CommonInterface';
 	import type { OptionsItemType } from '$lib/types/OptionsItemType';
-	import type { ValidateType } from '$lib/types/ValidateType';
-	import { createEventDispatcher, onMount } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
+	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 	import SelectBasic from './SelectBasic.svelte';
-	import ErrorMessageField from '../ErrorMessageField.svelte';
 
 	interface Props {
 		id?: string;
@@ -22,7 +20,10 @@
 		isErrorReactive?: boolean;
 		isError?: boolean;
 		errorMessage?: string;
-		onValidate?: any;
+		children?: Snippet;
+		onChange?: OnChange;
+		onFocus?: OnFocus;
+		onValidate?: OnValidate;
 	}
 
 	let {
@@ -39,17 +40,18 @@
 		isErrorReactive = $bindable(false),
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
-		onValidate = (value: string): ValidateType => ({ isError: false, errorMessage: '' })
+		children,
+		onValidate,
+		onChange,
+		onFocus
 	}: Props = $props();
 
 	let optionList: OptionsItemType[] = $state([]);
 
-	const dispatch = createEventDispatcher();
+	const onChangeDelegate = () => onChange?.();
 
-	const onChange = () => dispatch('Change');
-
-	const onFocus = () => {
-		dispatch('onFocus');
+	const onFocusDelegate = () => {
+		onFocus?.();
 
 		isErrorReactive = true;
 	};
@@ -62,9 +64,13 @@
 		return options as OptionsItemType[];
 	};
 
-	run(() => {
-		if (isErrorReactive) ({ isError, errorMessage } = onValidate(value));
-	});
+	const onValidateDelegate = (p: { value: string }) => {
+		if (!isErrorReactive) return;
+
+		({ isError, errorMessage } = onValidate?.(p.value) ?? { isError: false, errorMessage: '' });
+	};
+
+	$effect(() => onValidateDelegate({ value }));
 
 	onMount(() => (optionList = setOptionList(options)));
 </script>
@@ -80,16 +86,20 @@
 		{valueAlign}
 		bind:value
 		bind:isError
-		on:Change={onChange}
-		on:Focus={onFocus}
+		onChange={onChangeDelegate}
+		onFocus={onFocusDelegate}
 	>
-		<ShowHidden isShow={emptyOptions !== ''}>
-			<option value="">{emptyOptions}</option>
-		</ShowHidden>
+		{@render children?.()}
 
-		{#each optionList as opt}
-			<option value={opt.value}>{opt.label}</option>
-		{/each}
+		<ShowHidden isShow={!children}>
+			<ShowHidden isShow={emptyOptions !== ''}>
+				<option value="">{emptyOptions}</option>
+			</ShowHidden>
+
+			{#each optionList as opt}
+				<option value={opt.value}>{opt.label}</option>
+			{/each}
+		</ShowHidden>
 	</SelectBasic>
 
 	<ErrorMessageField {isError} message={errorMessage} />

@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { HTMLInputAttributes } from 'svelte/elements';
-	import { createEventDispatcher } from 'svelte';
+	import type { OnBlur, OnFocus, OnInput, OnKeypress } from '$lib/interface/CommonInterface';
+	import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
 
 	interface Props {
 		type?: HTMLInputElement['type'];
 		id?: string;
 		name?: string;
 		placeholder?: string;
-		autocomplete?: string;
+		autocomplete?: FullAutoFill;
 		value: string;
 		valueAlign?: 'start' | 'end' | 'center';
 		required?: boolean;
@@ -17,6 +17,10 @@
 		max?: HTMLInputAttributes['max'];
 		min?: HTMLInputAttributes['min'];
 		isError?: boolean;
+		onInput?: OnInput;
+		onFocus?: OnFocus;
+		onBlur?: OnBlur;
+		onKeypress?: OnKeypress;
 	}
 
 	let {
@@ -33,19 +37,18 @@
 		maxlength = null,
 		max = null,
 		min = null,
-		isError = false
+		isError = $bindable(false),
+		onInput,
+		onFocus,
+		onBlur,
+		onKeypress
 	}: Props = $props();
-
-	const dispatch = createEventDispatcher();
 
 	const typeAction = (node: HTMLInputElement) => {
 		node.type = type;
 	};
 
-	const onInput = () => dispatch('Input');
-	const onFocus = () => dispatch('Focus');
-	const onBlur = () => dispatch('Blur');
-	const onKeypress = (evn: KeyboardEvent) => dispatch('Keypress', evn);
+	const onInputDelegate = () => onInput?.();
 </script>
 
 <input
@@ -64,7 +67,7 @@
 	class="customize"
 	class:error-border={isError}
 	style="--value-align:{valueAlign};"
-	oninput={onInput}
+	oninput={onInputDelegate}
 	onfocus={onFocus}
 	onblur={onBlur}
 	onkeypress={onKeypress}

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { createEventDispatcher } from 'svelte';
+	import type { OnChange, OnFocus } from '$lib/interface/CommonInterface';
+	import { type Snippet } from 'svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 
 	interface Props {
@@ -12,7 +13,9 @@
 		disabled?: boolean;
 		readonly?: boolean;
 		isError?: boolean;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
+		onChange?: OnChange;
+		onFocus?: OnFocus;
 	}
 
 	let {
@@ -24,21 +27,21 @@
 		required = false,
 		disabled = false,
 		readonly = false,
-		isError = false,
-		children
+		isError = $bindable(false),
+		children,
+		onFocus,
+		onChange
 	}: Props = $props();
 
 	let isPlaceholder: boolean = $state(true);
 
-	const dispatch = createEventDispatcher();
-
-	const onChange = () => {
-		dispatch('Change');
+	const onChangeDelegate = () => {
+		onChange?.();
 
 		isPlaceholder = false;
 	};
 
-	const onFocus = () => dispatch('Focus');
+	const onFocusDelegate = () => onFocus?.();
 </script>
 
 <select
@@ -52,8 +55,8 @@
 	class:error-border={isError}
 	class:empty-value={value === ''}
 	style="--value-align:{valueAlign};"
-	onchange={onChange}
-	onfocus={onFocus}
+	onchange={onChangeDelegate}
+	onfocus={onFocusDelegate}
 >
 	<ShowHidden isShow={isPlaceholder}>
 		<option value="" disabled={true} selected={true} hidden={true}>{placeholder}</option>

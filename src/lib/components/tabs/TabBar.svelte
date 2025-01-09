@@ -1,20 +1,22 @@
 <script lang="ts">
 	import type TabBarHelper from '$lib/components/tabs/TabBarHelper';
-	import { createEventDispatcher } from 'svelte';
-
+	import type { OnClick } from '$lib/interface/CommonInterface';
+	import type { Snippet } from 'svelte';
+	/**
+	 *  cannot implement on svelte 5(five)
+	 */
 	interface Props {
 		navHelper: TabBarHelper;
 		isAutoNav?: boolean;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
+		onTabClick?: OnClick;
 	}
 
-	let { navHelper = $bindable(), isAutoNav = true, children }: Props = $props();
+	let { navHelper = $bindable(), isAutoNav = true, children, onTabClick }: Props = $props();
 
-	const dispatch = createEventDispatcher();
-
-	const onTabClick = (value: number) => {
-		dispatch('TabClick', { value });
-
+	const onTabClickDelegate = (value: number) => {
+		const callBack = { detail: { value } } as CustomEvent;
+		onTabClick?.(callBack);
 		if (isAutoNav) navHelper.setActive = value;
 	};
 </script>
@@ -26,7 +28,7 @@
 			<button
 				class:disabled={!isEnabled}
 				class:item-selected={item.value == navHelper.getActive}
-				onclick={() => (isEnabled ? onTabClick(item.value) : null)}
+				onclick={() => (isEnabled ? onTabClickDelegate(item.value) : null)}
 			>
 				{item.label}
 			</button>
@@ -78,11 +80,11 @@
 			border-bottom: 2px solid rgba(0, 0, 255, 0.5);
 		}
 
-		.disabled,
-		.disabled :hover {
-			cursor: default;
-			color: rgba(128, 128, 128, 0.3) !important;
-		}
+		// .disabled,
+		// .disabled :hover {
+		// 	cursor: default;
+		// 	color: rgba(128, 128, 128, 0.3) !important;
+		// }
 	}
 
 	.tab-page {
