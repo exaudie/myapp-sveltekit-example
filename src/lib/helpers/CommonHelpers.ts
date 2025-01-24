@@ -39,3 +39,9 @@ export const scrollIntoPoint = (p: { fieldName: string; gaintPoin?: number }) =>
 export const dispatch = (type: string, detail?: any) => {
 	$host().dispatchEvent(new CustomEvent(type, { detail }));
 };
+
+export const findFieldError = (p: { scheme: { [key: string]: any } }) => {
+	const entries = Object.entries(p.scheme);
+	const findEntrieError = entries.find((val) => val[1]?.isError ?? false);
+	if (findEntrieError) return findEntrieError[1];
+};
