@@ -35,6 +35,7 @@
 	import FormRightRow from '$lib/components/layout-style/form-left-title/FormRightRow.svelte';
 	import LoadingDialog from '$lib/components/loading/LoadingDialog.svelte';
 	import SelectCust from '$lib/components/select/SelectCust.svelte';
+	import { findFieldError, scrollIntoView } from '$lib/helpers/CommonHelpers';
 
 	interface Props {
 		data: DataType | undefined;
@@ -79,15 +80,18 @@
 	const onSave = async () => {
 		const parse = await zFormScheme.safeParseAsync(formScheme);
 
-		if (!parse.success) {
-			const errMsg = parse.error.format();
-			formScheme = setFormScheme({ form: formScheme, err: errMsg });
+		if (parse.success) {
+			contentConfirm = saveConfirm;
+			toogleConfirmDialog();
 
 			return;
 		}
 
-		contentConfirm = saveConfirm;
-		toogleConfirmDialog();
+		const errMsg = parse.error.format();
+		formScheme = setFormScheme({ form: formScheme, err: errMsg });
+
+		const fieldError = findFieldError({ scheme: formScheme });
+		if (fieldError) scrollIntoView({ elementId: `#${fieldError?.id ?? ''}` });
 	};
 
 	const onClose = () => {};
@@ -139,7 +143,7 @@
 			<FormRightGrid>
 				<LabelTop label="First Name">
 					<InputText
-						id="firstName"
+						id={formScheme.firstName.id ?? ''}
 						placeholder="Enter First Name"
 						bind:isError={formScheme.firstName.isError}
 						bind:errorMessage={formScheme.firstName.errorMsg}
@@ -150,7 +154,7 @@
 
 				<LabelTop label="Last Name">
 					<InputText
-						id="lastName"
+						id={formScheme.lastName.id ?? ''}
 						placeholder="Enter Last Name"
 						bind:isError={formScheme.lastName.isError}
 						bind:errorMessage={formScheme.lastName.errorMsg}
@@ -161,7 +165,7 @@
 
 				<LabelTop label="Day Of Birth">
 					<InputDate
-						id="dayOfBirth"
+						id={formScheme.dayOfBirth.id ?? ''}
 						bind:isError={formScheme.dayOfBirth.isError}
 						bind:errorMessage={formScheme.dayOfBirth.errorMsg}
 						bind:value={formScheme.dayOfBirth.value}
@@ -172,7 +176,7 @@
 				<LabelTop label="Age">
 					<SuffixField suffixText="Year">
 						<InputNumber
-							id="age"
+							id={formScheme.age.id ?? ''}
 							placeholder="Year age"
 							readonly={true}
 							isErrorReactive={formScheme.age.value !== ''}
@@ -187,7 +191,8 @@
 
 			<LabelTop label="About Me">
 				<TextAreaCust
-					placeholder="Enter Last Name"
+					id={formScheme.aboutMe.id ?? ''}
+					placeholder="Enter About Me"
 					bind:isError={formScheme.aboutMe.isError}
 					bind:errorMessage={formScheme.aboutMe.errorMsg}
 					bind:value={formScheme.aboutMe.value}
@@ -201,6 +206,7 @@
 	<FormLeftTitle title="Alamat">
 		<LabelTop label="Complete Address">
 			<TextAreaCust
+				id={formScheme.address.id ?? ''}
 				placeholder="Enter Complete Address"
 				bind:isError={formScheme.address.isError}
 				bind:errorMessage={formScheme.address.errorMsg}
@@ -214,6 +220,7 @@
 		<FormRightGrid>
 			<LabelTop label="Last Education">
 				<SelectCust
+					id={formScheme.education.id ?? ''}
 					placeholder="Select Education"
 					emptyOptions="Empty"
 					options={educationList}

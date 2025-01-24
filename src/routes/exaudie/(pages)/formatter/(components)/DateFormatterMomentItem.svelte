@@ -7,7 +7,7 @@
 
 	const toDay = new Date();
 
-	let dateStringValue: string = $state(getIsoFormDate(toDay));
+	let dateStringValue: string = $state(getIsoFormDate({ date: toDay }));
 </script>
 
 <LabelTop label="Date Input String">
@@ -26,7 +26,7 @@
 	</LabelTop>
 
 	<LabelTop label="Date UTC Iso">
-		<p>{getIsoFormDate(new Date(toDay.toLocaleString('en-US', { timeZone: 'UTC' })))}</p>
+		<p>{getIsoFormDate({ date: new Date(toDay.toLocaleString('en-US', { timeZone: 'UTC' })) })}</p>
 	</LabelTop>
 
 	<LabelTop label="Date parseToDate">
