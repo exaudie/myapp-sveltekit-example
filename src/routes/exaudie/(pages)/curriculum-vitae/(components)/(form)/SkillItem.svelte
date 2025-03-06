@@ -1,22 +1,19 @@
 <script lang="ts">
+	import type { OnClick } from '$lib/interface/CommonInterface';
 	import type { SkillsScheme } from '$lib/types/CurriculumVitaeType';
-	import { createEventDispatcher } from 'svelte';
 	import LabelTop from '$lib/components/LabelTop.svelte';
 	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
 	import InputBasic from '$lib/components/input/InputBasic.svelte';
-	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
 	import InputNumber from '$lib/components/input/InputNumber.svelte';
+	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
 
 	interface Props {
 		scheme: SkillsScheme;
+		onDelete?: OnClick;
 	}
 
-	let { scheme = $bindable() }: Props = $props();
-
-	const dispatch = createEventDispatcher();
-
-	const onDelete = () => dispatch('Delete');
+	let { scheme = $bindable(), onDelete }: Props = $props();
 </script>
 
 <section>
@@ -36,7 +33,7 @@
 	</GridLayoutTwoColumn>
 
 	<div class="btn-wrap">
-		<ButtonIcon theme="danger" isOutline={true} icon={DeleteIcon} on:Click={onDelete} />
+		<ButtonIcon theme="danger" isOutline={true} icon={DeleteIcon} onClick={onDelete} />
 	</div>
 </section>
 

@@ -3,7 +3,7 @@
 	import CameraHelper from '$lib/helpers/CameraHelper';
 	import ShowHidden from '../ShowHidden.svelte';
 
-	let video: HTMLVideoElement = $state();
+	let video: HTMLVideoElement;
 	let camera: CameraHelper;
 	let errorMessage: string = $state('');
 
@@ -32,7 +32,7 @@
 		</video>
 
 		<div class="footer-camera">
-			<button onclick={onCapture}></button>
+			<button type="button" aria-label="capture" onclick={onCapture}></button>
 		</div>
 	</ShowHidden>
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	let filesUp: HTMLInputElement = $state();
+	let filesUp: HTMLInputElement;
 	let previewSrc: string = $state('');
 </script>
 

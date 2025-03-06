@@ -1,13 +1,15 @@
 <script lang="ts">
+	import type { OnClick } from '$lib/interface/CommonInterface';
 	import type { ThemeButton, ThemeButtonType } from '$lib/types/ThemeButtonType';
-	import { createEventDispatcher } from 'svelte';
+	import type { Snippet } from 'svelte';
 
 	interface Props {
 		type?: HTMLButtonElement['type'];
 		label?: string;
 		isOutline?: boolean;
 		theme?: ThemeButtonType;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
+		onClick?: OnClick;
 	}
 
 	let {
@@ -15,10 +17,9 @@
 		label = 'button',
 		isOutline = false,
 		theme = 'primary',
-		children
+		children,
+		onClick
 	}: Props = $props();
-
-	let dispatch = createEventDispatcher();
 
 	const textPrimary: string = '#343a40';
 
@@ -56,8 +57,6 @@
 			borderColorAct: '#d1d2eb'
 		}
 	};
-
-	const onClick = () => dispatch('Click');
 </script>
 
 <button
@@ -72,7 +71,7 @@
 	      --border-color-hover:{themes[theme].borderColorHov};
 				--bg-color-active:{themes[theme].bgColorAct};
 	      --border-color-active:{themes[theme].borderColorAct};"
-	onclick={onClick}
+	onclick={() => onClick?.()}
 >
 	{#if children}{@render children()}{:else}{label}{/if}
 </button>

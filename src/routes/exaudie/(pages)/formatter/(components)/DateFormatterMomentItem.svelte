@@ -29,7 +29,19 @@
 		<p>{getIsoFormDate({ date: new Date(toDay.toLocaleString('en-US', { timeZone: 'UTC' })) })}</p>
 	</LabelTop>
 
-	<LabelTop label="Date parseToDate">
-		<p>{''}</p>
+	<LabelTop label={`parseToDate "2025-02-05T00:00:00.000Z"`}>
+		<p>{parseToDate('2025-02-05T00:00:00.000Z')}</p>
+	</LabelTop>
+
+	<LabelTop label={`parseToDate "2025-02-05"`}>
+		<p>{parseToDate('2025-02-05')}</p>
+	</LabelTop>
+
+	<LabelTop label={`parseToDate "2025-02-05 00:00:00"`}>
+		<p>{parseToDate('2025-02-05 00:00:00')}</p>
+	</LabelTop>
+
+	<LabelTop label={`Date.parse "2025-02-05 00:00:00"`}>
+		<p>{Date.parse('2025-02-05 00:00:00')}</p>
 	</LabelTop>
 </GridLayoutThreeColumn>

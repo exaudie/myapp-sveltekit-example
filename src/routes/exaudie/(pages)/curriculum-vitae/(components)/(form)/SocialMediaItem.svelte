@@ -30,7 +30,7 @@
 	</GridLayoutTwoColumn>
 
 	<div class="btn-wrap">
-		<ButtonIcon theme="danger" isOutline={true} icon={DeleteIcon} on:Click={onDelete} />
+		<ButtonIcon theme="danger" isOutline={true} icon={DeleteIcon} onClick={onDelete} />
 	</div>
 </section>
 

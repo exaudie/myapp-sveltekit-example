@@ -27,12 +27,12 @@
 
 <HeaderExpand title="Social Media" titleSize="1.2em" titleColor="--text-primary">
 	<article>
-		{#each schemes as scheme}
-			<SocialMediaItem bind:scheme on:Delete={() => onDelSosmed(scheme)} />
+		{#each schemes as scheme, index}
+			<SocialMediaItem bind:scheme={schemes[index]} on:Delete={() => onDelSosmed(scheme)} />
 		{/each}
 
 		<div class="btn-wrap">
-			<ButtonIcon theme="primary" isOutline={true} icon={AddIcon} on:Click={onAddSosmed} />
+			<ButtonIcon theme="primary" isOutline={true} icon={AddIcon} onClick={onAddSosmed} />
 		</div>
 	</article>
 </HeaderExpand>
