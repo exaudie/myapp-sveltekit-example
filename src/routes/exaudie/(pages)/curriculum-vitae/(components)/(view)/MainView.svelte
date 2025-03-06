@@ -27,20 +27,20 @@
 	let { isEdit = $bindable() }: Props = $props();
 
 	let cvData: CurrculumVitae = $state(initCvData);
-	let generatePdfForm: HTMLFormElement = $state();
+	let generatePdfForm: HTMLFormElement;
 	let sourcePdf: string = $state('');
 	let isLoading: boolean = $state(true);
 	let isDownload: boolean = false;
 	let isShowPdfDialog: boolean = $state(false);
 
-	const personName: string[] = [
+	const personName: string[] = $derived([
 		'exaudiecv',
 		cvData.personalInfo.firstName,
 		cvData.personalInfo.lastName,
 		`${new Date().getTime()}`
-	];
+	]);
 
-	const fileNamePdf: string = personName.join('_');
+	const fileNamePdf: string = $derived(personName.join('_'));
 
 	const unsubscribeCv = CvStore.subscribe((data) => {
 		isLoading = false;
@@ -143,15 +143,15 @@
 <VerticalSpace height="48px" />
 <div class="button-layout">
 	<div class="button-wrap">
-		<Button label="Edit Information" isOutline={true} on:Click={onEdit} />
+		<Button label="Edit Information" isOutline={true} onClick={onEdit} />
 	</div>
 
 	<div class="button-wrap">
-		<Button label="Generate CV" isOutline={true} on:Click={onGenerate} />
+		<Button label="Generate CV" isOutline={true} onClick={onGenerate} />
 	</div>
 
 	<div class="button-wrap">
-		<ButtonIcon icon={DownloadIcon} label="Download CV" isOutline={true} on:Click={onDownload} />
+		<ButtonIcon icon={DownloadIcon} label="Download CV" isOutline={true} onClick={onDownload} />
 	</div>
 </div>
 

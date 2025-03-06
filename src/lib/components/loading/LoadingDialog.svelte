@@ -7,7 +7,7 @@
 		isShow: boolean;
 	}
 
-	let { isShow }: Props = $props();
+	let { isShow = $bindable() }: Props = $props();
 </script>
 
 <ShowHidden {isShow}>

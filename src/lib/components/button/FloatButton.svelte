@@ -1,4 +1,6 @@
 <script lang="ts">
+	import type { OnClick } from '$lib/interface/CommonInterface';
+
 	interface Props {
 		icon: string;
 		onClick?: OnClick;
@@ -7,7 +9,7 @@
 	let { icon, onClick }: Props = $props();
 </script>
 
-<button onclick={onClick}>
+<button onclick={() => onClick?.()}>
 	<img src={icon} alt="float" />
 </button>
 

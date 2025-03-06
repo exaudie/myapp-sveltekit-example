@@ -34,11 +34,15 @@
 <HeaderExpand title="Education" titleSize="1.2em" titleColor="--text-primary">
 	<article>
 		{#each schemes as scheme, index}
-			<EducationItem bind:scheme indexScheme={index} on:Delete={() => onDelEducation(scheme)} />
+			<EducationItem
+				bind:scheme={schemes[index]}
+				indexScheme={index}
+				on:Delete={() => onDelEducation(scheme)}
+			/>
 		{/each}
 
 		<div class="btn-wrap">
-			<ButtonIcon theme="primary" isOutline={true} icon={AddIcon} on:Click={onAddEducation} />
+			<ButtonIcon theme="primary" isOutline={true} icon={AddIcon} onClick={onAddEducation} />
 		</div>
 	</article>
 </HeaderExpand>

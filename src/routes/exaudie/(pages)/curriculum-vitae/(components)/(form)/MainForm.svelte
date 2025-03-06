@@ -69,11 +69,11 @@
 <VerticalSpace height="48px" />
 <div class="button-layout">
 	<div class="button-wrap">
-		<Button label="Cancel" theme="warning" isOutline={true} on:Click={onCancel} />
+		<Button label="Cancel" theme="warning" isOutline={true} onClick={onCancel} />
 	</div>
 
 	<div class="button-wrap">
-		<Button label="Save" on:Click={onSave} />
+		<Button label="Save" onClick={onSave} />
 	</div>
 </div>
 
