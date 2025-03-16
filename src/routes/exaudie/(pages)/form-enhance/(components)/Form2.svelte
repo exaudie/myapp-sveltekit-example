@@ -124,7 +124,7 @@
 			</div>
 
 			<div class="item2">
-				<Button label="save" on:Click={onSave} />
+				<Button label="save" onClick={onSave} />
 			</div>
 		</div>
 	</FormLeftTitle>
