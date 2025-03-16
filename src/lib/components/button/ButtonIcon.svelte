@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { OnClick } from '$lib/interface/CommonInterface';
 	import type { ThemeButtonType } from '$lib/types/ThemeButtonType';
 	import ShowHidden from '../ShowHidden.svelte';
 	import Button from './Button.svelte';
@@ -9,6 +10,7 @@
 		icon: string;
 		isOutline?: boolean;
 		theme?: ThemeButtonType;
+		onClick?: OnClick;
 	}
 
 	let {
@@ -16,11 +18,12 @@
 		label = '',
 		icon,
 		isOutline = false,
-		theme = 'primary'
+		theme = 'primary',
+		onClick
 	}: Props = $props();
 </script>
 
-<Button {type} {isOutline} {theme} on:Click>
+<Button {type} {isOutline} {theme} {onClick}>
 	<article>
 		<ShowHidden isShow={icon !== ''}>
 			<img src={icon} alt="icon" />

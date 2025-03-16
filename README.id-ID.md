@@ -3,6 +3,7 @@
 - [Mengunci scroll window](#mengunci-scroll-window)
 - [Menggunakan Checkbox](#menggunakan-checkbox)
 - [Menggunakan Radio button](#menggunakan-radio-button)
+- [Menggunakan crypto-js](#menggunakan-crypto-js)
 
 # Mengunci scroll window
 
@@ -103,3 +104,14 @@ Satu pilihan menggunakan radio button
 
 <p>Nilai terpilih: {value}</p>
 ```
+
+# Menggunakan crypto-js
+
+```
+npm install crypto-js
+npm install --save @types/crypto-js
+```
+
+CryptoJS.AES.encrypt(value, PUBLIC_SECRET_KEY).toString()
+
+CryptoJS.AES.decrypt(value, PUBLIC_SECRET_KEY).toString(CryptoJS.enc.Utf8);

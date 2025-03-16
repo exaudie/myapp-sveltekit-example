@@ -103,36 +103,43 @@ export const setFormScheme = (p?: {
 	err?: ZodFormattedError<FormSchemeType>;
 }): FormSchemeType => ({
 	firstName: {
+		id: 'firstName',
 		value: p?.data?.first_name ?? isEmptyTo(p?.form?.firstName?.value),
 		isError: isDefine(p?.err?.firstName?.value?._errors[0]),
 		errorMsg: isEmptyTo(p?.err?.firstName?.value?._errors[0])
 	},
 	lastName: {
+		id: 'lastName',
 		value: p?.data?.last_name ?? isEmptyTo(p?.form?.lastName?.value),
 		isError: isDefine(p?.err?.lastName?.value?._errors[0]),
 		errorMsg: isEmptyTo(p?.err?.lastName?.value?._errors[0])
 	},
 	dayOfBirth: {
+		id: 'dayOfBirth',
 		value: p?.data?.day_of_birth ?? isEmptyTo(p?.form?.dayOfBirth?.value),
 		isError: isDefine(p?.err?.dayOfBirth?.value?._errors[0]),
 		errorMsg: isEmptyTo(p?.err?.dayOfBirth?.value?._errors[0])
 	},
 	age: {
+		id: 'age',
 		value: p?.data?.age ?? isEmptyTo(p?.form?.age?.value),
 		isError: isDefine(p?.err?.age?.value?._errors[0]),
 		errorMsg: isEmptyTo(p?.err?.age?.value?._errors[0])
 	},
 	aboutMe: {
+		id: 'aboutMe',
 		value: p?.data?.about_me ?? isEmptyTo(p?.form?.aboutMe?.value),
 		isError: isDefine(p?.err?.aboutMe?.value?._errors[0]),
 		errorMsg: isEmptyTo(p?.err?.aboutMe?.value?._errors[0])
 	},
 	address: {
+		id: 'address',
 		value: p?.data?.address ?? isEmptyTo(p?.form?.address?.value),
 		isError: isDefine(p?.err?.address?.value?._errors[0]),
 		errorMsg: isEmptyTo(p?.err?.address?.value?._errors[0])
 	},
 	education: {
+		id: 'education',
 		value: p?.data?.education ?? isEmptyTo(p?.form?.education?.value),
 		isError: isDefine(p?.err?.education?.value?._errors[0]),
 		errorMsg: isEmptyTo(p?.err?.education?.value?._errors[0])

@@ -1,3 +1,6 @@
+import moment from 'moment';
+import { isEmptyTo } from './DefaultValue';
+
 export const parseToDate = (value?: string, prm?: { defValue?: string }) => {
 	try {
 		return dateParse(value);
@@ -8,12 +11,40 @@ export const parseToDate = (value?: string, prm?: { defValue?: string }) => {
 
 const dateParse = (value?: string) => {
 	try {
-		const dateValue = new Date(value ?? '');
-		const dateUTC = new Date(dateValue.toLocaleString('en-US', { timeZone: 'UTC' }));
+		const clerVal = isEmptyTo(value, { defValue: '' });
+		if (clerVal === '') throw Error('Parameter is empty!');
 
-		if (isNaN(dateUTC.getTime())) throw new Error(`${dateUTC}`);
+		const regIsoDate = RegExp(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z$/);
 
-		return dateUTC;
+		if (regIsoDate.test(clerVal)) return getDateFormIso({ isoDate: clerVal });
+
+		if (RegExp(/^\d{4}-\d{2}-\d{2}$/).test(clerVal)) return new Date(clerVal);
+
+		const allowedFormats2: boolean[] = [
+			RegExp(/^\d{2}\/\d{2}\/\d{4}$/).test(clerVal),
+			RegExp(/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}$/).test(clerVal)
+		];
+		const splitSpace = clerVal.split(' ');
+		if (allowedFormats2.some((val) => val) && splitSpace.length === 1) {
+			const splitDate = splitSpace[0].split('/');
+
+			return new Date(+splitDate[2], +splitDate[1] - 1, +splitDate[0], 0, 0, 0);
+		}
+		if (allowedFormats2.some((val) => val) && splitSpace.length === 2) {
+			const splitDate = splitSpace[0].split('/');
+			const splitTime = splitSpace[1].split(':');
+
+			return new Date(
+				+splitDate[2],
+				+splitDate[1] - 1,
+				+splitDate[0],
+				+splitTime[0],
+				+splitTime[1],
+				+splitTime[2]
+			);
+		}
+
+		throw Error('Format date invalid!');
 	} catch (error) {
 		if (error instanceof Error) {
 			throw error;
@@ -34,8 +65,17 @@ export const getIsoFormDate = (p: { date: Date }) => {
 const getDateFormIso = (p: { isoDate: string }) => {
 	try {
 		const sourceDate = new Date(p.isoDate);
+
+		if (!isNaN(sourceDate.getTime()) && sourceDate.toISOString() !== p.isoDate) {
+			throw Error('Paremeter are not ISO format dates!');
+		}
+
 		return new Date(sourceDate.toLocaleString('en-US', { timeZone: 'UTC' }));
 	} catch (err) {
-		return null;
+		throw Error(err as string);
 	}
+};
+
+const rrr = () => {
+	moment('');
 };

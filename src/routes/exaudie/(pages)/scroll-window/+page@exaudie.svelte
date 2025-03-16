@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
 	import {
+		findFieldError,
 		lockScroll,
 		scrollIntoView,
 		toTopScroll,
@@ -85,16 +86,7 @@
 		formScheme[keyObj].isError = true;
 		formScheme[keyObj].errorMsg = 'Required';
 
-		let fieldError: InputFieldScheme | undefined;
-
-		for (const key of objKeys) {
-			const field = formScheme[key as keyof FormShemeType];
-
-			if (field?.isError ?? false) {
-				fieldError = field;
-				break;
-			}
-		}
+		const fieldError = findFieldError({ scheme: formScheme });
 
 		idxFieldError = idxFieldError < objKeys.length - 1 ? idxFieldError + 1 : 0;
 

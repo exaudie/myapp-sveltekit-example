@@ -33,11 +33,15 @@
 <HeaderExpand title="Experience" titleSize="1.2em">
 	<article>
 		{#each schemes as scheme, index}
-			<ExperianceItem bind:scheme indexScheme={index} on:Delete={() => onDelExperience(scheme)} />
+			<ExperianceItem
+				bind:scheme={schemes[index]}
+				indexScheme={index}
+				on:Delete={() => onDelExperience(scheme)}
+			/>
 		{/each}
 
 		<div class="btn-wrap">
-			<ButtonIcon theme="primary" isOutline={true} icon={AddIcon} on:Click={onAddExperience} />
+			<ButtonIcon theme="primary" isOutline={true} icon={AddIcon} onClick={onAddExperience} />
 		</div>
 	</article>
 </HeaderExpand>

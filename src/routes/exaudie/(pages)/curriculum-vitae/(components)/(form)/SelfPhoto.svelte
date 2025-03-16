@@ -68,7 +68,7 @@
 
 	<div>
 		<DialogMenu {menuList} bind:isShow={isShowMenu} on:MenuClick={(evn) => onMenuClick(evn)}>
-			<ButtonIcon icon={PersonIcon} label="Edit" isOutline={true} on:Click={toggleShowMenu} />
+			<ButtonIcon icon={PersonIcon} label="Edit" isOutline={true} onClick={toggleShowMenu} />
 		</DialogMenu>
 	</div>
 </section>

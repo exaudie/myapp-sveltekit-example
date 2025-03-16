@@ -24,12 +24,12 @@
 
 <HeaderExpand title="Skills" titleSize="1.2em" titleColor="--text-primary">
 	<article>
-		{#each schemes as scheme}
-			<SkillItem bind:scheme on:Delete={() => onDelSkill(scheme)} />
+		{#each schemes as scheme, index}
+			<SkillItem bind:scheme={schemes[index]} onDelete={() => onDelSkill(scheme)} />
 		{/each}
 
 		<div class="btn-wrap">
-			<ButtonIcon theme="primary" isOutline={true} icon={AddIcon} on:Click={onAddSkill} />
+			<ButtonIcon theme="primary" isOutline={true} icon={AddIcon} onClick={onAddSkill} />
 		</div>
 	</article>
 </HeaderExpand>
