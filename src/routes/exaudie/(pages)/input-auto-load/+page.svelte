@@ -5,6 +5,7 @@
 	import ArrowIcon from '$lib/images/icon/arrow_top_line.svg';
 
 	let pilihan = $state('12');
+
 	const items = [
 		'Utamii',
 		'Kania Utami',
@@ -68,38 +69,33 @@
 		</div>
 
 		<div>
-			<SelectSearch
-				placeholder="Pilih"
-				dataList={items.map((val) => ({ value: val, label: val })).toSorted()}
-				emptyOption={{ value: '-', label: 'Semua' }}
-			/>
-		</div>
-
-		<span>{pilihan}</span>
-
-		<div>
-			<SelectSearch
+			<SelectSearchSv5
 				height="48px"
 				suffixIconSize="16px"
 				suffixIcon={ArrowIcon}
+				suffixIconRotate={false}
 				placeholder="Pilih"
 				dataList={items.map((val, idx) => ({ value: `${idx}`, label: val })).toSorted()}
 				emptyOption={{ value: '-', label: 'Semua' }}
 				bind:value={pilihan}
+				onChange={(e) => console.log('onChange', e)}
 			/>
 		</div>
-	</div>
 
-	<SelectSearchSv5
-		height="48px"
-		suffixIconSize="16px"
-		suffixIcon={ArrowIcon}
-		suffixIconRotate={false}
-		placeholder="Pilih"
-		dataList={items.map((val, idx) => ({ value: `${idx}`, label: val })).toSorted()}
-		emptyOption={{ value: '-', label: 'Semua' }}
-		bind:value={pilihan}
-	/>
+		<div>
+			{#key pilihan}
+				<SelectSearch
+					height="48px"
+					suffixIconSize="16px"
+					suffixIcon={ArrowIcon}
+					placeholder="Pilih"
+					dataList={items.map((val, idx) => ({ value: `${idx}`, label: val })).toSorted()}
+					emptyOption={{ value: '-', label: 'Semua' }}
+					bind:value={pilihan}
+					on:Change={(e) => console.log('onChange', e)}
+				/>{/key}
+		</div>
+	</div>
 </main>
 
 <style>
