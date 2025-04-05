@@ -9,12 +9,11 @@
 	export let dataList: InputFieldScheme[] = [];
 	export let emptyOption: InputFieldScheme | undefined = undefined;
 	export let textIfOptionNotfound: string = '';
-
 	export let height: string = '40px';
 	export let padding: string = '12px 32px 12px 16px';
 	export let suffixIcon: string = '';
 	export let suffixIconSize: string = '24px';
-	export let suffixIconRight: string = '8px';
+	export let suffixIconRightPadding: string = '8px';
 	export let suffixIconRotate: boolean = true;
 
 	let selectItem: HTMLDivElement;
@@ -38,9 +37,9 @@
 	};
 
 	const onClickSelectItem = () => {
+		optionsDataView = dataList;
 		isShowOptionsContent = true;
 		querySearch = '';
-		optionsDataView = dataList;
 		setPlaceHolderView();
 	};
 
@@ -49,7 +48,7 @@
 		querySearch = option?.label ?? '';
 		isShowOptionsContent = false;
 		setPlaceHolderView();
-		dispatch('Change', { values: option });
+		dispatch('Change', option);
 	};
 
 	const setIfCloseOptions = (isShow: boolean) => {
@@ -180,7 +179,7 @@
 				class="suffix-icon"
 				class:suffix-icon-rotate={suffixIconRotate}
 				style="--suffix-icon-size:{suffixIconSize};
-							--suffix-icon-right:{suffixIconRight};"
+							--suffix-icon-right:{suffixIconRightPadding};"
 			>
 				<img src={suffixIcon} alt="icon" />
 			</div>

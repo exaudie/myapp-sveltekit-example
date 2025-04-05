@@ -15,7 +15,7 @@
 		padding?: string;
 		suffixIcon?: string;
 		suffixIconSize?: string;
-		suffixIconRight?: string;
+		suffixIconRightPadding?: string;
 		suffixIconRotate?: boolean;
 		onFocus?: OnFocus;
 		onChange?: OnChange;
@@ -33,7 +33,7 @@
 		padding = '12px 32px 12px 16px',
 		suffixIcon = '',
 		suffixIconSize = '24px',
-		suffixIconRight = '8px',
+		suffixIconRightPadding = '8px',
 		suffixIconRotate = true,
 		onFocus,
 		onChange
@@ -57,9 +57,9 @@
 	};
 
 	const onClickSelectItem = () => {
+		optionsDataView = dataList;
 		isShowOptionsContent = true;
 		querySearch = '';
-		optionsDataView = dataList;
 		setPlaceHolderView();
 	};
 
@@ -69,12 +69,12 @@
 		isShowOptionsContent = false;
 		setPlaceHolderView();
 
-		const callBack = { detail: { values: option } } as CustomEvent;
+		const callBack = { detail: option } as CustomEvent;
 		onChange?.(callBack);
 	};
 
 	const setIfCloseOptions = () => {
-		if (value === '') return;
+		if (isShowOptionsContent || value === '') return;
 
 		querySearch = dataList.find((val) => val.value === value)?.label ?? '';
 	};
@@ -115,7 +115,6 @@
 		const gap: number = 2;
 		const selectItemTopPoint: number = selectItem?.getBoundingClientRect()?.top ?? 0;
 		const selectItemBottomPoint: number = selectItem?.getBoundingClientRect()?.bottom ?? 0;
-		const selectItemHeight: number = selectItem?.clientHeight ?? 0;
 		const optionsContentHeight: number = optionsContent?.clientHeight ?? 0;
 
 		if (selectItemTopPoint > windowHeight || selectItemBottomPoint < 0) {
@@ -125,12 +124,14 @@
 		}
 
 		if (windowHeight - selectItemTopPoint < optionsContentHeight) {
-			optionsContent.style.top = `${selectItemBottomPoint - selectItemHeight - optionsContentHeight - gap}px`;
+			optionsContent.style.top = `auto`;
+			optionsContent.style.bottom = `${windowHeight - selectItemTopPoint + gap * 2}px`;
 
 			return;
 		}
 
 		optionsContent.style.top = `${selectItemBottomPoint + gap}px`;
+		optionsContent.style.bottom = `auto`;
 	};
 
 	const setHPointOptions = () => {
@@ -203,7 +204,7 @@
 				class="suffix-icon"
 				class:suffix-icon-rotate={suffixIconRotate}
 				style="--suffix-icon-size:{suffixIconSize};
-							--suffix-icon-right:{suffixIconRight};"
+							--suffix-icon-right-padding:{suffixIconRightPadding};"
 			>
 				<img src={suffixIcon} alt="icon" />
 			</div>
@@ -324,7 +325,7 @@
 	.suffix-icon {
 		position: absolute;
 		top: 50%;
-		right: var(--suffix-icon-right);
+		right: var(--suffix-icon-right-padding);
 		transform: translateY(-50%);
 		width: fit-content;
 		height: fit-content;
