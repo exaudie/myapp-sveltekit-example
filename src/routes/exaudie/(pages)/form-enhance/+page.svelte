@@ -3,7 +3,7 @@
 	import type { TabItemType } from '$lib/components/tabs/TabItemType';
 	import type { PageData } from './$types';
 	import ShowHidden from '$lib/components/ShowHidden.svelte';
-	import TabBar5 from '$lib/components/tabs/TabBar5.svelte';
+	import TabBarSv5 from '$lib/components/tabs/TabBarSv5.svelte';
 	import Form1 from './(components)/Form1.svelte';
 	import Form2 from './(components)/Form2.svelte';
 	import Form3 from './(components)/Form3.svelte';
@@ -25,7 +25,7 @@
 	const { dataLoad } = data;
 </script>
 
-<TabBar5 bind:navData={navHelper}>
+<TabBarSv5 bind:navData={navHelper}>
 	<ShowHidden isShow={navHelper.active === 1}>
 		<Form1 />
 	</ShowHidden>
@@ -37,7 +37,7 @@
 	<ShowHidden isShow={navHelper.active === 3}>
 		<Form3 data={dataLoad?.data} />
 	</ShowHidden>
-</TabBar5>
+</TabBarSv5>
 
 <style>
 	/* Extra small devices (phones, 600px and down) */

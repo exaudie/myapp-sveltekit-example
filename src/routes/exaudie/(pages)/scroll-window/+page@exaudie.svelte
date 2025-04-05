@@ -14,6 +14,7 @@
 	import InputNumber from '$lib/components/input/InputNumber.svelte';
 	import InputText from '$lib/components/input/InputText.svelte';
 	import SelectCust from '$lib/components/select/SelectCust.svelte';
+	import SelectSearchSv5 from '$lib/components/select/SelectSearchSv5.svelte';
 	import NominalExpand from '$lib/helpers/NominalExpand';
 	import ArrowTopLine from '$lib/images/icon/arrow_top_line.svg';
 	import moment from 'moment';
@@ -319,6 +320,27 @@
 		</div>
 		<p>fieldSelect: {formScheme.fieldSelect.value}</p>
 	</div>
+
+	<SelectSearchSv5
+		dataList={[
+			'Utamii',
+			'Kania Utami',
+			'Dinda Yulianti',
+			'Citra Rahmawati',
+			'Halima Hariyah',
+			'Anastasia Haryanti',
+			'Suwito Mulyadi',
+			'Wawan Situmorang',
+			'Didin Hastuti',
+			'Mansur Puspitasari',
+			'Riski Rohmah',
+			'Gunawan Simanjuntak',
+			'Suparman Simanjuntak',
+			'Mansur Puspitasari Riski Rohmah Gunawan Simanjuntak Suparman Simanjuntak'
+		]
+			.map((val) => ({ value: val, label: val }))
+			.toSorted()}
+	/>
 
 	<div>
 		<h4>Where can I get some?</h4>
