@@ -26,7 +26,7 @@ export const menuItems: MenuItems[] = [
 	{ title: 'Variable Generator', subtitle: '', page: '/var-gen' },
 	{ title: 'Otp Pin', subtitle: '', page: '/otp-pin' },
 	{ title: 'Scroll Window', subtitle: '', page: '/scroll-window' },
+	{ title: 'Grafik', subtitle: '', page: '/chart' },
 	{ title: 'Expand Vew', subtitle: '', page: '/expand-view' },
-	{ title: 'List And Form', subtitle: '', page: '/list-form' },
-	{ title: 'Grafik', subtitle: '', page: '/grafik' }
+	{ title: 'List And Form', subtitle: '', page: '/list-form' }
 ];

@@ -27,6 +27,7 @@
 		position: fixed;
 		bottom: 50px;
 		right: 24px;
+		z-index: 999;
 	}
 
 	button > img {
