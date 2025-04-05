@@ -1,4 +1,56 @@
+import { isDefine } from './DefaultValue';
+
+/**
+ * Mendapatkan nilai perse dari nominal
+ * @param value - `number` sebagian nominal
+ * @param prm - `{from: number }: object` total nominal
+ * @returns nilai persen sebagian nominal dari total nominal
+ *
+ * ### contoh penggunaan :
+ * ```
+ * const nominalTotal = 6000000;
+ * const nominal = 600000;
+ * getPersent(nominal, { from: nominalTotal });
+ * /// return 10 %
+ * ```
+ */
 export const getPersent = (value: number, prm: { from: number }) => (value / prm.from) * 100;
+
+/**
+ * Mengambil object jika nilai dari key tidak undefined atau null
+ * @param p - `object`
+ * @returns  `object`
+ *
+ * ### contoh penggunaan :
+ * ```
+ * getIsDefineSchema({ nama: 'doni' });
+ * /// return { nama: 'doni' }
+ *
+ * getIsDefineSchema({ nama: null });
+ * /// return {}
+ *
+ * const firsName = 'rudi';
+ * const lastName = 'hartono';
+ * getIsDefineSchema({ firsName, lastName });
+ * /// return { firsName: 'rudi', lastName: 'hartono' }
+ * ```
+ */
+export const getIsDefineSchema = (p: { [key: string]: any }) => {
+	let scheme: any[] = [];
+
+	const keys = Object.keys(p);
+	const values = Object.values(p);
+
+	for (const key in keys) {
+		const idx: number = +key;
+
+		if (!isDefine(values[idx])) continue;
+
+		scheme = [...scheme, ...[[keys[idx], values[idx]]]];
+	}
+
+	return Object.fromEntries(scheme);
+};
 
 export const scrollIntoView = async (p: { elementId: string; isFocus?: boolean }) => {
 	const elm: HTMLElement | null = document.querySelector(p.elementId);

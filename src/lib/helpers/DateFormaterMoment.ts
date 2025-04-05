@@ -54,6 +54,11 @@ const dateParse = (value?: string) => {
 	}
 };
 
+/**
+ *
+ * @param p
+ * @returns
+ */
 export const getIsoFormDate = (p: { date: Date }) => {
 	const dateUTC = new Date(p.date.toLocaleString('en-US', { timeZone: 'UTC' }));
 
@@ -62,7 +67,12 @@ export const getIsoFormDate = (p: { date: Date }) => {
 	return new Date(p.date.getTime() + dff).toISOString();
 };
 
-const getDateFormIso = (p: { isoDate: string }) => {
+/**
+ *
+ * @param p
+ * @returns
+ */
+export const getDateFormIso = (p: { isoDate: string }) => {
 	try {
 		const sourceDate = new Date(p.isoDate);
 

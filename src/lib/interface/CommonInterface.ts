@@ -17,7 +17,7 @@ export interface OnBlur {
 }
 
 export interface OnChange {
-	(): void;
+	(e?: CustomEvent): void;
 }
 
 export interface OnKeypress {

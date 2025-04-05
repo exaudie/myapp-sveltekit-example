@@ -7,15 +7,17 @@
 		toTopScroll,
 		unLockScroll
 	} from '$lib/helpers/CommonHelpers';
+	import { getDateFormIso } from '$lib/helpers/DateFormaterMoment';
 	import { parseToDate } from '$lib/helpers/DateFormatter';
 	import FloatButton from '$lib/components/button/FloatButton.svelte';
+	import InputDate from '$lib/components/input/InputDate.svelte';
 	import InputNumber from '$lib/components/input/InputNumber.svelte';
 	import InputText from '$lib/components/input/InputText.svelte';
+	import SelectCust from '$lib/components/select/SelectCust.svelte';
+	import SelectSearchSv5 from '$lib/components/select/SelectSearchSv5.svelte';
 	import NominalExpand from '$lib/helpers/NominalExpand';
 	import ArrowTopLine from '$lib/images/icon/arrow_top_line.svg';
 	import moment from 'moment';
-	import InputDate from '$lib/components/input/InputDate.svelte';
-	import SelectCust from '$lib/components/select/SelectCust.svelte';
 
 	type FormShemeType = {
 		fieldText: InputFieldScheme;
@@ -52,15 +54,6 @@
 		hour12: true
 	};
 	const newFormat = new Intl.DateTimeFormat('default', opt).format(dateUtc);
-
-	const isoToDateUTC = (p: { isoDate: string }) => {
-		try {
-			const sourceDate = new Date(p.isoDate);
-			return new Date(sourceDate.toLocaleString('en-US', { timeZone: 'UTC' }));
-		} catch (err) {
-			return null;
-		}
-	};
 
 	const onLock = () => {
 		isLock = !isLock;
@@ -144,7 +137,7 @@
 
 	<div>
 		<h5>title</h5>
-		<p>isoToDateUTC: {isoToDateUTC({ isoDate: '' })}</p>
+		<p>isoToDateUTC: {getDateFormIso({ isoDate: '' })}</p>
 	</div>
 
 	<div>
@@ -327,6 +320,27 @@
 		</div>
 		<p>fieldSelect: {formScheme.fieldSelect.value}</p>
 	</div>
+
+	<SelectSearchSv5
+		dataList={[
+			'Utamii',
+			'Kania Utami',
+			'Dinda Yulianti',
+			'Citra Rahmawati',
+			'Halima Hariyah',
+			'Anastasia Haryanti',
+			'Suwito Mulyadi',
+			'Wawan Situmorang',
+			'Didin Hastuti',
+			'Mansur Puspitasari',
+			'Riski Rohmah',
+			'Gunawan Simanjuntak',
+			'Suparman Simanjuntak',
+			'Mansur Puspitasari Riski Rohmah Gunawan Simanjuntak Suparman Simanjuntak'
+		]
+			.map((val) => ({ value: val, label: val }))
+			.toSorted()}
+	/>
 
 	<div>
 		<h4>Where can I get some?</h4>

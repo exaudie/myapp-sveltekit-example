@@ -1,0 +1,342 @@
+<script lang="ts">
+	import type { OnChange, OnFocus } from '$lib/interface/CommonInterface';
+	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
+	import { onMount } from 'svelte';
+
+	interface Props {
+		id?: string;
+		name?: string;
+		value?: string;
+		placeholder?: string;
+		dataList?: InputFieldScheme[];
+		emptyOption?: InputFieldScheme;
+		textIfOptionNotfound?: string;
+		height?: string;
+		padding?: string;
+		suffixIcon?: string;
+		suffixIconSize?: string;
+		suffixIconRight?: string;
+		suffixIconRotate?: boolean;
+		onFocus?: OnFocus;
+		onChange?: OnChange;
+	}
+
+	let {
+		id = '',
+		name = '',
+		value = $bindable(''),
+		placeholder = '',
+		dataList = [],
+		emptyOption,
+		textIfOptionNotfound = '',
+		height = '40px',
+		padding = '12px 32px 12px 16px',
+		suffixIcon = '',
+		suffixIconSize = '24px',
+		suffixIconRight = '8px',
+		suffixIconRotate = true,
+		onFocus,
+		onChange
+	}: Props = $props();
+
+	let selectItem: HTMLDivElement | undefined = $state();
+	let optionsContent: HTMLElement | undefined = $state();
+	let isShowOptionsContent: boolean = $state(false);
+	let windowHeight: number = $state(0);
+	let windowWidth: number = $state(0);
+	let querySearch: string = $state('');
+	let placeholderView: string = $state('');
+	let optionsDataView: InputFieldScheme[] = $state([]);
+
+	const onFocusDelegate = () => onFocus?.();
+
+	const onInputDelegate = () => {
+		optionsDataView = dataList.filter((val) =>
+			val?.label?.toLowerCase().includes(querySearch.toLowerCase())
+		);
+	};
+
+	const onClickSelectItem = () => {
+		isShowOptionsContent = true;
+		querySearch = '';
+		optionsDataView = dataList;
+		setPlaceHolderView();
+	};
+
+	const onClickOption = (option: InputFieldScheme) => {
+		value = option.value;
+		querySearch = option?.label ?? '';
+		isShowOptionsContent = false;
+		setPlaceHolderView();
+
+		const callBack = { detail: { values: option } } as CustomEvent;
+		onChange?.(callBack);
+	};
+
+	const setIfCloseOptions = () => {
+		if (value === '') return;
+
+		querySearch = dataList.find((val) => val.value === value)?.label ?? '';
+	};
+
+	const setPlaceHolderView = () => {
+		const findValue = dataList.find((val) => val.value === value);
+
+		if (!findValue && value !== '') {
+			placeholderView = emptyOption?.label ?? '';
+			return;
+		}
+
+		placeholderView = findValue?.label ?? placeholder;
+	};
+
+	const initSelectOptions = () => setPlaceHolderView();
+
+	const onClickDocument = (p: { evn: MouseEvent }) => {
+		const target = p.evn.target as HTMLElement;
+
+		const queryElement: string = '.input-customize:has(.options-content)';
+		const elm: HTMLElement | null = document.querySelector(queryElement);
+
+		if (elm && !elm.contains(target) && !p.evn.defaultPrevented) isShowOptionsContent = false;
+	};
+
+	const omClickListener = (evn: MouseEvent) => onClickDocument({ evn });
+
+	const clickOutside = (_: HTMLElement) => {
+		document.addEventListener('click', omClickListener, true);
+
+		return { destroy: () => document.removeEventListener('click', omClickListener, true) };
+	};
+
+	const setVPointOptions = () => {
+		if (!optionsContent) return;
+
+		const gap: number = 2;
+		const selectItemTopPoint: number = selectItem?.getBoundingClientRect()?.top ?? 0;
+		const selectItemBottomPoint: number = selectItem?.getBoundingClientRect()?.bottom ?? 0;
+		const selectItemHeight: number = selectItem?.clientHeight ?? 0;
+		const optionsContentHeight: number = optionsContent?.clientHeight ?? 0;
+
+		if (selectItemTopPoint > windowHeight || selectItemBottomPoint < 0) {
+			isShowOptionsContent = false;
+
+			return;
+		}
+
+		if (windowHeight - selectItemTopPoint < optionsContentHeight) {
+			optionsContent.style.top = `${selectItemBottomPoint - selectItemHeight - optionsContentHeight - gap}px`;
+
+			return;
+		}
+
+		optionsContent.style.top = `${selectItemBottomPoint + gap}px`;
+	};
+
+	const setHPointOptions = () => {
+		if (!optionsContent) return;
+
+		const optionsContentWidth = optionsContent?.clientWidth ?? 0;
+		const selectItemLeft = selectItem?.getBoundingClientRect()?.left ?? 0;
+		const selectItemRight = selectItem?.getBoundingClientRect()?.right ?? 0;
+
+		if (windowWidth - selectItemLeft < optionsContentWidth) {
+			optionsContent.style.right = `${windowWidth - selectItemRight}px`;
+			optionsContent.style.left = `auto`;
+
+			return;
+		}
+
+		optionsContent.style.right = `auto`;
+		optionsContent.style.left = `${selectItemLeft}px`;
+	};
+
+	const setScrollToValueSelected = () => {
+		if (!optionsContent) return;
+
+		const itemSelected = document.querySelector('.options-content .options-item.item-selected');
+
+		if (!itemSelected) return;
+
+		itemSelected.scrollIntoView({ block: 'center' });
+	};
+
+	$effect(() => {
+		setVPointOptions();
+		setHPointOptions();
+		setScrollToValueSelected();
+		setIfCloseOptions();
+	});
+
+	onMount(() => initSelectOptions());
+</script>
+
+<svelte:window
+	bind:innerHeight={windowHeight}
+	bind:innerWidth={windowWidth}
+	on:wheel|nonpassive={() => setVPointOptions()}
+/>
+
+<div class="input-customize">
+	<div
+		bind:this={selectItem}
+		class="select-item"
+		class:suffix-arrow={suffixIcon === ''}
+		style="--select-item-height:{selectItem?.clientHeight ?? 0};
+					--padding:{padding};
+					--height:{height};"
+	>
+		<input
+			type="text"
+			autocomplete="off"
+			{id}
+			{name}
+			placeholder={placeholderView}
+			onclick={onClickSelectItem}
+			onfocus={onFocusDelegate}
+			oninput={onInputDelegate}
+			bind:value={querySearch}
+		/>
+
+		{#if suffixIcon !== ''}
+			<div
+				class="suffix-icon"
+				class:suffix-icon-rotate={suffixIconRotate}
+				style="--suffix-icon-size:{suffixIconSize};
+							--suffix-icon-right:{suffixIconRight};"
+			>
+				<img src={suffixIcon} alt="icon" />
+			</div>
+		{/if}
+	</div>
+
+	{#if isShowOptionsContent}
+		<section
+			use:clickOutside
+			bind:this={optionsContent}
+			class="options-content"
+			style="--min-width:{selectItem?.clientWidth ?? 0};"
+		>
+			{#if emptyOption}
+				<button class="options-item" onclick={() => onClickOption(emptyOption)}>
+					<span>{emptyOption?.label ?? ''}</span>
+				</button>
+			{/if}
+
+			{#each optionsDataView as item}
+				<button
+					class="options-item"
+					class:item-selected={item.value === value}
+					onclick={() => onClickOption(item)}
+				>
+					<span>{item?.label ?? ''}</span>
+				</button>
+			{:else}
+				<p class="option-not-found">
+					{textIfOptionNotfound === '' ? 'Option Not found' : textIfOptionNotfound}
+				</p>
+			{/each}
+		</section>
+	{/if}
+</div>
+
+<style>
+	* {
+		margin: 0;
+		padding: 0;
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+		box-sizing: border-box;
+	}
+
+	.input-customize {
+		width: 100%;
+		position: relative;
+		display: block;
+	}
+
+	.select-item {
+		width: 100%;
+		position: relative;
+	}
+
+	input {
+		width: 100%;
+		height: var(--height);
+		padding: var(--padding);
+		border-radius: 8px;
+		border: 1px solid grey;
+		outline: none;
+	}
+
+	input:focus {
+		border: 1px solid skyblue;
+	}
+
+	.suffix-arrow::after {
+		content: '';
+		position: absolute;
+		width: 4px;
+		height: 4px;
+		border: 2px solid;
+		border-color: transparent grey grey transparent;
+		top: 50%;
+		right: 16px;
+		transform: translateY(-70%) rotate(45deg);
+	}
+
+	.suffix-arrow:has(input:focus)::after {
+		transform: translateY(-30%) rotate(225deg);
+	}
+
+	section.options-content {
+		position: fixed;
+		display: flex;
+		flex-direction: column;
+		background-color: aliceblue;
+		min-width: calc(var(--min-width) * 1px);
+		width: max-content;
+		max-width: calc(var(--min-width) / 2 * 3 * 1px);
+		max-height: 360px;
+		z-index: 1;
+		box-shadow: 0 5px 15px rgb(0 0 0 /15%);
+		overflow: auto;
+		border-radius: 8px;
+	}
+
+	.options-content > button.options-item {
+		all: unset;
+		padding: 12px 16px;
+	}
+
+	button.options-item:hover,
+	button.item-selected {
+		background-color: blue !important;
+		color: #fff !important;
+	}
+
+	.options-content > p.option-not-found {
+		padding: 12px 16px;
+		color: gainsboro;
+		font-style: italic;
+	}
+
+	.suffix-icon {
+		position: absolute;
+		top: 50%;
+		right: var(--suffix-icon-right);
+		transform: translateY(-50%);
+		width: fit-content;
+		height: fit-content;
+	}
+
+	.suffix-icon > img {
+		display: block;
+		width: var(--suffix-icon-size);
+		height: var(--suffix-icon-size);
+	}
+
+	.select-item:has(input:focus) > .suffix-icon-rotate > img {
+		transform: rotate(180deg);
+	}
+</style>

@@ -1,10 +1,24 @@
-import type { PageServerLoad } from './$types.js';
+import { getIsDefineSchema, getPersent } from '$lib/helpers/CommonHelpers.js';
 import { fail } from '@sveltejs/kit';
+import type { PageServerLoad } from './$types.js';
+import { getDateFormIso, getIsoFormDate } from '$lib/helpers/DateFormaterMoment.js';
+import moment from 'moment';
 
 let countRqsOtp: number = 0;
 
 export const load: PageServerLoad = async ({ cookies, params }) => {
 	countRqsOtp += 1;
+
+	const date: Date = new Date();
+	const isoData: string = getIsoFormDate({ date: date });
+	console.log('date:', date, date.getHours());
+	console.log('getIsoFormDate:', isoData);
+	console.log('getDateFormIso:', getDateFormIso({ isoDate: isoData }));
+
+	console.log(
+		'moment format:',
+		moment(getDateFormIso({ isoDate: isoData })).format('DD/MM/YYYY HH:mm:ss')
+	);
 
 	return {};
 };
