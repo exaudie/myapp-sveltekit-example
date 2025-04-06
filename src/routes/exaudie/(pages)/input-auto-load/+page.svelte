@@ -1,5 +1,4 @@
 <script lang="ts">
-	import SelectBasic from '$lib/components/select/SelectBasic.svelte';
 	import SelectSearch from '$lib/components/select/SelectSearch.svelte';
 	import SelectSearchSv5 from '$lib/components/select/SelectSearchSv5.svelte';
 	import ArrowIcon from '$lib/images/icon/arrow_top_line.svg';
@@ -27,24 +26,8 @@
 <main>
 	<div class="wrap">
 		<div>
-			<SelectBasic>
-				<option value="">Kania</option>
-				<optgroup><option value="">s</option></optgroup>
-
-				<!-- <option value="">Mansur Puspitasari</option> -->
-			</SelectBasic>
-		</div>
-
-		<div>
-			<SelectBasic>
-				<option value="">Kania</option>
-				<option value="">Kania Utami</option>
-				<option value="">Mansur Puspitasari Utami</option>
-			</SelectBasic>
-		</div>
-
-		<div>
 			<SelectSearch
+				placeholder="SelectSearch"
 				dataList={items.map((val) => ({ value: val, label: val })).toSorted()}
 				emptyOption={{ value: '-', label: 'Semua' }}
 			/>
@@ -52,48 +35,68 @@
 
 		<div>
 			<SelectSearch
-				placeholder="Pilih"
+				placeholder="SelectSearch"
 				dataList={items.map((val) => ({ value: val, label: val })).toSorted()}
+				emptyOption={{ value: '-', label: 'Semua' }}
+			/>
+		</div>
+
+		<div>
+			<SelectSearch
+				placeholder="SelectSearch"
+				dataList={items.map((val) => ({ value: val, label: val })).toSorted()}
+				emptyOption={{ value: '-', label: 'Semua' }}
+			/>
+		</div>
+
+		<div>
+			<SelectSearch
+				placeholder="SelectSearch"
+				height="48px"
+				suffixIconSize="16px"
+				suffixIconRightPadding="16px"
+				suffixIcon={ArrowIcon}
+				dataList={items.map((val, idx) => ({ value: `${idx}`, label: val })).toSorted()}
+				emptyOption={{ value: '-', label: 'Semua' }}
+				bind:value={pilihan}
+				on:Change={(e) => console.log('onChange', e)}
 			/>
 		</div>
 	</div>
 
 	<div class="wrap">
 		<div>
-			<SelectBasic>
-				<option value="">Kania</option>
-				<optgroup><option value="">s</option></optgroup>
+			<SelectSearchSv5
+				placeholder="SelectSearchSv5"
+				dataList={items.map((val) => ({ value: val, label: val })).toSorted()}
+			/>
+		</div>
 
-				<!-- <option value="">Mansur Puspitasari</option> -->
-			</SelectBasic>
+		<div>
+			<SelectSearchSv5
+				placeholder="SelectSearchSv5"
+				dataList={items.map((val) => ({ value: val, label: val })).toSorted()}
+			/>
+		</div>
+
+		<div>
+			<SelectSearchSv5
+				placeholder="SelectSearchSv5"
+				dataList={items.map((val) => ({ value: val, label: val })).toSorted()}
+			/>
 		</div>
 
 		<div>
 			<SelectSearchSv5
 				height="48px"
-				suffixIconSize="16px"
 				suffixIcon={ArrowIcon}
 				suffixIconRotate={false}
-				placeholder="Pilih"
+				placeholder="SelectSearchSv5"
 				dataList={items.map((val, idx) => ({ value: `${idx}`, label: val })).toSorted()}
 				emptyOption={{ value: '-', label: 'Semua' }}
 				bind:value={pilihan}
 				onChange={(e) => console.log('onChange', e)}
 			/>
-		</div>
-
-		<div>
-			{#key pilihan}
-				<SelectSearch
-					height="48px"
-					suffixIconSize="16px"
-					suffixIcon={ArrowIcon}
-					placeholder="Pilih"
-					dataList={items.map((val, idx) => ({ value: `${idx}`, label: val })).toSorted()}
-					emptyOption={{ value: '-', label: 'Semua' }}
-					bind:value={pilihan}
-					on:Change={(e) => console.log('onChange', e)}
-				/>{/key}
 		</div>
 	</div>
 </main>
@@ -108,7 +111,7 @@
 	}
 
 	main {
-		height: 100%;
+		height: 150vh;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
@@ -119,7 +122,7 @@
 	}
 
 	div.wrap {
-		width: 100%;
+		width: 200vw;
 		display: flex;
 		justify-content: space-between;
 		border: 1px solid greenyellow;

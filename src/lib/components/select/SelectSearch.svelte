@@ -51,8 +51,8 @@
 		dispatch('Change', option);
 	};
 
-	const setIfCloseOptions = (isShow: boolean) => {
-		if (isShow || value === '') return;
+	const setIfCloseOptions = (p: { isShow: boolean; value: string }) => {
+		if (p.isShow || p.value === '') return;
 
 		isScrollSelectedValue = true;
 		querySearch = dataList.find((val) => val.value === value)?.label ?? '';
@@ -80,12 +80,12 @@
 		if (elm && !elm.contains(target) && !p.evn.defaultPrevented) isShowOptionsContent = false;
 	};
 
-	const omClickListener = (evn: MouseEvent) => onClickDocument({ evn });
+	const onClickListener = (evn: MouseEvent) => onClickDocument({ evn });
 
 	const clickOutside = (_: HTMLElement) => {
-		document.addEventListener('click', omClickListener, true);
+		document.addEventListener('click', onClickListener, true);
 
-		return { destroy: () => document.removeEventListener('click', omClickListener, true) };
+		return { destroy: () => document.removeEventListener('click', onClickListener, true) };
 	};
 
 	const setVPointOptions = () => {
@@ -142,7 +142,7 @@
 	};
 
 	$: optionsContent, setVPointOptions(), setHPointOptions(), setScrollToValueSelected();
-	$: setIfCloseOptions(isShowOptionsContent);
+	$: setIfCloseOptions({ isShow: isShowOptionsContent, value: value });
 
 	onMount(() => initSelectOptions());
 </script>

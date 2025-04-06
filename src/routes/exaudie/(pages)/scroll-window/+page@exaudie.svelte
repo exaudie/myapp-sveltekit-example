@@ -18,6 +18,7 @@
 	import NominalExpand from '$lib/helpers/NominalExpand';
 	import ArrowTopLine from '$lib/images/icon/arrow_top_line.svg';
 	import moment from 'moment';
+	import SelectSearch from '$lib/components/select/SelectSearch.svelte';
 
 	type FormShemeType = {
 		fieldText: InputFieldScheme;
@@ -54,6 +55,23 @@
 		hour12: true
 	};
 	const newFormat = new Intl.DateTimeFormat('default', opt).format(dateUtc);
+
+	const dataList = [
+		'Utamii',
+		'Kania Utami',
+		'Dinda Yulianti',
+		'Citra Rahmawati',
+		'Halima Hariyah',
+		'Anastasia Haryanti',
+		'Suwito Mulyadi',
+		'Wawan Situmorang',
+		'Didin Hastuti',
+		'Mansur Puspitasari',
+		'Riski Rohmah',
+		'Gunawan Simanjuntak',
+		'Suparman Simanjuntak',
+		'Mansur Puspitasari Riski Rohmah Gunawan Simanjuntak Suparman Simanjuntak'
+	];
 
 	const onLock = () => {
 		isLock = !isLock;
@@ -321,26 +339,21 @@
 		<p>fieldSelect: {formScheme.fieldSelect.value}</p>
 	</div>
 
-	<SelectSearchSv5
-		dataList={[
-			'Utamii',
-			'Kania Utami',
-			'Dinda Yulianti',
-			'Citra Rahmawati',
-			'Halima Hariyah',
-			'Anastasia Haryanti',
-			'Suwito Mulyadi',
-			'Wawan Situmorang',
-			'Didin Hastuti',
-			'Mansur Puspitasari',
-			'Riski Rohmah',
-			'Gunawan Simanjuntak',
-			'Suparman Simanjuntak',
-			'Mansur Puspitasari Riski Rohmah Gunawan Simanjuntak Suparman Simanjuntak'
-		]
-			.map((val) => ({ value: val, label: val }))
-			.toSorted()}
-	/>
+	<div>
+		<SelectSearchSv5
+			placeholder="SelectSearchSv5"
+			dataList={dataList.map((val) => ({ value: val, label: val })).toSorted()}
+		/>
+	</div>
+
+	<div>
+		<SelectSearch
+			placeholder="SelectSearch"
+			dataList={dataList
+				.map((val) => ({ value: val, label: val }))
+				.toSorted((a, b) => (a.label > b.label ? 1 : -1))}
+		/>
+	</div>
 
 	<div>
 		<h4>Where can I get some?</h4>
