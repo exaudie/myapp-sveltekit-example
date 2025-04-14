@@ -28,5 +28,6 @@ export const menuItems: MenuItems[] = [
 	{ title: 'Scroll Window', subtitle: '', page: '/scroll-window' },
 	{ title: 'Grafik', subtitle: '', page: '/chart' },
 	{ title: 'Expand Vew', subtitle: '', page: '/expand-view' },
-	{ title: 'List And Form', subtitle: '', page: '/list-form' }
+	{ title: 'List And Form', subtitle: '', page: '/list-form' },
+	{ title: 'Tooltip', subtitle: '', page: '/tooltip' }
 ];

@@ -42,7 +42,7 @@
 
 		p {
 			font-size: 0.8em;
-			font-weight: 600;
+			font-weight: 400;
 			line-height: 1.2em;
 		}
 	}
