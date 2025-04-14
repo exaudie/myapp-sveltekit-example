@@ -341,17 +341,21 @@
 
 	<div>
 		<SelectSearchSv5
+			id="SelectSearchSv5"
 			placeholder="SelectSearchSv5"
-			dataList={dataList.map((val) => ({ value: val, label: val })).toSorted()}
+			optionsData={dataList.map((val) => ({ value: val, label: val })).toSorted()}
+			value=""
 		/>
 	</div>
 
 	<div>
 		<SelectSearch
+			id="SelectSearch"
 			placeholder="SelectSearch"
-			dataList={dataList
+			optionsData={dataList
 				.map((val) => ({ value: val, label: val }))
 				.toSorted((a, b) => (a.label > b.label ? 1 : -1))}
+			value=""
 		/>
 	</div>
 

@@ -1,23 +1,34 @@
 <script lang="ts">
+	import type { OnValidate } from '$lib/interface/CommonInterface';
 	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
 	import { createEventDispatcher, onMount } from 'svelte';
+	import ErrorMessageField from '../ErrorMessageField.svelte';
 
-	export let id: string = '';
+	export let id: string;
 	export let name: string = '';
-	export let value: string = '';
+	export let value: string;
 	export let placeholder: string = '';
-	export let dataList: InputFieldScheme[] = [];
+	export let readonly: boolean = false;
+	export let disabled: boolean = false;
+	export let optionsData: InputFieldScheme[] = [];
 	export let emptyOption: InputFieldScheme | undefined = undefined;
 	export let textIfOptionNotfound: string = '';
-	export let height: string = '40px';
+	export let height: string = '48px';
 	export let padding: string = '12px 32px 12px 16px';
+	export let borderRadius: string = '8px';
 	export let suffixIcon: string = '';
 	export let suffixIconSize: string = '24px';
 	export let suffixIconRightPadding: string = '8px';
 	export let suffixIconRotate: boolean = true;
+	export let withErrorMessage: boolean = true;
+	export let validationOnMode: 'onMount' | 'onFocus' | 'none' = 'onFocus';
+	export let isError: boolean = false;
+	export let errorMessage: string = '';
+	export let onValidate: OnValidate | undefined = undefined;
 
-	let selectItem: HTMLDivElement;
+	let selectItem: HTMLLabelElement;
 	let optionsContent: HTMLElement;
+	let isEnableValidation: boolean = false;
 	let isShowOptionsContent: boolean = false;
 	let isScrollSelectedValue: boolean = false;
 	let windowHeight: number = 0;
@@ -28,16 +39,22 @@
 
 	const dispatch = createEventDispatcher();
 
-	const onFocusDelegate = () => dispatch('Focus');
+	const onFocusDelegate = () => {
+		dispatch('Focus');
+
+		if (validationOnMode === 'onFocus') isEnableValidation = true;
+	};
 
 	const onInputDelegate = () => {
-		optionsDataView = dataList.filter((val) =>
+		optionsDataView = optionsData.filter((val) =>
 			val?.label?.toLowerCase().includes(querySearch.toLowerCase())
 		);
 	};
 
 	const onClickSelectItem = () => {
-		optionsDataView = dataList;
+		if (readonly) return;
+
+		optionsDataView = optionsData;
 		isShowOptionsContent = true;
 		querySearch = '';
 		setPlaceHolderView();
@@ -45,21 +62,20 @@
 
 	const onClickOption = (option: InputFieldScheme) => {
 		value = option.value;
-		querySearch = option?.label ?? '';
 		isShowOptionsContent = false;
-		setPlaceHolderView();
 		dispatch('Change', option);
 	};
 
 	const setIfCloseOptions = (p: { isShow: boolean; value: string }) => {
-		if (p.isShow || p.value === '') return;
+		if (p.isShow) return;
 
 		isScrollSelectedValue = true;
-		querySearch = dataList.find((val) => val.value === value)?.label ?? '';
+		querySearch = optionsData.find((val) => val.value === p.value)?.label ?? '';
+		setPlaceHolderView();
 	};
 
 	const setPlaceHolderView = () => {
-		const findValue = dataList.find((val) => val.value === value);
+		const findValue = optionsData.find((val) => val.value === value);
 
 		if (!findValue && value !== '') {
 			placeholderView = emptyOption?.label ?? '';
@@ -69,7 +85,10 @@
 		placeholderView = findValue?.label ?? placeholder;
 	};
 
-	const initSelectOptions = () => setPlaceHolderView();
+	const initSelectOptions = () => {
+		setPlaceHolderView();
+		if (validationOnMode === 'onMount') isEnableValidation = true;
+	};
 
 	const onClickDocument = (p: { evn: MouseEvent }) => {
 		const target = p.evn.target as HTMLElement;
@@ -141,8 +160,15 @@
 		isScrollSelectedValue = false;
 	};
 
+	const onValidateDelegate = (p: { value: string }) => {
+		if (!isEnableValidation) return;
+
+		({ isError, errorMessage } = onValidate?.(p.value) ?? { isError: false, errorMessage: '' });
+	};
+
 	$: optionsContent, setVPointOptions(), setHPointOptions(), setScrollToValueSelected();
-	$: setIfCloseOptions({ isShow: isShowOptionsContent, value: value });
+	$: setIfCloseOptions({ isShow: isShowOptionsContent, value });
+	$: onValidateDelegate({ value });
 
 	onMount(() => initSelectOptions());
 </script>
@@ -154,37 +180,44 @@
 />
 
 <div class="input-customize">
-	<div
+	<label
+		for={id}
 		bind:this={selectItem}
 		class="select-item"
 		class:suffix-arrow={suffixIcon === ''}
+		class:field-enabled={!readonly}
 		style="--select-item-height:{selectItem?.clientHeight ?? 0};
 					--padding:{padding};
-					--height:{height};"
+					--height:{height};
+					--border-radius:{borderRadius};"
 	>
 		<input
 			type="text"
 			autocomplete="off"
 			{id}
 			{name}
+			{disabled}
+			{readonly}
 			placeholder={placeholderView}
+			class:error-border={isError}
+			bind:value={querySearch}
 			onclick={onClickSelectItem}
 			onfocus={onFocusDelegate}
 			oninput={onInputDelegate}
-			bind:value={querySearch}
 		/>
 
 		{#if suffixIcon !== ''}
-			<div
+			<label
+				for={id}
 				class="suffix-icon"
 				class:suffix-icon-rotate={suffixIconRotate}
 				style="--suffix-icon-size:{suffixIconSize};
 							--suffix-icon-right:{suffixIconRightPadding};"
 			>
 				<img src={suffixIcon} alt="icon" />
-			</div>
+			</label>
 		{/if}
-	</div>
+	</label>
 
 	{#if isShowOptionsContent}
 		<section
@@ -214,6 +247,8 @@
 			{/each}
 		</section>
 	{/if}
+
+	<ErrorMessageField isError={withErrorMessage && isError} message={errorMessage} />
 </div>
 
 <style>
@@ -228,7 +263,9 @@
 	.input-customize {
 		width: 100%;
 		position: relative;
-		display: block;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
 	}
 
 	.select-item {
@@ -242,11 +279,26 @@
 		padding: var(--padding);
 		border-radius: 8px;
 		border: 1px solid grey;
+		background-color: #fff;
+		color: black;
 		outline: none;
 	}
 
-	input:focus {
-		border: 1px solid skyblue;
+	input:hover {
+		cursor: default;
+	}
+
+	.field-enabled > input:focus {
+		border: 1px solid blue;
+	}
+
+	input:read-only,
+	input:disabled {
+		background-color: rgba(128, 128, 128, 0.3);
+	}
+
+	input.error-border {
+		border-color: #d91b42;
 	}
 
 	.suffix-arrow::after {
@@ -261,7 +313,7 @@
 		transform: translateY(-70%) rotate(45deg);
 	}
 
-	.suffix-arrow:has(input:focus)::after {
+	.suffix-arrow:has(input:focus).field-enabled::after {
 		transform: translateY(-30%) rotate(225deg);
 	}
 
@@ -269,7 +321,7 @@
 		position: fixed;
 		display: flex;
 		flex-direction: column;
-		background-color: aliceblue;
+		background-color: #fff;
 		min-width: calc(var(--min-width) * 1px);
 		width: max-content;
 		max-width: calc(var(--min-width) / 2 * 3 * 1px);
@@ -282,7 +334,10 @@
 
 	.options-content > button.options-item {
 		all: unset;
+		cursor: default;
 		padding: 12px 16px;
+		background-color: #fff;
+		color: black;
 	}
 
 	button.options-item:hover,
@@ -312,7 +367,7 @@
 		height: var(--suffix-icon-size);
 	}
 
-	.select-item:has(input:focus) > .suffix-icon-rotate > img {
+	.select-item:has(input:focus).field-enabled > .suffix-icon-rotate > img {
 		transform: rotate(180deg);
 	}
 </style>

@@ -230,6 +230,19 @@
 					onValidate={(value) => getZValidField({ value, zScheme: zReuiredField })}
 				/>
 			</LabelTop>
+
+			<LabelTop label="Last Education">
+				<SelectCust
+					id={formScheme.education.id ?? ''}
+					placeholder="Select Education"
+					emptyOptions="Empty"
+					options={educationList}
+					bind:isError={formScheme.education.isError}
+					bind:errorMessage={formScheme.education.errorMsg}
+					bind:value={formScheme.education.value}
+					onValidate={(value) => getZValidField({ value, zScheme: zReuiredField })}
+				/>
+			</LabelTop>
 		</FormRightGrid>
 	</FormLeftTitle>
 
