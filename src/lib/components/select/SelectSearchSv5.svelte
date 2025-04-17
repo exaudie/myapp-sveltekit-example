@@ -23,6 +23,7 @@
 		suffixIconRotate?: boolean;
 		withErrorMessage?: boolean;
 		validationOnMode?: 'onMount' | 'onFocus' | 'none';
+		isEnableValidation?: boolean;
 		isError?: boolean;
 		errorMessage?: string;
 		onValidate?: OnValidate;
@@ -49,6 +50,7 @@
 		suffixIconRotate = true,
 		withErrorMessage = true,
 		validationOnMode = 'onFocus',
+		isEnableValidation = $bindable(false),
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
 		onValidate,
@@ -58,7 +60,6 @@
 
 	let selectItem: HTMLLabelElement | undefined = $state();
 	let optionsContent: HTMLElement | undefined = $state();
-	let isEnableValidation: boolean = $state(false);
 	let isShowOptionsContent: boolean = $state(false);
 	let windowHeight: number = $state(0);
 	let windowWidth: number = $state(0);

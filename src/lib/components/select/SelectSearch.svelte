@@ -22,13 +22,13 @@
 	export let suffixIconRotate: boolean = true;
 	export let withErrorMessage: boolean = true;
 	export let validationOnMode: 'onMount' | 'onFocus' | 'none' = 'onFocus';
+	export let isEnableValidation: boolean = false;
 	export let isError: boolean = false;
 	export let errorMessage: string = '';
 	export let onValidate: OnValidate | undefined = undefined;
 
 	let selectItem: HTMLLabelElement;
 	let optionsContent: HTMLElement;
-	let isEnableValidation: boolean = false;
 	let isShowOptionsContent: boolean = false;
 	let isScrollSelectedValue: boolean = false;
 	let windowHeight: number = 0;

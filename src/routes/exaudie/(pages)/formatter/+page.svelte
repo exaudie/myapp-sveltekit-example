@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { NavButtonType } from '$lib/types/NavButtonType';
 	import type { TabItemType } from '$lib/components/tabs/TabItemType';
+	import { NavValue } from './(helpers)/NavValueEnum';
 	import ShowHidden from '$lib/components/ShowHidden.svelte';
 	import NavButton from '$lib/components/tabs/NavButton.svelte';
 	import TabBar from '$lib/components/tabs/TabBar.svelte';
@@ -9,13 +10,6 @@
 	import NumberFormatterItem from './(components)/NumberFormatterItem.svelte';
 	import TabBarHelper from '$lib/components/tabs/TabBarHelper';
 	import DateFormatterMomentItem from './(components)/DateFormatterMomentItem.svelte';
-
-	enum NavValue {
-		DateFormat1 = 1,
-		DateFormat2 = 2,
-		NumberFormat = 3,
-		Disabled = 4
-	}
 
 	let tabItems = [
 		{ label: 'Date Formatter', value: NavValue.DateFormat1 },
