@@ -28,7 +28,7 @@
 		errorMessage = $bindable('')
 	}: Props = $props();
 
-	let editor: HTMLElement = $state();
+	let editor: HTMLElement | undefined = $state();
 	let quill: Quill;
 	let valueText: string = $state('');
 
@@ -54,6 +54,8 @@
 
 	const init = async () => {
 		const { default: Quill } = await import('quill');
+
+		if (!editor) return;
 
 		quill = new Quill(editor, {
 			readOnly: readonly,

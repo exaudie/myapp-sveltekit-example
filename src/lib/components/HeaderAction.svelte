@@ -39,7 +39,7 @@
 				isOutline={true}
 				icon={actBtnIcon}
 				label={actBtnLabel}
-				on:Click={onActClick}
+				onClick={onActClick}
 			/>
 		</div>
 	</ShowHidden>

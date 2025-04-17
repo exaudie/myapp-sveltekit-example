@@ -11,9 +11,9 @@
 </script>
 
 <GridLayoutThreeColumn>
-	<Button on:Click={onSuccess}>Toast Success</Button>
+	<Button onClick={onSuccess}>Toast Success</Button>
 
-	<Button on:Click={onError}>Toast Error</Button>
+	<Button onClick={onError}>Toast Error</Button>
 
-	<Button on:Click={onInfo}>Toast Info</Button>
+	<Button onClick={onInfo}>Toast Info</Button>
 </GridLayoutThreeColumn>

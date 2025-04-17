@@ -11,10 +11,10 @@
 
 	let { children }: Props = $props();
 
-	let innerWidth: number = $state();
-	let outerWidth: number = $state();
-	let innerHeight: number = $state();
-	let outerHeight: number = $state();
+	let innerWidth: number = $state(0);
+	let outerWidth: number = $state(0);
+	let innerHeight: number = $state(0);
+	let outerHeight: number = $state(0);
 </script>
 
 <svelte:window bind:innerWidth bind:outerWidth bind:innerHeight bind:outerHeight />
