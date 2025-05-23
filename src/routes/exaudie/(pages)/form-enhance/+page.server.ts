@@ -2,7 +2,7 @@ import { fail } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type { DataType, FormSchemeType, ResponseDataType } from './(helpers)/FormHelpers';
 
-export const load: PageServerLoad = async ({ cookies, params }) => {
+export const load: PageServerLoad = async () => {
 	const dataLoad: ResponseDataType = {
 		success: true,
 		status_code: 200,
@@ -21,7 +21,7 @@ export const load: PageServerLoad = async ({ cookies, params }) => {
 };
 
 export const actions = {
-	saveData: async ({ cookies, request }) => {
+	saveData: async ({ request }) => {
 		const data = await request.formData();
 		const payload = await generatePayload(data);
 
