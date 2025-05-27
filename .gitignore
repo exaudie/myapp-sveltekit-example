@@ -13,3 +13,9 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 .vscode
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

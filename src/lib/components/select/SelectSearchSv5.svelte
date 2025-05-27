@@ -129,12 +129,12 @@
 		if (elm && !elm.contains(target) && !p.evn.defaultPrevented) isShowOptionsContent = false;
 	};
 
-	const omClickListener = (evn: MouseEvent) => onClickDocument({ evn });
+	const onClickListener = (evn: MouseEvent) => onClickDocument({ evn });
 
 	const clickOutside = (_: HTMLElement) => {
-		document.addEventListener('click', omClickListener, true);
+		document.addEventListener('click', onClickListener, true);
 
-		return { destroy: () => document.removeEventListener('click', omClickListener, true) };
+		return { destroy: () => document.removeEventListener('click', onClickListener, true) };
 	};
 
 	const setVPointOptions = () => {
