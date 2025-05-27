@@ -4,6 +4,10 @@ export interface OnClick {
 	(e?: CustomEvent): void;
 }
 
+export interface OnClickOutsite {
+	(e?: CustomEvent): void;
+}
+
 export interface OnInput {
 	(e?: CustomEvent): void;
 }
@@ -26,4 +30,8 @@ export interface OnKeypress {
 
 export interface OnValidate {
 	(value: string): ValidateType;
+}
+
+export interface OnRefresh {
+	(e?: CustomEvent): void;
 }

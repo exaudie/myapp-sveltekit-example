@@ -1,4 +1,6 @@
 <script lang="ts">
+	import type { Snippet } from "svelte";
+
 	interface Props {
 		label: string;
 		labelColor?: string;
@@ -6,7 +8,7 @@
 		labelSize?: string;
 		forId?: string | null;
 		isBold?: boolean;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
 	}
 
 	let {

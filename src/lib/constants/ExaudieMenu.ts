@@ -30,5 +30,6 @@ export const menuItems: MenuItems[] = [
 	{ title: 'Expand Vew', subtitle: '', page: '/expand-view' },
 	{ title: 'List And Form', subtitle: '', page: '/list-form' },
 	{ title: 'Tooltip', subtitle: '', page: '/tooltip' },
-	{ title: 'Canvas', subtitle: '', page: '/canvas' }
+	{ title: 'Canvas', subtitle: '', page: '/canvas' },
+	{ title: 'Date Picker', subtitle: '', page: '/date-picker' }
 ];

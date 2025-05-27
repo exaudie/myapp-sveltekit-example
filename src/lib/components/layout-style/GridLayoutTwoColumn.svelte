@@ -1,8 +1,10 @@
 <script lang="ts">
+	import type { Snippet } from "svelte";
+
 	interface Props {
 		gap?: string;
 		padding?: string;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
 	}
 
 	let { gap = '1em', padding = '0', children }: Props = $props();
