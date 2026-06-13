@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnChange, OnFocus, OnValidate } from '$lib/types/CustomEventType';
+	import type { OnChange, OnInputFocusElement, OnValidate } from '$lib/types/CustomEventType';
 	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
 	import { onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
@@ -27,8 +27,8 @@
 		isError?: boolean;
 		errorMessage?: string;
 		onValidate?: OnValidate;
-		onFocus?: OnFocus;
-		onChange?: OnChange;
+		onFocus?: OnInputFocusElement;
+		onChange?: OnChange<InputFieldScheme>;
 	}
 
 	let {
@@ -92,8 +92,7 @@
 		value = option.value;
 		isShowOptionsContent = false;
 
-		const callBack = { detail: option } as CustomEvent;
-		onChange?.(callBack);
+		onChange?.(option);
 	};
 
 	const setIfCloseOptions = () => {

@@ -11,8 +11,6 @@
 	import InputBasic from './InputBasic.svelte';
 
 	let {
-		type = 'text',
-		inputmode = 'numeric',
 		id = '',
 		name = '',
 		placeholder = '',
@@ -31,14 +29,14 @@
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
 		onValidate,
-		onInput,
-		onFocus,
-		onBlur,
-		onChange,
-		onKeypress
+		oninput: onInput,
+		onfocus: onFocus,
+		onblur: onBlur,
+		onchange: onChange,
+		onkeypress: onKeypress
 	}: InputNumProps = $props();
 
-	const decimal = separator == '.' ? ',' : '.';
+	const decimal = $derived(separator == '.' ? ',' : '.');
 
 	const setNominalOnly = (value: string) => {
 		const prefSeparator = withSeparator ? `[${separator}\\d]*` : '\\d*';
@@ -78,13 +76,14 @@
 	};
 
 	const onBlurDelegate = (e?: InputFocusEventType) => onBlur?.(e);
+
 	const onChangeDelegate = (e?: InputEventType) => onChange?.(e);
 
 	const onKeypressDelegate = (e?: KeyboardEventType) => {
 		if (!e) return;
-		/// to ensure users can only enter numbers
-		const regNumOnly = new RegExp(`^[\\d]*$`);
-		if (type === 'number' && !regNumOnly.test(e.key)) e.preventDefault();
+
+		const regNumOnly = new RegExp(`^[${decimal}-\\d]*$`);
+		if (!regNumOnly.test(e.key)) e.preventDefault();
 
 		onKeypress?.(e);
 	};
@@ -102,8 +101,8 @@
 
 <div class="input-customize">
 	<InputBasic
-		{type}
-		{inputmode}
+		type="text"
+		inputmode="numeric"
 		{id}
 		{name}
 		{placeholder}
@@ -115,11 +114,11 @@
 		{valueAlign}
 		bind:value
 		bind:isError
-		onInput={onInputDelegate}
-		onFocus={onFocusDelegate}
-		onBlur={onBlurDelegate}
-		onChange={onChangeDelegate}
-		onKeypress={onKeypressDelegate}
+		oninput={onInputDelegate}
+		onfocus={onFocusDelegate}
+		onblur={onBlurDelegate}
+		onchange={onChangeDelegate}
+		onkeypress={onKeypressDelegate}
 	/>
 
 	<ErrorMessageField {isError} message={errorMessage} />

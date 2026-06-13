@@ -1,6 +1,7 @@
 import type {
 	OnAreaBlurElement,
 	OnAreaFocusElement,
+	OnAreaInputElement,
 	OnInputElement,
 	OnValidate
 } from '$lib/types/CustomEventType';
@@ -21,9 +22,9 @@ export interface AreaProps {
 	maxHeight?: string;
 	autoHeight?: boolean;
 	isError?: boolean;
-	onInput?: OnInputElement;
-	onFocus?: OnAreaFocusElement;
-	onBlur?: OnAreaBlurElement;
+	oninput?: OnAreaInputElement;
+	onfocus?: OnAreaFocusElement;
+	onblur?: OnAreaBlurElement;
 }
 
 export interface AreaCustomProps extends AreaProps {

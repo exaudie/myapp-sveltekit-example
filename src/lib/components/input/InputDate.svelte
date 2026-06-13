@@ -17,9 +17,9 @@
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
 		onValidate,
-		onInput,
-		onFocus,
-		onBlur
+		oninput: onInput,
+		onfocus: onFocus,
+		onblur: onBlur
 	}: InputCustomProps = $props();
 
 	const onInputDelegate = () => onInput?.();
@@ -53,9 +53,9 @@
 		{readonly}
 		bind:value
 		bind:isError
-		onInput={onInputDelegate}
-		onFocus={onFocusDelegate}
-		onBlur={onBlurDelegate}
+		oninput={onInputDelegate}
+		onfocus={onFocusDelegate}
+		onblur={onBlurDelegate}
 	/>
 
 	<ErrorMessageField {isError} message={errorMessage} />

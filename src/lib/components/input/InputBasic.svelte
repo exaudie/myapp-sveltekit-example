@@ -5,7 +5,6 @@
 		value = $bindable(),
 		isError = $bindable(false),
 		valueAlign,
-		onInput,
 		...props
 	}: InputProps = $props();
 </script>
@@ -15,7 +14,6 @@
 	class="customize"
 	class:error-border={isError}
 	style="--value-align:{valueAlign};"
-	oninput={onInput}
 	{...props}
 />
 

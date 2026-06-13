@@ -80,7 +80,7 @@
 </script>
 
 <div class="input-customize">
-	<InputBasic {placeholder} bind:value={fieldValue} onBlur={onBlur} onFocus={onFocus} />
+	<InputBasic {placeholder} bind:value={fieldValue} onblur={onBlur} onfocus={onFocus} />
 </div>
 <div>
 	{`replace : ${replaces(fieldValue)}`}

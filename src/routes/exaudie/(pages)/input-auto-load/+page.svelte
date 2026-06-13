@@ -135,13 +135,11 @@
 				emptyOption={{ value: '', label: 'Semua' }}
 				bind:value={pilihanv5.value}
 				onChange={(e) => {
-					const value = e?.detail?.value ?? '';
+					const value = e?.value ?? '';
 					if (value === '1') {
 						pilihanv5.isError = true;
 						pilihanv5.errorMsg = 'error externa set';
 					}
-
-					console.log('onChange', e?.detail);
 				}}
 			/>
 		</div>
