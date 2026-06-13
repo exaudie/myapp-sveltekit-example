@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnInput } from '$lib/interface/CommonInterface';
+	import type { OnInput } from '$lib/types/CustomEventType';
 
 	interface Props {
 		isError?: boolean;

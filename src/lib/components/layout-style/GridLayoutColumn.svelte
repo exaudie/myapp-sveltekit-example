@@ -3,13 +3,14 @@
 
 	interface Props {
 		gap?: string;
+		minmax?: number;
 		children?: Snippet;
 	}
 
-	let { gap = '1em', children }: Props = $props();
+	let { gap = '1em', minmax = 250, children }: Props = $props();
 </script>
 
-<main style="--gap:{gap};">
+<main style="--gap:{gap}; --minmax:{minmax};">
 	{@render children?.()}
 </main>
 
@@ -25,14 +26,8 @@
 	main {
 		flex-grow: 1;
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(auto-fit, minmax(calc(var(--minmax) * 1px), 1fr));
 		gap: var(--gap);
 		align-items: start;
-	}
-
-	@media only screen and (max-width: 600px) {
-		main {
-			grid-template-columns: 1fr;
-		}
 	}
 </style>

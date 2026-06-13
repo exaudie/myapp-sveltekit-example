@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnClick } from '$lib/interface/CommonInterface';
+	import type { OnClick } from '$lib/types/CustomEventType';
 	import type { SkillsScheme } from '$lib/types/CurriculumVitaeType';
 	import LabelTop from '$lib/components/LabelTop.svelte';
 	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';

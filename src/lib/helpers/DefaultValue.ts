@@ -5,7 +5,7 @@ export const getIsNumber = (value: any, prm?: { defValue?: any }) => {
 
 	const valueNumb = Number(value);
 
-	if (isNaN(valueNumb) || value === '') return prm?.defValue ?? null;
+	if (Number.isNaN(valueNumb) || value === '') return prm?.defValue ?? null;
 
 	return valueNumb;
 };
@@ -15,7 +15,7 @@ export const setZeroTo = (value: any, prm?: { defValue?: string }) => {
 
 	const valueNumb = Number(value);
 
-	if (isNaN(valueNumb) || valueNumb === 0) return prm?.defValue ?? '';
+	if (Number.isNaN(valueNumb) || valueNumb === 0) return prm?.defValue ?? '';
 
 	return `${valueNumb}`;
 };
@@ -23,11 +23,9 @@ export const setZeroTo = (value: any, prm?: { defValue?: string }) => {
 export const isEmptyTo = (value: any, prm?: { defValue?: string }) => {
 	if (typeof value !== 'string') return prm?.defValue ?? '';
 
-	const newVal = value.trim();
+	const newVal: string = value.trim();
 
-	if (['', null, undefined].includes(newVal)) return prm?.defValue ?? '';
-
-	return `${newVal}`;
+	return newVal === '' ? (prm?.defValue ?? '') : newVal;
 };
 
 export const isDefine = (value: any) => {

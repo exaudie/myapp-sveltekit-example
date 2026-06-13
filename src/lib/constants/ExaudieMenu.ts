@@ -8,6 +8,7 @@ export const menuItems: MenuItems[] = [
 	{ title: 'Text Area', subtitle: '', page: '/textarea' },
 	{ title: 'Select', subtitle: '', page: '/select' },
 	{ title: 'Checkbox', subtitle: '', page: '/checkbox' },
+	{ title: 'Input Custom', subtitle: '', page: '/input-custom' },
 	{ title: 'Input Auto Load', subtitle: '', page: '/input-auto-load' },
 	{ title: 'Input Auto Calculate', subtitle: '', page: '/input-auto-calculate' },
 	{ title: 'Form Enhance', subtitle: '', page: '/form-enhance' },

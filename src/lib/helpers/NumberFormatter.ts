@@ -10,9 +10,9 @@ export const setIntlThousandSeparator = (
 
 	const numbValue = Number(value);
 
-	if (isNaN(numbValue)) return prm?.defValue ?? '';
+	if (Number.isNaN(numbValue)) return prm?.defValue ?? '';
 
-	const locales = (prm?.separator ?? '.') === '.' ? 'in' : 'en';
+	const locales = (prm?.separator ?? '.') === '.' ? 'id-ID' : 'en-US';
 	const numbFormat = Intl.NumberFormat(locales, {
 		maximumFractionDigits: prm?.toFixed ?? 3
 	});
@@ -62,11 +62,11 @@ export const switchSeparator = (value: string, prm?: { to?: SeparatorValue }) =>
 	const oldSeparator: string = newComma;
 	const oldComma: string = newSeparator;
 
-	const newPattern = `^[-\\+]?(([1-9]{1}[\\d]{0,2}(${newSeparator}\\d{3})*)|\\d+)[${newComma}]?(\\d*)?$`;
+	const newPattern = String.raw`^[-\+]?(([1-9]{1}[\d]{0,2}(${newSeparator}\d{3})*)|\d+)[${newComma}]?(\d*)?$`;
 	const regVNew: RegExp = new RegExp(newPattern);
-	const isNew: boolean = regVNew.test(value);
+	const isSameNew: boolean = regVNew.test(value);
 
-	if (isNew) return value;
+	if (isSameNew) return value;
 
 	const splitComma = value.split(oldComma);
 	const switchInt = splitComma[0].replaceAll(oldSeparator, newSeparator);

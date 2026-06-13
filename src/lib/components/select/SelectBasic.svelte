@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnChange, OnFocus } from '$lib/interface/CommonInterface';
+	import type { OnChange, OnFocus } from '$lib/types/CustomEventType';
 	import { type Snippet } from 'svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import InputText from '$lib/components/input/InputText.svelte';
 	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutThreeColumn.svelte';
+	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
 	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
 	import { getIsoFormDate, parseToDate } from '$lib/helpers/DateFormaterMoment';
 

@@ -1,31 +1,7 @@
 <script lang="ts">
-	import type { OnBlur, OnFocus, OnInput, OnValidate } from '$lib/interface/CommonInterface';
-	import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
+	import type { AreaCustomProps } from '$lib/interface/AreaPropsInterface';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import TextAreaBasic from './TextAreaBasic.svelte';
-
-	interface Props {
-		id?: string;
-		name?: string;
-		placeholder?: string;
-		value: string;
-		required?: boolean;
-		disabled?: boolean;
-		readonly?: boolean;
-		autocomplete?: FullAutoFill;
-		rows?: number | null;
-		valueAlign?: 'start' | 'end' | 'center';
-		maxlength?: HTMLInputAttributes['maxlength'];
-		maxHeight?: string;
-		autoHeight?: boolean;
-		isErrorReactive?: boolean;
-		isError?: boolean;
-		errorMessage?: string;
-		onInput?: OnInput;
-		onFocus?: OnFocus;
-		onBlur?: OnBlur;
-		onValidate?: OnValidate;
-	}
 
 	let {
 		id = '',
@@ -48,7 +24,7 @@
 		onFocus,
 		onBlur,
 		onValidate
-	}: Props = $props();
+	}: AreaCustomProps = $props();
 
 	const onInputDelegate = () => onInput?.();
 
