@@ -6,7 +6,7 @@
 	import DatePickerDialog from '$lib/components/date-picker/DatePickerDialog.svelte';
 	import DatePickerField from '$lib/components/date-picker/DatePickerField.svelte';
 	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutThreeColumn.svelte';
+	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
 
 	import moment from 'moment';
 

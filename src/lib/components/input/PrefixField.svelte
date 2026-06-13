@@ -19,7 +19,7 @@
 		children
 	}: Props = $props();
 
-	let widthPrefix: number = $state();
+	let widthPrefix: number | undefined = $state();
 </script>
 
 <div class="prefix-customize" style="--padding-left:{widthPrefix};">

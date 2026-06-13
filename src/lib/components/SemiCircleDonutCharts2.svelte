@@ -1,7 +1,4 @@
 <script lang="ts">
-	import type { MonitoringTotalRegistered } from '$src/types/Monitoring';
-
-	export let overviewData: MonitoringTotalRegistered | undefined;
 </script>
 
 <section>
@@ -22,6 +19,10 @@
 		-webkit-box-sizing: border-box;
 	}
 
+	section {
+		background-color: rebeccapurple;
+	}
+
 	.multi-graph {
 		width: 300px;
 		height: 150px;
@@ -34,6 +35,7 @@
 		justify-content: center;
 		overflow: hidden;
 		box-sizing: border-box;
+		background-color: #f3efef;
 	}
 
 	.multi-graph:before {
@@ -45,12 +47,13 @@
 		position: absolute;
 		box-sizing: border-box;
 		transform-origin: 50% 0%;
-		border-radius: 300px 300px 0 0;
+		border-radius: 100% 100% 0 0;
+		/* border-radius: 300px 300px 0 0; */
 		left: 0;
 		top: 0;
 	}
 
-	.multi-graph .graph {
+	/* .multi-graph .graph {
 		width: 300px;
 		height: 150px;
 		border: 50px solid var(--fill);
@@ -65,10 +68,9 @@
 		transform: rotate(calc(1deg * (var(--percentage) * 1.8)));
 		box-sizing: border-box;
 		cursor: pointer;
-	}
+	} */
 
-	.multi-graph .graph:after {
-		/* content: attr(data-name); */
+	/* .multi-graph .graph:after {
 		content: attr(data-name) ' ' counter(varible) '%';
 		counter-reset: varible var(--percentage);
 		background: var(--fill);
@@ -84,17 +86,19 @@
 		left: 0;
 		transform: rotate(calc(-1deg * var(--percentage) * 1.8)) translate(-30px, 0px);
 		transition: 0.2s ease-in;
+		transform-origin: 0 10% 0;
 		transform-origin: 0 50% 0;
-		/* opacity: 0; */
-	}
+		opacity: 0;
+	} */
 
-	.multi-graph .graph:hover {
-		/* opacity: 0.8; */
-	}
-	.multi-graph .graph:hover:after {
-		/* opacity: 1;
-		left: 30px; */
-	}
+	/* .multi-graph .graph:hover {
+		opacity: 0.8;
+	} */
+
+	/* .multi-graph .graph:hover:after {
+		opacity: 1;
+		left: 30px;
+	} */
 
 	/* @keyframes fillAnimation {
 		0% {
@@ -102,8 +106,8 @@
 		}
 		50% {
 			transform: rotate(135deg);
-		} 
-	}*/
+		}
+	} */
 
 	/* @keyframes fillGraphAnimation {
 		0% {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnChange } from '$lib/interface/CommonInterface';
+	import type { OnChange } from '$lib/types/CustomEventType';
 	import { onMount } from 'svelte';
 
 	interface Props {

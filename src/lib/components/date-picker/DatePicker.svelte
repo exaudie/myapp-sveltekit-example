@@ -5,7 +5,7 @@
 	import CalendarDays from './CalendarDays.svelte';
 	import CalendarMonths from './CalendarMonths.svelte';
 	import CalendarYears from './CalendarYears.svelte';
-	import type { OnChange } from '$lib/interface/CommonInterface';
+	import type { OnChange } from '$lib/types/CustomEventType';
 
 	interface Props {
 		dateSelected?: Date;

@@ -3,7 +3,7 @@
 	import ShowHidden from '../ShowHidden.svelte';
 	import DatePicker from './DatePicker.svelte';
 	import { isDefine } from '$lib/helpers/DefaultValue';
-	import type { OnChange } from '$lib/interface/CommonInterface';
+	import type { OnChange } from '$lib/types/CustomEventType';
 
 	interface Props {
 		isShow?: boolean;

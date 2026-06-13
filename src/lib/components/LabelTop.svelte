@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Snippet } from "svelte";
+	import type { Snippet } from 'svelte';
 
 	interface Props {
 		label: string;
@@ -32,9 +32,9 @@
 					--label-align:{labelAlign};
 					--label-size:{labelSize};"
 	>
-		{label}
+		<span>{label}</span>
+		{@render children?.()}
 	</label>
-	{@render children?.()}
 </section>
 
 <style>
@@ -47,15 +47,15 @@
 	}
 
 	label {
-		color: var(--label-color);
-		text-align: var(--label-align);
-		font-size: var(--label-size);
-	}
-
-	section {
 		box-sizing: border-box;
 		flex-grow: 1;
 		display: grid;
-		gap: 0.1em;
+		gap: 0.2em;
+
+		span {
+			color: var(--label-color);
+			text-align: var(--label-align);
+			font-size: var(--label-size);
+		}
 	}
 </style>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type TabBarHelper from '$lib/components/tabs/TabBarHelper';
-	import type { OnClick } from '$lib/interface/CommonInterface';
+	import type { OnClick } from '$lib/types/CustomEventType';
 	import type { Snippet } from 'svelte';
 	/**
 	 *  cannot implement on svelte 5(five)

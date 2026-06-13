@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnClick } from '$lib/interface/CommonInterface';
+	import type { OnClick } from '$lib/types/CustomEventType';
 	import CloseIcon from '$lib/images/icon/close_icon.svg';
 	import Backdrop from '../Backdrop.svelte';
 	import Dialog from './Dialog.svelte';

@@ -76,13 +76,13 @@ export const getDateFormIso = (p: { isoDate: string }) => {
 	try {
 		const sourceDate = new Date(p.isoDate);
 
-		if (!isNaN(sourceDate.getTime()) && sourceDate.toISOString() !== p.isoDate) {
-			throw Error('Paremeter are not ISO format dates!');
+		if (!Number.isNaN(sourceDate.getTime()) && sourceDate.toISOString() !== p.isoDate) {
+			throw new Error('Paremeter are not ISO format dates!');
 		}
 
 		return new Date(sourceDate.toLocaleString('en-US', { timeZone: 'UTC' }));
 	} catch (err) {
-		throw Error(err as string);
+		throw new Error(err as string);
 	}
 };
 

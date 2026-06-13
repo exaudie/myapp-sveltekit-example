@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnValidate } from '$lib/interface/CommonInterface';
+	import type { OnValidate } from '$lib/types/CustomEventType';
 	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
 	import { createEventDispatcher, onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
