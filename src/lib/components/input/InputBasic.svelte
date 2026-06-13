@@ -1,76 +1,22 @@
 <script lang="ts">
-	import type { OnBlur, OnFocus, OnInput, OnKeypress } from '$lib/interface/CommonInterface';
-	import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
-
-	interface Props {
-		type?: HTMLInputElement['type'];
-		id?: string;
-		name?: string;
-		placeholder?: string;
-		autocomplete?: FullAutoFill;
-		value: string;
-		valueAlign?: 'start' | 'end' | 'center';
-		required?: boolean;
-		disabled?: boolean;
-		readonly?: boolean;
-		maxlength?: HTMLInputAttributes['maxlength'];
-		max?: HTMLInputAttributes['max'];
-		min?: HTMLInputAttributes['min'];
-		isError?: boolean;
-		onInput?: OnInput;
-		onFocus?: OnFocus;
-		onBlur?: OnBlur;
-		onKeypress?: OnKeypress;
-	}
+	import type { InputProps } from '$lib/interface/InputPropsInterface';
 
 	let {
-		type = 'text',
-		id = '',
-		name = '',
-		placeholder = '',
-		autocomplete = 'off',
 		value = $bindable(),
-		valueAlign = 'start',
-		required = false,
-		disabled = false,
-		readonly = false,
-		maxlength = null,
-		max = null,
-		min = null,
 		isError = $bindable(false),
+		valueAlign,
 		onInput,
-		onFocus,
-		onBlur,
-		onKeypress
-	}: Props = $props();
-
-	const typeAction = (node: HTMLInputElement) => {
-		node.type = type;
-	};
-
-	const onInputDelegate = () => onInput?.();
+		...props
+	}: InputProps = $props();
 </script>
 
 <input
-	use:typeAction
-	{id}
-	{name}
-	{placeholder}
-	{autocomplete}
-	{required}
-	{disabled}
-	{readonly}
-	{maxlength}
-	{max}
-	{min}
 	bind:value
 	class="customize"
 	class:error-border={isError}
 	style="--value-align:{valueAlign};"
-	oninput={onInputDelegate}
-	onfocus={onFocus}
-	onblur={onBlur}
-	onkeypress={onKeypress}
+	oninput={onInput}
+	{...props}
 />
 
 <style lang="less">

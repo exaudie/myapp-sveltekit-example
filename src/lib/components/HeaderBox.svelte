@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { setNominalField } from '$helpers/DefaultValue';
 	import { onMount } from 'svelte';
-	import ShowHidden2 from '$lib/ShowHidden2.svelte';
+	import ShowHidden from './ShowHidden.svelte';
 
 	export let title: string = '';
 	export let subtitle: string = '';
@@ -32,7 +31,7 @@
 			const countUpValue = progress * (end - start) + start;
 			const showValue: string = setToFixed({ end, value: countUpValue });
 
-			obj.innerHTML = prefix + setNominalField(showValue) + suffix;
+			obj.innerHTML = prefix + `${showValue}` + suffix;
 
 			if (progress < 1) {
 				window.requestAnimationFrame(step);
@@ -48,8 +47,8 @@
 </script>
 
 <header>
-	<h4>{title}<ShowHidden2 isShow={subtitle !== ''}><span>{subtitle}</span></ShowHidden2></h4>
-	<p bind:this={countValue} />
+	<h4>{title}<ShowHidden isShow={subtitle !== ''}><span>{subtitle}</span></ShowHidden></h4>
+	<p bind:this={countValue}></p>
 </header>
 
 <style>

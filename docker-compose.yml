@@ -1,0 +1,7 @@
+services:
+  frontend:
+    image: app-frontend
+    ports:
+      - "6685:3000"
+    build: 
+      context: .

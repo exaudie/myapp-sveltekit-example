@@ -1,7 +1,7 @@
 import type { TDocumentDefinitions, TFontDictionary } from 'pdfmake/interfaces';
 import BlobStream, { type IBlobStream } from 'blob-stream';
 import PdfPrinter from 'pdfmake';
-import fs from 'fs';
+import * as fs from 'fs';
 
 export const generatePdfDataUrl = async (params: {
 	fonts: TFontDictionary;
@@ -43,7 +43,7 @@ export const generatePdfFile = async (prm: {
 		const pdf = printer.createPdfKitDocument(prm.template);
 
 		pdf
-			.pipe(fs.createWriteStream('src/assets/document.pdf'))
+			.pipe(fs.createWriteStream('src/assets/document.pdf', { encoding: 'utf-16le' }))
 			.on('finish', async function () {
 				console.log('finished generate PDF');
 

@@ -23,7 +23,7 @@
 		children
 	}: Props = $props();
 
-	let widthSuffix: number = $state();
+	let widthSuffix: number = $state(0);
 
 	const dispatch = createEventDispatcher();
 

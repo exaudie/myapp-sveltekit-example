@@ -1,27 +1,26 @@
 <script lang="ts">
-	import { createEventDispatcher } from 'svelte';
+	import type { OnClickOutsite } from '$lib/types/CustomEventType';
+	import type { Snippet } from 'svelte';
+
 	interface Props {
-		children?: import('svelte').Snippet;
+		onOutsite?: OnClickOutsite;
+		children?: Snippet;
 	}
 
-	let { children }: Props = $props();
-
-	const dispatch = createEventDispatcher();
+	let { onOutsite, children }: Props = $props();
 
 	const onClickDocument = (p: { evn: MouseEvent; elm: HTMLElement }) => {
 		const target = p.evn.target as HTMLElement;
 
-		if (p.elm && !p.elm.contains(target) && !p.evn.defaultPrevented) dispatch('ClickOutsite');
+		if (p.elm && !p.elm.contains(target) && !p.evn.defaultPrevented) onOutsite?.();
 	};
 
 	const clickOutside = (elm: HTMLElement) => {
-		document.addEventListener('click', (evn) => onClickDocument({ evn, elm }), true);
+		const handleClick = (evn: MouseEvent) => onClickDocument({ evn, elm });
 
-		const destroy = () => {
-			document.removeEventListener('click', (evn) => onClickDocument({ evn, elm }), true);
-		};
+		document.addEventListener('click', handleClick, true);
 
-		return { destroy };
+		return { destroy: () => document.removeEventListener('click', handleClick, true) };
 	};
 </script>
 

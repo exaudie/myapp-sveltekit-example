@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnChange, OnFocus, OnValidate } from '$lib/interface/CommonInterface';
+	import type { OnChange, OnFocus, OnValidate } from '$lib/types/CustomEventType';
 	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
 	import { onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
@@ -23,6 +23,7 @@
 		suffixIconRotate?: boolean;
 		withErrorMessage?: boolean;
 		validationOnMode?: 'onMount' | 'onFocus' | 'none';
+		isEnableValidation?: boolean;
 		isError?: boolean;
 		errorMessage?: string;
 		onValidate?: OnValidate;
@@ -49,6 +50,7 @@
 		suffixIconRotate = true,
 		withErrorMessage = true,
 		validationOnMode = 'onFocus',
+		isEnableValidation = $bindable(false),
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
 		onValidate,
@@ -58,7 +60,6 @@
 
 	let selectItem: HTMLLabelElement | undefined = $state();
 	let optionsContent: HTMLElement | undefined = $state();
-	let isEnableValidation: boolean = $state(false);
 	let isShowOptionsContent: boolean = $state(false);
 	let windowHeight: number = $state(0);
 	let windowWidth: number = $state(0);
@@ -128,12 +129,12 @@
 		if (elm && !elm.contains(target) && !p.evn.defaultPrevented) isShowOptionsContent = false;
 	};
 
-	const omClickListener = (evn: MouseEvent) => onClickDocument({ evn });
+	const onClickListener = (evn: MouseEvent) => onClickDocument({ evn });
 
 	const clickOutside = (_: HTMLElement) => {
-		document.addEventListener('click', omClickListener, true);
+		document.addEventListener('click', onClickListener, true);
 
-		return { destroy: () => document.removeEventListener('click', omClickListener, true) };
+		return { destroy: () => document.removeEventListener('click', onClickListener, true) };
 	};
 
 	const setVPointOptions = () => {

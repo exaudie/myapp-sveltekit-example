@@ -55,7 +55,7 @@ const getMonthNameIdx = (
 
 	const year = new Date().getFullYear();
 
-	for (const key in [...Array(12).keys()]) {
+	for (const key in [...new Array(12).keys()]) {
 		const idx = Number(key);
 		const newDate = new Date(year, idx);
 		const monthFormat = Intl.DateTimeFormat(prm.locales, { month: prm.formatOpts }).format(newDate);
@@ -127,12 +127,13 @@ export const parseToDate = (
 		const dateValue = new Date(value);
 		const newDateFormat = new Date(dateValue.toLocaleString('en-US', { timeZone: 'UTC' }));
 
-		if (newDateFormat instanceof Date && !isNaN(newDateFormat.getTime())) return newDateFormat;
+		if (newDateFormat instanceof Date && !Number.isNaN(newDateFormat.getTime()))
+			return newDateFormat;
 
 		if (isDefine(prm) && typeof value === 'string') return parseToDateFrom(value, prm);
 
 		return null;
-	} catch (_) {
+	} catch {
 		return null;
 	}
 };
@@ -170,7 +171,7 @@ const manualFormatter = (prm: {
 
 export const getMonthList = (prm?: { monthFormat?: 'long' | 'short'; locales?: 'in' | 'en' }) => {
 	const year = new Date().getFullYear();
-	const monthIndex = [...Array(12).keys()];
+	const monthIndex = [...new Array(12).keys()];
 
 	return monthIndex.map((idx) =>
 		manualFormatter({

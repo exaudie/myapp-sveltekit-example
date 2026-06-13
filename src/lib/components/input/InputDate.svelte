@@ -1,27 +1,7 @@
 <script lang="ts">
-	import type { OnBlur, OnFocus, OnInput, OnValidate } from '$lib/interface/CommonInterface';
-	import type { FullAutoFill } from 'svelte/elements';
+	import type { InputCustomProps } from '$lib/interface/InputPropsInterface';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import InputBasic from './InputBasic.svelte';
-
-	interface Props {
-		type?: 'date' | 'week' | 'time' | 'month';
-		id?: string;
-		name?: string;
-		placeholder?: string;
-		autocomplete?: FullAutoFill;
-		value: string;
-		required?: boolean;
-		disabled?: boolean;
-		readonly?: boolean;
-		isErrorReactive?: boolean;
-		isError?: boolean;
-		errorMessage?: string;
-		onInput?: OnInput;
-		onFocus?: OnFocus;
-		onBlur?: OnBlur;
-		onValidate?: OnValidate;
-	}
 
 	let {
 		type = 'date',
@@ -40,7 +20,7 @@
 		onInput,
 		onFocus,
 		onBlur
-	}: Props = $props();
+	}: InputCustomProps = $props();
 
 	const onInputDelegate = () => onInput?.();
 

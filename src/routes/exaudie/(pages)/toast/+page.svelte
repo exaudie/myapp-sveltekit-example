@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { toastNotify } from '$lib/stores/ToastNotifyStore';
 	import Button from '$lib/components/button/Button.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutThreeColumn.svelte';
+	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
 
 	const onSuccess = () => toastNotify.success({ message: 'Toast success' });
 
@@ -11,9 +11,9 @@
 </script>
 
 <GridLayoutThreeColumn>
-	<Button on:Click={onSuccess}>Toast Success</Button>
+	<Button onClick={onSuccess}>Toast Success</Button>
 
-	<Button on:Click={onError}>Toast Error</Button>
+	<Button onClick={onError}>Toast Error</Button>
 
-	<Button on:Click={onInfo}>Toast Info</Button>
+	<Button onClick={onInfo}>Toast Info</Button>
 </GridLayoutThreeColumn>

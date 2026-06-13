@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnClick } from '$lib/interface/CommonInterface';
+	import type { OnClick } from '$lib/types/CustomEventType';
 
 	interface Props {
 		icon: string;

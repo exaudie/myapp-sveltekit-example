@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { CheckBoxItemType } from '$lib/components/checked/CheckBoxItemType';
-	import CheckBox from '$lib/components/checked/CheckBox.svelte';
-	import RadioButton from '$lib/components/checked/RadioButton.svelte';
+	import GroupCheckBox from '$lib/components/checked/GroupCheckBox.svelte';
+	import GroupRadioButton from '$lib/components/checked/GroupRadioButton.svelte';
 
 	let graduateSelected: string = $state('');
 	let langSelected: string[] = $state([]);
@@ -34,9 +34,14 @@
 	];
 </script>
 
-<RadioButton items={graduateLIst} bind:value={graduateSelected} />
+<GroupRadioButton items={graduateLIst} bind:value={graduateSelected} />
 
-<CheckBox items={langProgramList} isWrap={true} direction="column" bind:values={langSelected} />
+<GroupCheckBox
+	items={langProgramList}
+	isWrap={true}
+	direction="column"
+	bind:values={langSelected}
+/>
 
 <p>Education : {graduateSelected}</p>
 <p>Proremming language : {langSelected}</p>

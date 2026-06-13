@@ -13,7 +13,7 @@
 
 	type FeedBack = { index: number; name: string };
 
-	let triggerHeight: number = $state();
+	let triggerHeight: number = $state(0);
 
 	const dispatch = createEventDispatcher();
 

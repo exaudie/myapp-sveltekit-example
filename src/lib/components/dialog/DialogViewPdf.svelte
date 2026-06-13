@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { createEventDispatcher } from 'svelte';
+	import type { OnClick } from '$lib/types/CustomEventType';
 	import CloseIcon from '$lib/images/icon/close_icon.svg';
 	import Backdrop from '../Backdrop.svelte';
 	import Dialog from './Dialog.svelte';
@@ -8,22 +8,21 @@
 		isShow: boolean;
 		title?: string;
 		sourcePdf: string;
+		onClose?: OnClick;
 	}
 
-	let { isShow = $bindable(), title = 'document', sourcePdf }: Props = $props();
+	let { isShow = $bindable(), title = 'document', sourcePdf, onClose }: Props = $props();
 
-	const dispatch = createEventDispatcher();
-
-	const onClose = () => {
-		dispatch('Close');
+	const onCloseDelegation = () => {
+		onClose?.();
 
 		isShow = false;
 	};
 </script>
 
-<Backdrop {isShow}>
+<Backdrop {isShow} withCloseEsc={true}>
 	<Dialog {isShow}>
-		<button class="close" onclick={onClose}>
+		<button class="close" onclick={onCloseDelegation}>
 			<img src={CloseIcon} alt="close" />
 		</button>
 

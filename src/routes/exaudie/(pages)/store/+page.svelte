@@ -7,7 +7,7 @@
 	import LabelTop from '$lib/components/LabelTop.svelte';
 	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
 	import Button from '$lib/components/button/Button.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutThreeColumn.svelte';
+	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
 	import InputBasic from '$lib/components/input/InputBasic.svelte';
 
 	let inputValue = $state({ store: '', derived: '', localStorage: '', sessionStorage: '' });
@@ -110,9 +110,9 @@
 		<InputBasic placeholder="enter a text" bind:value={inputValue.store} />
 
 		<div class="wrap vertical">
-			<Button label="set store" on:Click={onSetStore} />
-			<Button label="add store" on:Click={onAddStore} />
-			<Button label="del store" on:Click={onDelStore} />
+			<Button label="set store" onClick={onSetStore} />
+			<Button label="add store" onClick={onAddStore} />
+			<Button label="del store" onClick={onDelStore} />
 		</div>
 
 		<LabelTop label="Store Result">
@@ -131,9 +131,9 @@
 		<InputBasic placeholder="enter a text" bind:value={inputValue.derived} />
 
 		<div class="wrap vertical">
-			<Button label="set store" on:Click={onSeDerived} />
-			<Button label="update store" on:Click={onAddDerived} />
-			<Button label="update store" on:Click={onDelDerived} />
+			<Button label="set store" onClick={onSeDerived} />
+			<Button label="update store" onClick={onAddDerived} />
+			<Button label="update store" onClick={onDelDerived} />
 		</div>
 
 		<LabelTop label="Store Result">
@@ -152,8 +152,8 @@
 		<InputBasic placeholder="enter a text" bind:value={inputValue.localStorage} />
 
 		<div class="wrap vertical">
-			<Button label="set localStorage" on:Click={onSetLocalStorage} />
-			<Button label="clear localStorage" theme="warning" on:Click={onRmLocalStorage} />
+			<Button label="set localStorage" onClick={onSetLocalStorage} />
+			<Button label="clear localStorage" theme="warning" onClick={onRmLocalStorage} />
 		</div>
 
 		<LabelTop label="localStorage Result">
@@ -172,8 +172,8 @@
 		<InputBasic placeholder="enter a text" bind:value={inputValue.sessionStorage} />
 
 		<div class="wrap vertical">
-			<Button label="set sessionStorage" on:Click={() => onSetSessionStorage()} />
-			<Button label="clear sessionStorage" theme="warning" on:Click={() => onRmSessionStorage()} />
+			<Button label="set sessionStorage" onClick={() => onSetSessionStorage()} />
+			<Button label="clear sessionStorage" theme="warning" onClick={() => onRmSessionStorage()} />
 		</div>
 
 		<LabelTop label="sessionStorage Result">

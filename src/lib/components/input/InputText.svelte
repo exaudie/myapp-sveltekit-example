@@ -1,38 +1,10 @@
 <script lang="ts">
+	import type { InputCustomProps } from '$lib/interface/InputPropsInterface';
 	import type {
-		OnBlur,
-		OnFocus,
-		OnInput,
-		OnKeypress,
-		OnValidate
-	} from '$lib/interface/CommonInterface';
-	import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
+		KeyboardEventType
+	} from '$lib/types/CustomEventType';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import InputBasic from './InputBasic.svelte';
-
-	interface Props {
-		type?: HTMLInputElement['type'];
-		id?: string;
-		name?: string;
-		placeholder?: string;
-		autocomplete?: FullAutoFill;
-		value: string;
-		valueAlign?: 'start' | 'end' | 'center';
-		required?: boolean;
-		disabled?: boolean;
-		readonly?: boolean;
-		maxlength?: HTMLInputAttributes['maxlength'];
-		max?: HTMLInputAttributes['max'];
-		min?: HTMLInputAttributes['min'];
-		isErrorReactive?: boolean;
-		isError?: boolean;
-		errorMessage?: string;
-		onInput?: OnInput;
-		onFocus?: OnFocus;
-		onBlur?: OnBlur;
-		onKeypress?: OnKeypress;
-		onValidate?: OnValidate;
-	}
 
 	let {
 		type = 'text',
@@ -56,7 +28,7 @@
 		onFocus,
 		onBlur,
 		onKeypress
-	}: Props = $props();
+	}: InputCustomProps = $props();
 
 	const regNumOnly = new RegExp(`^[\\d]*$`);
 
@@ -70,7 +42,7 @@
 
 	const onBlurDelegate = () => onBlur?.();
 
-	const onKeypressDelegate = (evn?: KeyboardEvent) => {
+	const onKeypressDelegate = (evn?: KeyboardEventType) => {
 		if (!evn) return;
 		/// to ensure users can only enter numbers
 		if (type === 'number' && !regNumOnly.test(evn.key)) evn.preventDefault();
