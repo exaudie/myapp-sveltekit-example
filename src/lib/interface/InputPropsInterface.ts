@@ -33,6 +33,7 @@ export interface InputProps {
 
 export interface InputNumProps extends InputProps {
 	allowNegative?: boolean;
+	allowDecimal?: boolean;
 	withSeparator?: boolean;
 	separator?: '.' | ',';
 	toFixed?: number;

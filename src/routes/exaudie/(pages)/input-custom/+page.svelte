@@ -1,6 +1,7 @@
 <script lang="ts">
 	import InputBasic from '$lib/components/input/InputBasic.svelte';
 	import InputNumber from '$lib/components/input/InputNumber.svelte';
+	import InputNumber2 from '$lib/components/input/InputNumber2.svelte';
 	import PrefixField from '$lib/components/input/PrefixField.svelte';
 	import SuffixField from '$lib/components/input/SuffixField.svelte';
 	import LabelTop from '$lib/components/LabelTop.svelte';
@@ -64,4 +65,19 @@
 	<PrefixField>
 		<InputBasic value="" placeholder="enter some text" />
 	</PrefixField>
+
+	<InputNumber2 value="" placeholder="number only" allowDecimal={false} />
+
+	<InputNumber2 value="" placeholder="number decimal" />
+
+	<InputNumber2 value="" placeholder="number separator without decimal" allowDecimal={false} withSeparator={true} />
+
+	<InputNumber2 value="" placeholder="number separator" withSeparator={true} />
+
+	<InputNumber2
+		value=""
+		placeholder="number allow negative"
+		withSeparator={true}
+		allowNegative={true}
+	/>
 </GridLayoutColumn>

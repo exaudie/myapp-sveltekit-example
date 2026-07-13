@@ -38,6 +38,27 @@
 
 	const decimal = $derived(separator == '.' ? ',' : '.');
 
+	const setNominalOnly2 = (value: string) => {
+		let newValue: string = '';
+		let tempValue: string = '';
+
+		const prefNeg = allowNegative ? '[-]{1}[\\d]*|' : '';
+		const regNominal = new RegExp(
+			`^(${prefNeg}[1-9]{1}[${separator}\\d]*)[${decimal}]?\\d{0,${toFixed}}$`
+		);
+
+		for (const elm of Array.from(value)) {
+			tempValue += elm;
+
+			const isMatch = regNominal.test(tempValue);
+			if (!isMatch) tempValue = tempValue.substring(0, tempValue.length - 1);
+
+			newValue = tempValue;
+		}
+
+		return newValue;
+	};
+
 	const setNominalOnly = (value: string) => {
 		const prefSeparator = withSeparator ? `[${separator}\\d]*` : '\\d*';
 		const prefNeg = allowNegative ? `[-]{1}${prefSeparator}|` : '';
