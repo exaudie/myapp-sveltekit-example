@@ -19,6 +19,12 @@
 	import ArrowTopLine from '$lib/images/icon/arrow_top_line.svg';
 	import moment from 'moment';
 	import SelectSearch from '$lib/components/select/SelectSearch.svelte';
+	import TooltipPortal from '$lib/components/TooltipPortal.svelte';
+	import GridLayoutColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
+	import SelectSearchSv52 from '$lib/components/select/SelectSearchSv52.svelte';
+	import SelectCustSv53 from '$lib/components/select/SelectCustSv53.svelte';
+	import SearchPostalCode from '$lib/components/select/SearchPostalCode.svelte';
+	import SearchPostalcodeV52 from '$lib/components/select/SearchPostalcodeV52.svelte';
 
 	type FormShemeType = {
 		fieldText: InputFieldScheme;
@@ -26,6 +32,8 @@
 		fieldDate: InputFieldScheme;
 		fieldSelect: InputFieldScheme;
 	};
+
+	let valueSelectUker: any = $state();
 
 	let zzzztesvariable: string = '';
 	let zzzztesvariable2: string = zzzztesvariable || 'empty';
@@ -192,8 +200,13 @@
 		<h5>title</h5>
 		<p>moment: {moment(source).format('LLLL')}</p>
 
-		<div>
-			<button type="button" onclick={onLock}>Toggle scroll {isLock ? 'unlock' : 'lock'}</button>
+		<div style="display: flex;justify-content: space-between;">
+			<div>
+				<button type="button" onclick={onLock}>Toggle scroll {isLock ? 'unlock' : 'lock'}</button>
+
+				<TooltipPortal text="SvelteKit + TypeScript berhasil dikonfigurasi!">tooltip</TooltipPortal>
+			</div>
+			<TooltipPortal text="SvelteKit + TypeScript berhasil dikonfigurasi!">tooltip</TooltipPortal>
 		</div>
 	</div>
 
@@ -416,6 +429,15 @@
 			man who chooses to enjoy a pleasure that has no annoying consequences, or one who avoids a
 			pain that produces no resultant pleasure?"
 		</p>
+		<GridLayoutColumn>
+			<SearchPostalCode
+				value=""
+				placeholder="Search..."
+				provinsiList={['Jawa Tengan', 'Jawa Timur', 'Jawa Barat', 'DKI Jakarta']}
+			/>
+			
+			<SearchPostalCode value="" placeholder="Search..." />
+		</GridLayoutColumn>
 	</div>
 
 	<div>
@@ -432,6 +454,50 @@
 			sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis
 			doloribus asperiores repellat."
 		</p>
+
+		<GridLayoutColumn>
+			<SelectSearchSv52
+				value=""
+				placeholder="Search..."
+				optionsDataList={[
+					{ value: '1123', label: 'Semarang' },
+					{ value: '143', label: 'Jakarta' },
+					{ value: '432', label: 'Yogyakarta' }
+				]}
+			/>
+
+			<SelectCustSv53
+				dataList={[
+					{
+						value: 'Kantor Pusat Menara Brilian',
+						value2: 'Jakarta Selatan, DKI Jakarta'
+					},
+					{
+						value: 'CB Menara Brillian',
+						value2: 'Jakarta Selatan, DKI Jakarta'
+					},
+					{
+						value: 'CB Warung Jati',
+						value2: 'Jakarta Selatan, DKI Jakarta'
+					},
+					{
+						value: 'CB Bekasi',
+						value2: 'Bekasi, Jawa Barat'
+					},
+					{
+						value: 'CB Solo',
+						value2: 'Solo, Jawa Tengah'
+					}
+				]}
+				bind:value={valueSelectUker}
+			/>
+		</GridLayoutColumn>
+
+		<GridLayoutColumn>
+			<span></span>
+
+			<span>{valueSelectUker}</span>
+		</GridLayoutColumn>
 	</div>
 
 	<div>

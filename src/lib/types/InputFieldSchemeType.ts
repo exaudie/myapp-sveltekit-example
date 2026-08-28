@@ -7,4 +7,5 @@ export type InputFieldScheme = {
 	placeholder?: string;
 	isError?: boolean;
 	errorMsg?: string;
+	data?: unknown;
 };

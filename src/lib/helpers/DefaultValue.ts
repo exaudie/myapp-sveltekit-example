@@ -28,9 +28,7 @@ export const isEmptyTo = (value: any, prm?: { defValue?: string }) => {
 	return newVal === '' ? (prm?.defValue ?? '') : newVal;
 };
 
-export const isDefine = (value: any) => {
-	return !(value === null || value === undefined);
-};
+export const isDefine = (value: any) => (value !== null && value !== undefined);
 
 export const getIsDefine = (value: any) => {
 	if (isDefine(value)) return value;

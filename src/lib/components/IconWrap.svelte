@@ -5,8 +5,8 @@
 		iconSize?: '12px' | '16px' | '24px';
 		children?: Snippet;
 	}
-	let props: Props = $props();
-	let { iconSize = '24px', children }: Props = props;
+
+	let { iconSize = '24px', children }: Props = $props();
 </script>
 
 <div class="icon-wrap" style="--icon-size:{iconSize};">
