@@ -4,31 +4,29 @@
 	interface Props {
 		items: CheckBoxItemType[];
 		values: string[];
-		isWrap?: boolean;
-		direction?: 'column' | 'row';
-		maxWidthItem?: string;
+		width?: string;
+		minWidthItem?: string;
 	}
 
-	let {
-		items,
-		values = $bindable([]),
-		isWrap = false,
-		direction = 'row',
-		maxWidthItem = '200px'
-	}: Props = $props();
+	let { items, values = $bindable([]), width = 'auto', minWidthItem = '200px' }: Props = $props();
 </script>
 
 <article
-	style="--flex-wrap: {isWrap ? 'wrap' : 'nowrap'}; 
-        --flex-direction:{direction};
-        --max-width-item:{maxWidthItem};"
+	style="--width:{width};
+        --min-width-item:{minWidthItem};"
 >
-	{#each items as item}
+	{#each items as item, idx}
 		{@const id = (item?.label ?? '').toLowerCase().replaceAll(' ', '')}
-		<section>
-			<input type="checkbox" bind:group={values} value={item.value} name="check{id}" {id} />
-			<label for={id}>{item?.label ?? ''}</label>
-		</section>
+		<label>
+			<input
+				type="checkbox"
+				id={`${id}${idx}`}
+				name="check{id}"
+				value={item.value}
+				bind:group={values}
+			/>
+			<span>{item?.label ?? ''}</span>
+		</label>
 	{/each}
 </article>
 
@@ -42,27 +40,19 @@
 		font-family: var(--font-body);
 	}
 
-	article,
-	section {
-		display: flex;
-		gap: 8px;
-	}
-
 	article {
+		width: var(--width);
 		overflow: auto;
-		flex-wrap: var(--flex-wrap);
-		flex-direction: var(--flex-direction);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(var(--min-width-item), 1fr));
+		gap: 8px;
 
-		section {
+		label {
+			display: flex;
+			gap: 8px;
 			justify-content: start;
 			align-items: center;
-
-			input,
-			label {
-				cursor: pointer;
-				width: max-content;
-				max-width: var(--max-width-item);
-			}
+			cursor: pointer;
 		}
 	}
 </style>

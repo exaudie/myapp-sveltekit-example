@@ -1,12 +1,14 @@
 import type { ValidateType } from '$lib/types/ValidateType';
 
-export type OnClick = <T = void>(e?: T) => void;
+export type OnClick<T = unknown> = (e?: T) => void;
 
-export type OnClickOutsite = <T = void>(e?: T) => void;
+export type OnClickOutsite<T = unknown> = (e?: T) => void;
 
-export type OnRefresh = <T = void>(e?: T) => void;
+export type OnRefresh<T = unknown> = (e?: T) => void;
 
-export type OnChange = <T = void>(e?: T) => void;
+export type OnChange<T = unknown> = (e?: T) => void;
+
+export type OnFocus<T = unknown> = (e?: T) => void;
 
 export type OnValidate = (value: string) => ValidateType;
 

@@ -10,9 +10,9 @@
 	let { gap = '1em', minmax = 250, children }: Props = $props();
 </script>
 
-<main style="--gap:{gap}; --minmax:{minmax};">
+<div style="--gap:{gap}; --minmax:{minmax};">
 	{@render children?.()}
-</main>
+</div>
 
 <style>
 	* {
@@ -23,7 +23,7 @@
 		box-sizing: border-box;
 	}
 
-	main {
+	div {
 		flex-grow: 1;
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(calc(var(--minmax) * 1px), 1fr));
