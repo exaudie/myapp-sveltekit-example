@@ -186,6 +186,13 @@
 		<p>moment: {moment(source).format('LLLL')}</p>
 	</div>
 
+	<div class="menu-dialog">
+		<div class="split">
+			<button type="button" popovertarget="men">menu</button>
+		</div>
+		<div id="men" popover class="menu">menu dialog</div>
+	</div>
+
 	<div>
 		<h5>title</h5>
 		<p>moment: {moment(source).format('LLLL')}</p>
@@ -562,6 +569,26 @@
 		button {
 			cursor: pointer;
 			padding: 8px 12px;
+		}
+	}
+
+	.menu-dialog {
+		border: 1px solid red;
+		overflow: hidden;
+
+		.split {
+			anchor-name: --split;
+		}
+
+		.menu {
+			inset: auto;
+			position-anchor: --split;
+			top: anchor(bottom);
+			left: anchor(left);
+			margin: 4px 0 0;
+			padding: 8px;
+			outline: none;
+			border: 1px solid grey;
 		}
 	}
 </style>

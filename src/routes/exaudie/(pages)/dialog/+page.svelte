@@ -17,6 +17,13 @@
 	<Button onClick={toggleShowDialogWithOutsite}>show with outsite</Button>
 
 	<Button onClick={toggleShowDialog}>show</Button>
+
+	<div class="menu-dialog">
+		<div class="split">
+			<button type="button" popovertarget="men">menu</button>
+		</div>
+		<div id="men" popover class="menu">menu dialog</div>
+	</div>
 </GridLayoutThreeColumn>
 
 <Dialog isShow={isShowDialog}>
@@ -33,9 +40,31 @@
 </DialogOutsiteClick>
 
 <style>
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
 	.content {
 		background-color: blueviolet;
 		width: 300px;
 		height: 200px;
+	}
+
+	.menu-dialog {
+		.split {
+			anchor-name: --split;
+		}
+		.menu {
+			inset: auto;
+			position-anchor: --split;
+			top: anchor(bottom);
+			left: anchor(left);
+			margin: 4px 0 0;
+			padding: 8px;
+			outline: none;
+			border: 1px solid grey;
+		}
 	}
 </style>
