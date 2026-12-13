@@ -11,8 +11,6 @@
 	import InputBasic from './InputBasic.svelte';
 
 	let {
-		type = 'text',
-		inputmode = 'numeric',
 		id = '',
 		name = '',
 		placeholder = '',
@@ -31,14 +29,35 @@
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
 		onValidate,
-		onInput,
-		onFocus,
-		onBlur,
-		onChange,
-		onKeypress
+		oninput: onInput,
+		onfocus: onFocus,
+		onblur: onBlur,
+		onchange: onChange,
+		onkeypress: onKeypress
 	}: InputNumProps = $props();
 
-	const decimal = separator == '.' ? ',' : '.';
+	const decimal = $derived(separator == '.' ? ',' : '.');
+
+	const setNominalOnly2 = (value: string) => {
+		let newValue: string = '';
+		let tempValue: string = '';
+
+		const prefNeg = allowNegative ? '[-]{1}[\\d]*|' : '';
+		const regNominal = new RegExp(
+			`^(${prefNeg}[1-9]{1}[${separator}\\d]*)[${decimal}]?\\d{0,${toFixed}}$`
+		);
+
+		for (const elm of Array.from(value)) {
+			tempValue += elm;
+
+			const isMatch = regNominal.test(tempValue);
+			if (!isMatch) tempValue = tempValue.substring(0, tempValue.length - 1);
+
+			newValue = tempValue;
+		}
+
+		return newValue;
+	};
 
 	const setNominalOnly = (value: string) => {
 		const prefSeparator = withSeparator ? `[${separator}\\d]*` : '\\d*';
@@ -78,13 +97,14 @@
 	};
 
 	const onBlurDelegate = (e?: InputFocusEventType) => onBlur?.(e);
+
 	const onChangeDelegate = (e?: InputEventType) => onChange?.(e);
 
 	const onKeypressDelegate = (e?: KeyboardEventType) => {
 		if (!e) return;
-		/// to ensure users can only enter numbers
-		const regNumOnly = new RegExp(`^[\\d]*$`);
-		if (type === 'number' && !regNumOnly.test(e.key)) e.preventDefault();
+
+		const regNumOnly = new RegExp(`^[${decimal}-\\d]*$`);
+		if (!regNumOnly.test(e.key)) e.preventDefault();
 
 		onKeypress?.(e);
 	};
@@ -102,8 +122,8 @@
 
 <div class="input-customize">
 	<InputBasic
-		{type}
-		{inputmode}
+		type="text"
+		inputmode="numeric"
 		{id}
 		{name}
 		{placeholder}
@@ -115,11 +135,11 @@
 		{valueAlign}
 		bind:value
 		bind:isError
-		onInput={onInputDelegate}
-		onFocus={onFocusDelegate}
-		onBlur={onBlurDelegate}
-		onChange={onChangeDelegate}
-		onKeypress={onKeypressDelegate}
+		oninput={onInputDelegate}
+		onfocus={onFocusDelegate}
+		onblur={onBlurDelegate}
+		onchange={onChangeDelegate}
+		onkeypress={onKeypressDelegate}
 	/>
 
 	<ErrorMessageField {isError} message={errorMessage} />

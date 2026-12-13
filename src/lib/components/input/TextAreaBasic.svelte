@@ -1,30 +1,16 @@
 <script lang="ts">
 	import type { AreaProps } from '$lib/interface/AreaPropsInterface';
 
-
 	let {
-		id = '',
-		name = '',
-		placeholder = '',
-		autocomplete = 'off',
 		value = $bindable(),
-		rows = null,
 		valueAlign = 'start',
-		required = false,
-		disabled = false,
-		readonly = false,
-		maxlength = null,
 		maxHeight = 'none',
 		autoHeight = false,
 		isError = $bindable(false),
-		onInput,
-		onFocus,
-		onBlur
+		...props
 	}: AreaProps = $props();
 
 	let scrollHeight: number;
-
-	const onInputDelegare = () => onInput?.();
 
 	const onKeyup = (e: Event) => {
 		if (!autoHeight) return;
@@ -37,25 +23,14 @@
 </script>
 
 <textarea
-	{id}
-	{name}
-	{placeholder}
-	{autocomplete}
-	{required}
-	{disabled}
-	{readonly}
-	{rows}
-	{maxlength}
 	bind:value
 	class="customize"
 	class:error-border={isError}
 	class:auto-height={autoHeight}
 	style="--value-align:{valueAlign};
 				--max-height:{maxHeight};"
-	oninput={onInputDelegare}
-	onfocus={onFocus}
-	onblur={onBlur}
 	onkeyup={onKeyup}
+	{...props}
 ></textarea>
 
 <style lang="less">

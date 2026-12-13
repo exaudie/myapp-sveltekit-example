@@ -24,10 +24,10 @@
 		isError = $bindable(false),
 		errorMessage = $bindable(''),
 		onValidate,
-		onInput,
-		onFocus,
-		onBlur,
-		onKeypress
+		oninput: onInput,
+		onfocus: onFocus,
+		onblur: onBlur,
+		onkeypress: onKeypress
 	}: InputCustomProps = $props();
 
 	const regNumOnly = new RegExp(`^[\\d]*$`);
@@ -75,10 +75,10 @@
 		{valueAlign}
 		bind:value
 		bind:isError
-		onInput={onInputDelegate}
-		onFocus={onFocusDelegate}
-		onBlur={onBlurDelegate}
-		onKeypress={onKeypressDelegate}
+		oninput={onInputDelegate}
+		onfocus={onFocusDelegate}
+		onblur={onBlurDelegate}
+		onkeypress={onKeypressDelegate}
 	/>
 
 	<ErrorMessageField {isError} message={errorMessage} />

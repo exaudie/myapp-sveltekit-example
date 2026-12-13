@@ -11,7 +11,7 @@ export default class NavPagingHelper {
 	private totalPage: number = 1;
 	private itemsPerPage: number = 5;
 	private lengthNavigate: number = 5;
-	private startNavPage: number = 1;
+	private readonly startNavPage: number = 1;
 	private endNavPage: number = 1;
 	private navLength: number = 0;
 	private navMedian: number = 0;
@@ -21,7 +21,7 @@ export default class NavPagingHelper {
 	private isShowToEnd: boolean = false;
 	private navItems: number[] = [];
 
-	public static getInstance = () => this.instance || (this.instance = new this());
+	public static readonly getInstance = () => this.instance || (this.instance = new this());
 
 	public setLengthNavigate(lengthNavigate: number): this {
 		this.lengthNavigate = lengthNavigate;
@@ -93,13 +93,21 @@ export default class NavPagingHelper {
 	}
 
 	public get getPrevPage(): number {
-		if (this.isToFirst) return (this.currentPage -= 1);
+		if (this.isToFirst) {
+			this.currentPage -= 1;
+
+			return this.currentPage;
+		}
 
 		return this.currentPage;
 	}
 
 	public get getNextPage(): number {
-		if (this.isToLast) return (this.currentPage += 1);
+		if (this.isToLast) {
+			this.currentPage += 1;
+
+			return this.currentPage;
+		}
 
 		return this.currentPage;
 	}
@@ -128,8 +136,7 @@ export default class NavPagingHelper {
 
 		this.endNavPage = this.totalData > 0 ? dataListPages : this.totalPage;
 
-		const fixNavLength1: number =
-			this.lengthNavigate > this.endNavPage ? this.endNavPage : this.lengthNavigate;
+		const fixNavLength1: number = Math.min(this.endNavPage, this.lengthNavigate);
 
 		const fixNavLength2: number = fixNavLength1 % 2 === 0 ? fixNavLength1 - 1 : fixNavLength1;
 
@@ -152,7 +159,7 @@ export default class NavPagingHelper {
 		for (let i = startIdx; i < endIdx; i++) {
 			if (!this.dataList[i]) break;
 
-			dataList = [...dataList, ...[this.dataList[i]]];
+			dataList = [...dataList, this.dataList[i]];
 		}
 
 		this.dataListPage = dataList;
@@ -189,10 +196,10 @@ export default class NavPagingHelper {
 			const endNavDot = this.isWithToEndNum ? this.endNavPage - 1 : this.endNavPage;
 			if (this.isWithDot && i === endNavCenter && i !== endNavDot) item = -1;
 
-			navList = [...navList, ...[item]];
+			navList = [...navList, item];
 		}
 
-		if (this.isWithToEndNum && !this.isToEnd) navList = [...navList, ...[this.endNavPage]];
+		if (this.isWithToEndNum && !this.isToEnd) navList = [...navList, this.endNavPage];
 
 		this.navItems = navList;
 

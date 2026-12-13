@@ -24,15 +24,16 @@ export interface InputProps {
 	max?: HTMLInputAttributes['max'];
 	min?: HTMLInputAttributes['min'];
 	isError?: boolean;
-	onInput?: OnInputElement;
-	onFocus?: OnInputFocusElement;
-	onBlur?: OnInputBlurElement;
-	onChange?: OnChangeElement;
-	onKeypress?: OnKeypressElement;
+	oninput?: OnInputElement;
+	onfocus?: OnInputFocusElement;
+	onblur?: OnInputBlurElement;
+	onchange?: OnChangeElement;
+	onkeypress?: OnKeypressElement;
 }
 
 export interface InputNumProps extends InputProps {
 	allowNegative?: boolean;
+	allowDecimal?: boolean;
 	withSeparator?: boolean;
 	separator?: '.' | ',';
 	toFixed?: number;
