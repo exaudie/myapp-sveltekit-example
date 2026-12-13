@@ -32,5 +32,6 @@ export const menuItems: MenuItems[] = [
 	{ title: 'List And Form', subtitle: '', page: '/list-form' },
 	{ title: 'Tooltip', subtitle: '', page: '/tooltip' },
 	{ title: 'Canvas', subtitle: '', page: '/canvas' },
-	{ title: 'Date Picker', subtitle: '', page: '/date-picker' }
+	{ title: 'Date Picker', subtitle: '', page: '/date-picker' },
+	{ title: 'Preview Dokumen Dialog', subtitle: '', page: '/preview-document-dialog' }
 ];

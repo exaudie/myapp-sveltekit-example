@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import ShowHidden from './ShowHidden.svelte';
 
 	interface Props {
 		label: string;
@@ -22,20 +23,24 @@
 	}: Props = $props();
 </script>
 
-<section>
-	<label
-		for={forId}
-		class="label"
-		class:text-bold={isBold}
-		class:text-regular={!isBold}
-		style="--label-color:{labelColor};
+<div
+	class="label-wrap"
+	class:text-bold={isBold}
+	class:text-regular={!isBold}
+	style="--label-color:{labelColor};
 					--label-align:{labelAlign};
 					--label-size:{labelSize};"
-	>
-		<span>{label}</span>
-		{@render children?.()}
-	</label>
-</section>
+>
+	<ShowHidden isShow={(forId ?? '') !== ''}>
+		<label for={forId} class="label">{label}</label>
+	</ShowHidden>
+
+	<ShowHidden isShow={(forId ?? '') === ''}>
+		<p class="label">{label}</p>
+	</ShowHidden>
+
+	{@render children?.()}
+</div>
 
 <style>
 	* {
@@ -46,16 +51,26 @@
 		box-sizing: border-box;
 	}
 
-	label {
-		box-sizing: border-box;
-		flex-grow: 1;
+	.label-wrap {
 		display: grid;
-		gap: 0.2em;
+		gap: 2px;
 
-		span {
+		.label {
+			box-sizing: border-box;
+			flex-grow: 1;
+			display: grid;
+			gap: 0.2em;
 			color: var(--label-color);
 			text-align: var(--label-align);
 			font-size: var(--label-size);
+		}
+
+		&.text-bold {
+			font-weight: 700;
+		}
+
+		&.text-regular {
+			font-weight: 400;
 		}
 	}
 </style>
