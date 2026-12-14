@@ -1,9 +1,9 @@
 <script lang="ts">
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import QuillEditor from '$lib/components/input/QuillEditor.svelte';
-	import TextAreaBasic from '$lib/components/input/TextAreaBasic.svelte';
-	import TextAreaCust from '$lib/components/input/TextAreaCust.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import QuillEditor from '#lib/components/input/QuillEditor.svelte';
+	import TextAreaBasic from '#lib/components/input/TextAreaBasic.svelte';
+	import TextAreaCust from '#lib/components/input/TextAreaCust.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
 
 	let value = $state('');
 </script>

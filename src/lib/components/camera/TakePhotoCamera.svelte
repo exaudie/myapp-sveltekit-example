@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { createEventDispatcher, onDestroy, onMount } from 'svelte';
-	import CameraHelper from '$lib/helpers/CameraHelper';
+	import CameraHelper from '#lib/helpers/CameraHelper';
 	import ShowHidden from '../ShowHidden.svelte';
 
 	let video: HTMLVideoElement;

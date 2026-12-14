@@ -2,8 +2,8 @@
 	import type { Snippet } from 'svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 	import DatePicker from './DatePicker.svelte';
-	import { isDefine } from '$lib/helpers/DefaultValue';
-	import type { OnChange } from '$lib/types/CustomEventType';
+	import { isDefine } from '#lib/helpers/DefaultValue';
+	import type { OnChange } from '#lib/types/CustomEventType';
 
 	interface Props {
 		isShow?: boolean;

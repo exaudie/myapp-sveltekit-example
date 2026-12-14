@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Button from '$lib/components/button/Button.svelte';
-	import ExpadedWithRadio from '$lib/components/ExpadedWithRadio.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
+	import Button from '#lib/components/button/Button.svelte';
+	import ExpadedWithRadio from '#lib/components/ExpadedWithRadio.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
 	import { fly } from 'svelte/transition';
 
 	let expanValue = $state('');

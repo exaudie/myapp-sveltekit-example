@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import ArrowLeft from '$lib/images/icon/arrow_left.svg';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue.ts';
+	import ArrowLeft from '#lib/images/icon/arrow_left.svg';
 	import Clicker from './clicker/Clicker.svelte';
 
 	interface Props {

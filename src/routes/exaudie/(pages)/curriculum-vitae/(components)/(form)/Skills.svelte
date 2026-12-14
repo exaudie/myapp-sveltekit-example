@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { SkillsScheme } from '$lib/types/CurriculumVitaeType';
-	import HeaderExpand from '$lib/components/HeaderExpand.svelte';
-	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
-	import AddIcon from '$lib/images/icon/add_icon.svg';
+	import type { SkillsScheme } from '#lib/types/CurriculumVitaeType';
+	import HeaderExpand from '#lib/components/HeaderExpand.svelte';
+	import ButtonIcon from '#lib/components/button/ButtonIcon.svelte';
+	import AddIcon from '#lib/images/icon/add_icon.svg';
 	import SkillItem from './SkillItem.svelte';
 
 	interface Props {

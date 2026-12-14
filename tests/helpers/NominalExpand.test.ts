@@ -1,4 +1,4 @@
-import NominalExpand from '$lib/helpers/NominalExpand';
+import NominalExpand from '#lib/helpers/NominalExpand';
 import { describe, expect, it } from 'vitest';
 
 describe('NominalExpand : used to display nominal', () => {

@@ -1,16 +1,16 @@
 <script lang="ts">
-	import type { CurrculumVitaeScheme } from '$lib/types/CurriculumVitaeType';
+	import type { CurrculumVitaeScheme } from '#lib/types/CurriculumVitaeType';
 	import { onDestroy, onMount } from 'svelte';
-	import { CvStore } from '$lib/stores/CurriculumVitaeStore';
-	import { scrollIntoView } from '$lib/helpers/CommonHelpers';
-	import { toastNotify } from '$lib/stores/ToastNotifyStore';
+	import { CvStore } from '#lib/stores/CurriculumVitaeStore';
+	import { scrollIntoView } from '#lib/helpers/CommonHelpers';
+	import { toastNotify } from '#lib/stores/ToastNotifyStore';
 	import {
 		initCvData,
 		setCurriculumVitaeData,
 		setCurriculumVitaeScheme
 	} from '../../(helpers)/CurriculumVitaeHelpers';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import Button from '$lib/components/button/Button.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import Button from '#lib/components/button/Button.svelte';
 	import ContactPerson from './ContactPerson.svelte';
 	import Education from './Education.svelte';
 	import Experiance from './Experience.svelte';

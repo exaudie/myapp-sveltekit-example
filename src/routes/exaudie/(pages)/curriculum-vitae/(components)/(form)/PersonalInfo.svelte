@@ -1,14 +1,14 @@
 <script lang="ts">
-	import type { PersonalInfoScheme } from '$lib/types/CurriculumVitaeType';
-	import HeaderExpand from '$lib/components/HeaderExpand.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import InputBasic from '$lib/components/input/InputBasic.svelte';
-	import InputDate from '$lib/components/input/InputDate.svelte';
-	import PrefixField from '$lib/components/input/PrefixField.svelte';
-	import TextArea from '$lib/components/input/TextAreaBasic.svelte';
-	import SvelteIcon from '$lib/images/svelte-logo.svg';
+	import type { PersonalInfoScheme } from '#lib/types/CurriculumVitaeType';
+	import HeaderExpand from '#lib/components/HeaderExpand.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import InputBasic from '#lib/components/input/InputBasic.svelte';
+	import InputDate from '#lib/components/input/InputDate.svelte';
+	import PrefixField from '#lib/components/input/PrefixField.svelte';
+	import TextArea from '#lib/components/input/TextAreaBasic.svelte';
+	import SvelteIcon from '#lib/images/svelte-logo.svg';
 
 	interface Props {
 		scheme: PersonalInfoScheme;

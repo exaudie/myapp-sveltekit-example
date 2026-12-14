@@ -1,8 +1,8 @@
 <script lang="ts">
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
-	import Button from '$lib/components/button/Button.svelte';
-	import Dialog from '$lib/components/dialog/Dialog.svelte';
-	import DialogOutsiteClick from '$lib/components/dialog/DialogOutsiteClick.svelte';
+	import GridLayoutThreeColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
+	import Button from '#lib/components/button/Button.svelte';
+	import Dialog from '#lib/components/dialog/Dialog.svelte';
+	import DialogOutsiteClick from '#lib/components/dialog/DialogOutsiteClick.svelte';
 
 	let isShowDialog: boolean = $state(false);
 	let isShowDialogWithOutsite: boolean = $state(false);

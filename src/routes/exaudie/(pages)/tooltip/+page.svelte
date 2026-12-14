@@ -1,13 +1,13 @@
 <script lang="ts">
-	import IconWrap from '$lib/components/IconWrap.svelte';
-	import FlexLayout from '$lib/components/layout-style/FlexLayout.svelte';
-	import TooltipInfo from '$lib/components/TooltipInfo.svelte';
-	import TooltipInfo2 from '$lib/components/TooltipInfo2.svelte';
-	import PlusIcon from '$lib/images/icon/add_icon.svg';
-	import ArrowBotomIcon from '$lib/images/icon/arrow_bottom.svg';
-	import CloseIcon from '$lib/images/icon/close_icon.svg';
-	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
-	import DownloadIcon from '$lib/images/icon/download_icon.svg';
+	import IconWrap from '#lib/components/IconWrap.svelte';
+	import FlexLayout from '#lib/components/layout-style/FlexLayout.svelte';
+	import TooltipInfo from '#lib/components/TooltipInfo.svelte';
+	import TooltipInfo2 from '#lib/components/TooltipInfo2.svelte';
+	import PlusIcon from '#lib/images/icon/add_icon.svg';
+	import ArrowBotomIcon from '#lib/images/icon/arrow_bottom.svg';
+	import CloseIcon from '#lib/images/icon/close_icon.svg';
+	import DeleteIcon from '#lib/images/icon/delete_icon.svg';
+	import DownloadIcon from '#lib/images/icon/download_icon.svg';
 </script>
 
 <FlexLayout class="flexi">

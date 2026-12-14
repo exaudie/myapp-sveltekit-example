@@ -1,7 +1,7 @@
 <script lang="ts">
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
-	import SvelteIcon from '$lib/images/svelte-logo.svg';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutThreeColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
+	import SvelteIcon from '#lib/images/svelte-logo.svg';
 </script>
 
 <GridLayoutThreeColumn>

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { ExperienceScheme } from '$lib/types/CurriculumVitaeType';
-	import HeaderExpand from '$lib/components/HeaderExpand.svelte';
-	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
-	import AddIcon from '$lib/images/icon/add_icon.svg';
+	import type { ExperienceScheme } from '#lib/types/CurriculumVitaeType';
+	import HeaderExpand from '#lib/components/HeaderExpand.svelte';
+	import ButtonIcon from '#lib/components/button/ButtonIcon.svelte';
+	import AddIcon from '#lib/images/icon/add_icon.svg';
 	import ExperianceItem from './ExperienceItem.svelte';
 
 	interface Props {

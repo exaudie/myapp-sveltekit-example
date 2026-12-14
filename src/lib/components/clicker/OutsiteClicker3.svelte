@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnClickOutsite } from '$lib/types/CustomEventType';
+	import type { OnClickOutsite } from '#lib/types/CustomEventType';
 	import { type Snippet } from 'svelte';
 
 	interface Props {

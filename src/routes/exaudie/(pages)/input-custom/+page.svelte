@@ -1,13 +1,13 @@
 <script lang="ts">
-	import InputBasic from '$lib/components/input/InputBasic.svelte';
-	import InputNumber from '$lib/components/input/InputNumber.svelte';
-	import InputNumber2 from '$lib/components/input/InputNumber2.svelte';
-	import PrefixField from '$lib/components/input/PrefixField.svelte';
-	import SuffixField from '$lib/components/input/SuffixField.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
-	import Select from '$lib/components/select/Select.svelte';
-	import SvelteIcon from '$lib/images/svelte-logo.svg';
+	import InputBasic from '#lib/components/input/InputBasic.svelte';
+	import InputNumber from '#lib/components/input/InputNumber.svelte';
+	import InputNumber2 from '#lib/components/input/InputNumber2.svelte';
+	import PrefixField from '#lib/components/input/PrefixField.svelte';
+	import SuffixField from '#lib/components/input/SuffixField.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
+	import Select from '#lib/components/select/Select.svelte';
+	import SvelteIcon from '#lib/images/svelte-logo.svg';
 </script>
 
 <GridLayoutColumn>

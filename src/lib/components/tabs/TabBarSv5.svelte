@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { NavTabType } from './NavTabType';
-	import type { OnClick } from '$lib/types/CustomEventType';
+	import type { OnClick } from '#lib/types/CustomEventType';
 
 	interface Props {
 		navData: NavTabType;

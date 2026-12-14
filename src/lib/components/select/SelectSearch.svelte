@@ -1,31 +1,62 @@
 <script lang="ts">
-	import type { OnValidate } from '$lib/types/CustomEventType';
-	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
+	import type { OnChange, OnInputFocusElement, OnValidate } from '#lib/types/CustomEventType.ts';
+	import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType.ts';
 	import { createEventDispatcher, onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 
-	export let id: string;
-	export let name: string = '';
-	export let value: string;
-	export let placeholder: string = '';
-	export let readonly: boolean = false;
-	export let disabled: boolean = false;
-	export let optionsData: InputFieldScheme[] = [];
-	export let emptyOption: InputFieldScheme | undefined = undefined;
-	export let textIfOptionNotfound: string = '';
-	export let height: string = '48px';
-	export let padding: string = '12px 32px 12px 16px';
-	export let borderRadius: string = '8px';
-	export let suffixIcon: string = '';
-	export let suffixIconSize: string = '24px';
-	export let suffixIconRightPadding: string = '8px';
-	export let suffixIconRotate: boolean = true;
-	export let withErrorMessage: boolean = true;
-	export let validationOnMode: 'onMount' | 'onFocus' | 'none' = 'onFocus';
-	export let isEnableValidation: boolean = false;
-	export let isError: boolean = false;
-	export let errorMessage: string = '';
-	export let onValidate: OnValidate | undefined = undefined;
+	interface Props {
+		id: string;
+		name?: string;
+		value: string;
+		placeholder?: string;
+		readonly?: boolean;
+		disabled?: boolean;
+		optionsData?: InputFieldScheme[];
+		emptyOption?: InputFieldScheme;
+		textIfOptionNotfound?: string;
+		height?: string;
+		padding?: string;
+		borderRadius?: string;
+		suffixIcon?: string;
+		suffixIconSize?: string;
+		suffixIconRightPadding?: string;
+		suffixIconRotate?: boolean;
+		withErrorMessage?: boolean;
+		validationOnMode?: 'onMount' | 'onFocus' | 'none';
+		isEnableValidation?: boolean;
+		isError?: boolean;
+		errorMessage?: string;
+		onValidate?: OnValidate;
+		onFocus?: OnInputFocusElement;
+		onChange?: OnChange<InputFieldScheme>;
+	}
+
+	let {
+		id,
+		name = '',
+		value = $bindable(),
+		placeholder = '',
+		readonly = false,
+		disabled = false,
+		optionsData = [],
+		emptyOption,
+		textIfOptionNotfound = '',
+		height = '48px',
+		padding = '12px 32px 12px 16px',
+		borderRadius = '8px',
+		suffixIcon = '',
+		suffixIconSize = '24px',
+		suffixIconRightPadding = '8px',
+		suffixIconRotate = true,
+		withErrorMessage = true,
+		validationOnMode = 'onFocus',
+		isEnableValidation = $bindable(false),
+		isError = $bindable(false),
+		errorMessage = $bindable(''),
+		onValidate,
+		onFocus,
+		onChange
+	}: Props = $props();
 
 	let selectItem: HTMLLabelElement;
 	let optionsContent: HTMLElement;
@@ -166,10 +197,13 @@
 		({ isError, errorMessage } = onValidate?.(p.value) ?? { isError: false, errorMessage: '' });
 	};
 
-	$: optionsContent, setVPointOptions(), setHPointOptions(), setScrollToValueSelected();
-	$: setIfCloseOptions({ isShow: isShowOptionsContent, value });
-	$: onValidateDelegate({ value });
-
+	$effect(() => {
+		setVPointOptions();
+		setHPointOptions();
+		setScrollToValueSelected();
+		setIfCloseOptions({ isShow: isShowOptionsContent, value });
+		onValidateDelegate({ value });
+	});
 	onMount(() => initSelectOptions());
 </script>
 

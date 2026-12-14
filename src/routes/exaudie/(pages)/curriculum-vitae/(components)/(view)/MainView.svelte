@@ -1,17 +1,17 @@
 <script lang="ts">
-	import type { CurrculumVitae } from '$lib/types/CurriculumVitaeType';
+	import type { CurrculumVitae } from '#lib/types/CurriculumVitaeType';
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import { enhance } from '$app/forms';
-	import { scrollIntoView } from '$lib/helpers/CommonHelpers';
-	import { CvStore } from '$lib/stores/CurriculumVitaeStore';
+	import { scrollIntoView } from '#lib/helpers/CommonHelpers';
+	import { CvStore } from '#lib/stores/CurriculumVitaeStore';
 	import { onDestroy, onMount } from 'svelte';
 	import { downloadPdf, initCvData } from '../../(helpers)/CurriculumVitaeHelpers';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import Button from '$lib/components/button/Button.svelte';
-	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
-	import DialogViewPdf from '$lib/components/dialog/DialogViewPdf.svelte';
-	import LoadingDialog from '$lib/components/loading/LoadingDialog.svelte';
-	import DownloadIcon from '$lib/images/icon/download_icon.svg';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import Button from '#lib/components/button/Button.svelte';
+	import ButtonIcon from '#lib/components/button/ButtonIcon.svelte';
+	import DialogViewPdf from '#lib/components/dialog/DialogViewPdf.svelte';
+	import LoadingDialog from '#lib/components/loading/LoadingDialog.svelte';
+	import DownloadIcon from '#lib/images/icon/download_icon.svg';
 	import ContactPerson from './ContactPerson.svelte';
 	import Education from './Education.svelte';
 	import Experiance from './Experience.svelte';

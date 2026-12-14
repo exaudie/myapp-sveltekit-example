@@ -1,6 +1,6 @@
 import type { Content, ContentTable, TableCell, TDocumentDefinitions } from 'pdfmake/interfaces';
-import { isEmptyTo } from '$lib/helpers/DefaultValue';
-import type { DailyActivityType, TimesheetType } from '$lib/types/TimesheetType';
+import { isEmptyTo } from '#lib/helpers/DefaultValue';
+import type { DailyActivityType, TimesheetType } from '#lib/types/TimesheetType';
 
 export const setToTemplate = (data: string): TDocumentDefinitions => {
 	const dt: TimesheetType = JSON.parse(data);

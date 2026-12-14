@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { run } from 'svelte/legacy';
 
-	import ShowHidden from '$lib/components/ShowHidden.svelte';
+	import ShowHidden from '#lib/components/ShowHidden.svelte';
 
 	interface Props {
 		currentPage?: number;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import SimmerLine from '$lib/components/simmer/SimmerLine.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import SimmerLine from '#lib/components/simmer/SimmerLine.svelte';
 </script>
 
 <div class="card" style="padding: 16px;">

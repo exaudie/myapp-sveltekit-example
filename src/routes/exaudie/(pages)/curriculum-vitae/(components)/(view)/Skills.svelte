@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { Skills } from '$lib/types/CurriculumVitaeType';
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import HeaderAction from '$lib/components/HeaderAction.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import ProgressLines from '$lib/components/ProgressLines.svelte';
+	import type { Skills } from '#lib/types/CurriculumVitaeType';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue';
+	import HeaderAction from '#lib/components/HeaderAction.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import ProgressLines from '#lib/components/ProgressLines.svelte';
 
 	interface Props {
 		datas: Skills[];

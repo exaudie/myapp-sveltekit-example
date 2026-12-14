@@ -6,17 +6,17 @@ import type {
 	PersonalInfo,
 	Skills,
 	SocialMedia
-} from '$lib/types/CurriculumVitaeType';
+} from '#lib/types/CurriculumVitaeType';
 import type {
 	Content,
 	ContentColumns,
 	ContentText,
 	TDocumentDefinitions
 } from 'pdfmake/interfaces';
-import { dateddmmmmyyyyCust, dateyyyyCust } from '$lib/helpers/DateFormatter';
+import { dateddmmmmyyyyCust, dateyyyyCust } from '#lib/helpers/DateFormatter';
 import { setColon, setHLine, setProgress } from './TemplateHelper';
-import { getPersent } from '$lib/helpers/CommonHelpers';
-import { isEmptyTo } from '$lib/helpers/DefaultValue';
+import { getPersent } from '#lib/helpers/CommonHelpers';
+import { isEmptyTo } from '#lib/helpers/DefaultValue';
 
 const colorPrimary = '#03183b';
 const colorSecondary = '#264d8c';

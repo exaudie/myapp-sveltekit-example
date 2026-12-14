@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { portal } from '$lib/helpers/Portal';
+	import { portal } from '#lib/helpers/Portal.ts';
 	import type { Snippet } from 'svelte';
 
-	// Mendefinisikan properti komponen dengan TypeScript
 
 	interface TooltipProps {
 		text?: string;

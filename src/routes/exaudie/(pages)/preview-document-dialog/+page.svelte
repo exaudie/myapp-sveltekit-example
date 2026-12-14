@@ -1,10 +1,10 @@
 <script lang="ts">
-	import PreviewDocDialog from '$lib/components/PreviewDocDialog.svelte';
-	import PdfDoc from '$assets/Djp.pdf';
-	import Img2 from '$assets/images1.jpeg';
-	import Img1 from '$assets/images.jpeg';
+	import PreviewDocDialog from '#lib/components/PreviewDocDialog.svelte';
+	import PdfDoc from '#assets/Djp.pdf';
+	import Img2 from '#assets/images1.jpeg';
+	import Img1 from '#assets/images.jpeg';
 	import { onMount } from 'svelte';
-	import GridLayoutColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
+	import GridLayoutColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
 
 	let sourceFile: string = $state('');
 	let isshowPreview: boolean = $state(false);

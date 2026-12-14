@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { toastNotify, type PushNotifyData } from '$lib/stores/ToastNotifyStore';
+	import { toastNotify, type PushNotifyData } from '#lib/stores/ToastNotifyStore.js';
 	import { onDestroy } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { fly } from 'svelte/transition';
@@ -23,7 +23,7 @@
 				type={notify.type}
 				message={notify.message}
 				dismissible={notify.dimissable}
-				on:Dismiss={() => onDimiss(notify?.id ?? '')}
+				onDismiss={() => onDimiss(notify?.id ?? '')}
 			/>
 		</div>
 	{/each}

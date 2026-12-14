@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { AreaProps } from '$lib/interface/AreaPropsInterface';
+	import type { AreaProps } from '#lib/interface/AreaPropsInterface.ts';
 
 	let {
 		value = $bindable(),

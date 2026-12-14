@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ShowHidden from '$lib/components/ShowHidden.svelte';
+	import ShowHidden from '#lib/components/ShowHidden.svelte';
 	import MainForm from './(components)/(form)/MainForm.svelte';
 	import MainView from './(components)/(view)/MainView.svelte';
 

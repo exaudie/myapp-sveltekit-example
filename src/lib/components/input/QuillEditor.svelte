@@ -2,7 +2,7 @@
 	import { run } from 'svelte/legacy';
 
 	import type Quill from 'quill';
-	import { getZValidField, zReuiredField } from '$lib/helpers/InputValidation';
+	import { getZValidField, zReuiredField } from '#lib/helpers/InputValidation';
 	import { createEventDispatcher, onDestroy, onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 

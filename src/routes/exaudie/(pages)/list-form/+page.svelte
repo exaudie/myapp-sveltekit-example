@@ -1,9 +1,11 @@
 <script lang="ts">
-	import type { PageData } from './$types';
+	import type { PageData, PageProps } from './$types';
 
-	export let data: PageData;
+	let { data }: PageProps = $props();
 
-	const { products } = data;
+	const { products }: PageData = $derived(data);
+
+	console.log('use a', navigator);
 </script>
 
 <article>

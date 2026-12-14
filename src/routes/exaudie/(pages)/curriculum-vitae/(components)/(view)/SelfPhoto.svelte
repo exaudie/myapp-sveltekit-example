@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import PersonIcon from '$lib/images/icon/person_icon.svg';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue';
+	import PersonIcon from '#lib/images/icon/person_icon.svg';
 
 	interface Props {
 		photo: string;

@@ -1,4 +1,4 @@
-import { getPersent } from '$lib/helpers/CommonHelpers';
+import { getPersent } from '#lib/helpers/CommonHelpers';
 import { describe, expect, it } from 'vitest';
 
 describe('getPersent : mengambil nilai persentase dari 100%', () => {

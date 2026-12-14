@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { ContactPersonScheme } from '$lib/types/CurriculumVitaeType';
-	import HeaderExpand from '$lib/components/HeaderExpand.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import InputBasic from '$lib/components/input/InputBasic.svelte';
-	import PrefixField from '$lib/components/input/PrefixField.svelte';
+	import type { ContactPersonScheme } from '#lib/types/CurriculumVitaeType';
+	import HeaderExpand from '#lib/components/HeaderExpand.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import InputBasic from '#lib/components/input/InputBasic.svelte';
+	import PrefixField from '#lib/components/input/PrefixField.svelte';
 
 	interface Props {
 		scheme: ContactPersonScheme;

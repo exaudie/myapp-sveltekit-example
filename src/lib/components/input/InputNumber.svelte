@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { removeSeparator, setIntlThousandSeparator } from '$lib/helpers/NumberFormatter';
-	import type { InputNumProps } from '$lib/interface/InputPropsInterface';
+	import { removeSeparator, setIntlThousandSeparator } from '#lib/helpers/NumberFormatter';
+	import type { InputNumProps } from '#lib/interface/InputPropsInterface';
 	import type {
 		InputEventType,
 		InputFocusEventType,
 		KeyboardEventType
-	} from '$lib/types/CustomEventType';
+	} from '#lib/types/CustomEventType';
 	import { onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import InputBasic from './InputBasic.svelte';

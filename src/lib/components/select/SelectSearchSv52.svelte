@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { portal } from '$lib/helpers/Portal';
-	import SearchIcon from '$lib/images/icon/search_icon.svg';
-	import type { OnChange } from '$lib/types/CustomEventType';
-	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
+	import { portal } from '#lib/helpers/Portal';
+	import SearchIcon from '#lib/images/icon/search_icon.svg';
+	import type { OnChange } from '#lib/types/CustomEventType';
+	import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType';
 	import { onMount } from 'svelte';
 
 	interface SelectSearchProps {

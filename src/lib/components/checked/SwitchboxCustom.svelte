@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { OnChange, OnFocus } from '$lib/types/CustomEventType';
+	import type { OnChange, OnFocus } from '#lib/types/CustomEventType';
 
 	interface SwitchboxProps {
 		id?: string;

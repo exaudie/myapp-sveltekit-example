@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
-	import InputNegativeDisplay from '$lib/components/input/InputNegativeDisplay.svelte';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutThreeColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
+	import InputNegativeDisplay from '#lib/components/input/InputNegativeDisplay.svelte';
 
 	let value1: string = $state('');
 	let sum1: string = $state('');

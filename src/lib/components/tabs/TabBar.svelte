@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type TabBarHelper from '$lib/components/tabs/TabBarHelper';
-	import type { OnClick } from '$lib/types/CustomEventType';
+	import type TabBarHelper from '#lib/components/tabs/TabBarHelper.ts';
+	import type { OnClick } from '#lib/types/CustomEventType.ts';
 	import type { Snippet } from 'svelte';
 	/**
 	 *  cannot implement on svelte 5(five)
@@ -79,12 +79,6 @@
 			color: var(--text-primary);
 			border-bottom: 2px solid rgba(0, 0, 255, 0.5);
 		}
-
-		// .disabled,
-		// .disabled :hover {
-		// 	cursor: default;
-		// 	color: rgba(128, 128, 128, 0.3) !important;
-		// }
 	}
 
 	.tab-page {

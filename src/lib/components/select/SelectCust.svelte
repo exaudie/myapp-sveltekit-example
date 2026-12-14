@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { OnChange, OnFocus, OnValidate } from '$lib/types/CustomEventType';
-	import type { OptionsItemType } from '$lib/types/OptionsItemType';
+	import type { OnChange, OnFocus, OnValidate } from '#lib/types/CustomEventType';
+	import type { OptionsItemType } from '#lib/types/OptionsItemType';
 	import { onMount, type Snippet } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import ShowHidden from '../ShowHidden.svelte';

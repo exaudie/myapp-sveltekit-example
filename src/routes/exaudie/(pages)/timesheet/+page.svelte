@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { CurrculumVitae } from '$lib/types/CurriculumVitaeType';
+	import type { CurrculumVitae } from '#lib/types/CurriculumVitaeType';
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import { enhance } from '$app/forms';
 	import { initCvData } from '../curriculum-vitae/(helpers)/CurriculumVitaeHelpers';
-	import Button from '$lib/components/button/Button.svelte';
-	import DialogViewPdf from '$lib/components/dialog/DialogViewPdf.svelte';
-	import LoadingDialog from '$lib/components/loading/LoadingDialog.svelte';
+	import Button from '#lib/components/button/Button.svelte';
+	import DialogViewPdf from '#lib/components/dialog/DialogViewPdf.svelte';
+	import LoadingDialog from '#lib/components/loading/LoadingDialog.svelte';
 	import LogoAvows from '../../../../assets/avows_logo.png';
-	import type { DailyActivityType, TimesheetType } from '$lib/types/TimesheetType';
+	import type { DailyActivityType, TimesheetType } from '#lib/types/TimesheetType';
 	import { onMount } from 'svelte';
 
 	let timesheetData: TimesheetType = $state({});

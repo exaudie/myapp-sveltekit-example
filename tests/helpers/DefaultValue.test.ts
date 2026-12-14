@@ -4,7 +4,7 @@ import {
 	isDefine,
 	isEmptyTo,
 	setZeroTo
-} from '$lib/helpers/DefaultValue';
+} from '#lib/helpers/DefaultValue';
 import { describe, expect, it } from 'vitest';
 
 describe('getIsNumber : mengambil nilai jika nilai masukan bertipe number', () => {

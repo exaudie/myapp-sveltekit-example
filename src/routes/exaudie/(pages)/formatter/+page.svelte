@@ -1,14 +1,14 @@
 <script lang="ts">
-	import type { NavButtonType } from '$lib/types/NavButtonType';
-	import type { TabItemType } from '$lib/components/tabs/TabItemType';
+	import type { NavButtonType } from '#lib/types/NavButtonType';
+	import type { TabItemType } from '#lib/components/tabs/TabItemType';
 	import { NavValue } from './(helpers)/NavValueEnum';
-	import ShowHidden from '$lib/components/ShowHidden.svelte';
-	import NavButton from '$lib/components/tabs/NavButton.svelte';
-	import TabBar from '$lib/components/tabs/TabBar.svelte';
-	import NavButtonHelper from '$lib/components/tabs/NavButtonHelper';
+	import ShowHidden from '#lib/components/ShowHidden.svelte';
+	import NavButton from '#lib/components/tabs/NavButton.svelte';
+	import TabBar from '#lib/components/tabs/TabBar.svelte';
+	import NavButtonHelper from '#lib/components/tabs/NavButtonHelper';
 	import DateFormatterItem from './(components)/DateFormatterItem.svelte';
 	import NumberFormatterItem from './(components)/NumberFormatterItem.svelte';
-	import TabBarHelper from '$lib/components/tabs/TabBarHelper';
+	import TabBarHelper from '#lib/components/tabs/TabBarHelper';
 	import DateFormatterMomentItem from './(components)/DateFormatterMomentItem.svelte';
 
 	let tabItems = [

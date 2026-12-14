@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import PersonIcon from '$lib/images/icon/person_icon.svg';
-	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
-	import DialogMenu from '$lib/components/dialog/DialogMenu.svelte';
-	import DialogCamera from '$lib/components/dialog/DialogCamera.svelte';
-	import DialogConfirm from '$lib/components/dialog/DialogConfirm.svelte';
-	import DialogUploadFile from '$lib/components/dialog/DialogUploadFile.svelte';
+	import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue';
+	import PersonIcon from '#lib/images/icon/person_icon.svg';
+	import ButtonIcon from '#lib/components/button/ButtonIcon.svelte';
+	import DialogMenu from '#lib/components/dialog/DialogMenu.svelte';
+	import DialogCamera from '#lib/components/dialog/DialogCamera.svelte';
+	import DialogConfirm from '#lib/components/dialog/DialogConfirm.svelte';
+	import DialogUploadFile from '#lib/components/dialog/DialogUploadFile.svelte';
 
 	interface Props {
 		photo: InputFieldScheme;

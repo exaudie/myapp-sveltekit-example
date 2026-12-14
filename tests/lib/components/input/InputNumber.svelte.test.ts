@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
-import InputNumber from '$lib/components/input/InputNumber.svelte';
+import InputNumber from '#lib/components/input/InputNumber.svelte';
 
 describe('InputNumber.svelt component with nested Child', () => {
 	it('should render Parent and nested Child component', () => {

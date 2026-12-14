@@ -1,30 +1,30 @@
 <script lang="ts">
-	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
+	import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType';
 	import {
 		findFieldError,
 		lockScroll,
 		scrollIntoView,
 		toTopScroll,
 		unLockScroll
-	} from '$lib/helpers/CommonHelpers';
-	import { getDateFormIso } from '$lib/helpers/DateFormaterMoment';
-	import { parseToDate } from '$lib/helpers/DateFormatter';
-	import FloatButton from '$lib/components/button/FloatButton.svelte';
-	import InputDate from '$lib/components/input/InputDate.svelte';
-	import InputNumber from '$lib/components/input/InputNumber.svelte';
-	import InputText from '$lib/components/input/InputText.svelte';
-	import SelectCust from '$lib/components/select/SelectCust.svelte';
-	import SelectSearchSv5 from '$lib/components/select/SelectSearchSv5.svelte';
-	import NominalExpand from '$lib/helpers/NominalExpand';
-	import ArrowTopLine from '$lib/images/icon/arrow_top_line.svg';
+	} from '#lib/helpers/CommonHelpers';
+	import { getDateFormIso } from '#lib/helpers/DateFormaterMoment';
+	import { parseToDate } from '#lib/helpers/DateFormatter';
+	import FloatButton from '#lib/components/button/FloatButton.svelte';
+	import InputDate from '#lib/components/input/InputDate.svelte';
+	import InputNumber from '#lib/components/input/InputNumber.svelte';
+	import InputText from '#lib/components/input/InputText.svelte';
+	import SelectCust from '#lib/components/select/SelectCust.svelte';
+	import SelectSearchSv5 from '#lib/components/select/SelectSearchSv5.svelte';
+	import NominalExpand from '#lib/helpers/NominalExpand';
+	import ArrowTopLine from '#lib/images/icon/arrow_top_line.svg';
 	import moment from 'moment';
-	import SelectSearch from '$lib/components/select/SelectSearch.svelte';
-	import TooltipPortal from '$lib/components/TooltipPortal.svelte';
-	import GridLayoutColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
-	import SelectSearchSv52 from '$lib/components/select/SelectSearchSv52.svelte';
-	import SelectCustSv53 from '$lib/components/select/SelectCustSv53.svelte';
-	import SearchPostalCode from '$lib/components/select/SearchPostalCode.svelte';
-	import SearchPostalcodeV52 from '$lib/components/select/SearchPostalcodeV52.svelte';
+	import SelectSearch from '#lib/components/select/SelectSearch.svelte';
+	import TooltipPortal from '#lib/components/TooltipPortal.svelte';
+	import GridLayoutColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
+	import SelectSearchSv52 from '#lib/components/select/SelectSearchSv52.svelte';
+	import SelectCustSv53 from '#lib/components/select/SelectCustSv53.svelte';
+	import SearchPostalCode from '#lib/components/select/SearchPostalCode.svelte';
+	import SearchPostalcodeV52 from '#lib/components/select/SearchPostalcodeV52.svelte';
 
 	type FormShemeType = {
 		fieldText: InputFieldScheme;

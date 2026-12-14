@@ -1,5 +1,5 @@
 import type { TDocumentDefinitions, TFontDictionary } from 'pdfmake/interfaces';
-import { generatePdfDataUrl } from '$lib/helpers/PdfGenerator';
+import { generatePdfDataUrl } from '#lib/helpers/PdfGenerator';
 import { setToTemplate1 } from '../(cv-template)/TemplateCv1';
 
 export const genCvPdf = async (data: string): Promise<string> => {

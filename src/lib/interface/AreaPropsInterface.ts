@@ -2,9 +2,8 @@ import type {
 	OnAreaBlurElement,
 	OnAreaFocusElement,
 	OnAreaInputElement,
-	OnInputElement,
 	OnValidate
-} from '$lib/types/CustomEventType';
+} from '#lib/types/CustomEventType.ts';
 import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
 
 export interface AreaProps {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToastNotify from '$lib/components/toast-snackbar/ToastNotify.svelte';
+	import ToastNotify from '#lib/components/toast-snackbar/ToastNotify.svelte';
 	import Header from './Header.svelte';
 	import './styles.css';
 	interface Props {

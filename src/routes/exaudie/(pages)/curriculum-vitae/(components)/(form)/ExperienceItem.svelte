@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { ExperienceScheme } from '$lib/types/CurriculumVitaeType';
+	import type { ExperienceScheme } from '#lib/types/CurriculumVitaeType';
 	import { createEventDispatcher } from 'svelte';
-	import HeaderAction from '$lib/components/HeaderAction.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import InputBasic from '$lib/components/input/InputBasic.svelte';
-	import InputDate from '$lib/components/input/InputDate.svelte';
-	import TextArea from '$lib/components/input/TextAreaBasic.svelte';
-	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
+	import HeaderAction from '#lib/components/HeaderAction.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import InputBasic from '#lib/components/input/InputBasic.svelte';
+	import InputDate from '#lib/components/input/InputDate.svelte';
+	import TextArea from '#lib/components/input/TextAreaBasic.svelte';
+	import DeleteIcon from '#lib/images/icon/delete_icon.svg';
 
 	interface Props {
 		indexScheme: number;

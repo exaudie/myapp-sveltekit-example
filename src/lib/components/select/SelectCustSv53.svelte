@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
+	import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType';
 
 	interface SelectCustProps {
 		dataList?: InputFieldScheme[];

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { InputProps } from '$lib/interface/InputPropsInterface';
+	import type { InputProps } from '#lib/interface/InputPropsInterface';
 
 	let {
 		value = $bindable(),

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ErrorIcon from '$lib/images/icon/error_icon.svg';
+	import ErrorIcon from '#lib/images/icon/error_icon.svg';
 
 	interface Props {
 		isError?: boolean;

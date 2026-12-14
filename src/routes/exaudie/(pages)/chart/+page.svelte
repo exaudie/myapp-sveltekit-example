@@ -2,7 +2,7 @@
 	import Chart from 'chart.js/auto';
 	import { onMount } from 'svelte';
 	import GoogleChartPie from './(components)/GoogleChartPie.svelte';
-	import SemiCircleDonutCharts2 from '$lib/components/SemiCircleDonutCharts2.svelte';
+	import SemiCircleDonutCharts2 from '#lib/components/SemiCircleDonutCharts2.svelte';
 
 	let canvasChart: HTMLCanvasElement;
 

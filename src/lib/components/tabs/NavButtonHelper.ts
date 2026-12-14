@@ -1,19 +1,19 @@
-import type { NavButtonType } from '$lib/types/NavButtonType';
+import type { NavItemType } from '#lib/types/NavButtonType.ts';
 
 export default class NavButtonHelper {
 	private static instance: NavButtonHelper;
 	private active: number = 1;
-	private navItems: NavButtonType[] = [];
+	private navItems: NavItemType[] = [];
 
-	public static getInstance = () => this.instance || (this.instance = new this());
+	public static readonly getInstance = () => this.instance || (this.instance = new this());
 
-	public setItems(prm: { navItems: NavButtonType[] }): this {
+	public setItems(prm: { navItems: NavItemType[] }): this {
 		this.navItems = prm.navItems;
 
 		return this;
 	}
 
-	public get getItems(): NavButtonType[] {
+	public get getItems(): NavItemType[] {
 		return this.navItems;
 	}
 

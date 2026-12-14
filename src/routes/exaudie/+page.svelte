@@ -1,9 +1,9 @@
 <script>
-	import { menuItems } from '$lib/constants/ExaudieMenu';
-	import { page } from '$app/stores';
-	import MenuCard from '$lib/components/MenuCard.svelte';
+	import MenuCard from '#lib/components/MenuCard.svelte';
+	import { menuItems } from '#lib/constants/ExaudieMenu.ts';
+	import { page } from '$app/state';
 
-	const currentPath = $page.url.pathname;
+	const currentPath = page.url.pathname;
 </script>
 
 <svelte:head>

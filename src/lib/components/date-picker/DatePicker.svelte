@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { CalendarEnum } from '$lib/enums/CalendarEnum';
+	import { CalendarEnum } from '#lib/enums/CalendarEnum';
 	import { onMount } from 'svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 	import CalendarDays from './CalendarDays.svelte';
 	import CalendarMonths from './CalendarMonths.svelte';
 	import CalendarYears from './CalendarYears.svelte';
-	import type { OnChange } from '$lib/types/CustomEventType';
+	import type { OnChange } from '#lib/types/CustomEventType';
 
 	interface Props {
 		dateSelected?: Date;

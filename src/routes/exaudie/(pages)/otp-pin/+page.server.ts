@@ -1,7 +1,7 @@
-import { getIsDefineSchema, getPersent } from '$lib/helpers/CommonHelpers.js';
+import { getIsDefineSchema, getPersent } from '#lib/helpers/CommonHelpers.js';
 import { fail } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types.js';
-import { getDateFormIso, getIsoFormDate } from '$lib/helpers/DateFormaterMoment.js';
+import { getDateFormIso, getIsoFormDate } from '#lib/helpers/DateFormaterMoment.js';
 import moment from 'moment';
 
 let countRqsOtp: number = 0;

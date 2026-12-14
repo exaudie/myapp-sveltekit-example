@@ -1,6 +1,6 @@
 <script lang="ts">
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import Select from '$lib/components/select/Select.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import Select from '#lib/components/select/Select.svelte';
 
 	let sourceTypeSelected: string = $state('');
 

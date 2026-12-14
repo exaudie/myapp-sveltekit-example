@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { createEventDispatcher } from 'svelte';
+	import type { OnClick } from '#lib/types/CustomEventType.ts';
+	import { type Snippet } from 'svelte';
 	import CloseIcon from '../icon-svelte/CloseIcon.svelte';
 	import ErrorIcon from '../icon-svelte/ErrorIcon.svelte';
 	import InfoIcon from '../icon-svelte/InfoIcon.svelte';
@@ -10,19 +11,17 @@
 		type?: 'error' | 'success' | 'info';
 		dismissible?: boolean;
 		message?: string;
-		children?: import('svelte').Snippet;
+		children?: Snippet;
+		onDismiss?: OnClick;
 	}
 
 	let {
 		type = 'info',
 		dismissible = true,
 		message = 'Enter a message',
-		children
+		children,
+		onDismiss
 	}: Props = $props();
-
-	const dispatch = createEventDispatcher();
-
-	const onDismiss = () => dispatch('Dismiss');
 </script>
 
 <article class={type} role="alert">

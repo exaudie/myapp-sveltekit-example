@@ -1,17 +1,17 @@
 <script lang="ts">
-	import type { NavButtonType } from '$lib/types/NavButtonType';
-	import type { TabItemType } from '$lib/components/tabs/TabItemType';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import NavButton from '$lib/components/tabs/NavButton.svelte';
-	import TabBar from '$lib/components/tabs/TabBar.svelte';
-	import NavButtonHelper from '$lib/components/tabs/NavButtonHelper';
-	import TabBarHelper from '$lib/components/tabs/TabBarHelper';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import NavPaging from '$lib/components/paging/NavPaging.svelte';
-	import NavPagingHelper from '$lib/components/paging/NavPagingHelper';
-	import NavPaging1 from '$lib/components/paging/NavPaging1.svelte';
-	import NavPaging2 from '$lib/components/paging/NavPaging2.svelte';
+	import type { NavButtonType } from '#lib/types/NavButtonType';
+	import type { TabItemType } from '#lib/components/tabs/TabItemType';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import NavButton from '#lib/components/tabs/NavButton.svelte';
+	import TabBar from '#lib/components/tabs/TabBar.svelte';
+	import NavButtonHelper from '#lib/components/tabs/NavButtonHelper';
+	import TabBarHelper from '#lib/components/tabs/TabBarHelper';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import NavPaging from '#lib/components/paging/NavPaging.svelte';
+	import NavPagingHelper from '#lib/components/paging/NavPagingHelper';
+	import NavPaging1 from '#lib/components/paging/NavPaging1.svelte';
+	import NavPaging2 from '#lib/components/paging/NavPaging2.svelte';
 
 	const dataList = Array.from({ length: 53 }, (_, idx) => {
 		const page = idx + 1;

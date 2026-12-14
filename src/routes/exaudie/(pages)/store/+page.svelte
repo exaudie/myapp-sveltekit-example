@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { storeLocalExample } from '$lib/stores/ExampleLocalStore';
-	import { storeSessionExample } from '$lib/stores/ExampleSessonStore';
-	import { storeExample } from '$lib/stores/ExampleStore';
-	import { storeDerivedExample } from '$lib/stores/ExampleStoreDerived';
+	import { storeLocalExample } from '#lib/stores/ExampleLocalStore';
+	import { storeSessionExample } from '#lib/stores/ExampleSessonStore';
+	import { storeExample } from '#lib/stores/ExampleStore';
+	import { storeDerivedExample } from '#lib/stores/ExampleStoreDerived';
 	import { onDestroy, onMount } from 'svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import Button from '$lib/components/button/Button.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
-	import InputBasic from '$lib/components/input/InputBasic.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import Button from '#lib/components/button/Button.svelte';
+	import GridLayoutThreeColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
+	import InputBasic from '#lib/components/input/InputBasic.svelte';
 
 	let inputValue = $state({ store: '', derived: '', localStorage: '', sessionStorage: '' });
 	let resultValue = $state({ store: '', derived: '', localStorage: '', sessionStorage: '' });

@@ -1,7 +1,7 @@
-import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
+import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType';
 import { z, type ZodFormattedError } from 'zod';
-import { isDefine, isEmptyTo } from '$lib/helpers/DefaultValue';
-import { zReuiredField } from '$lib/helpers/InputValidation';
+import { isDefine, isEmptyTo } from '#lib/helpers/DefaultValue';
+import { zReuiredField } from '#lib/helpers/InputValidation';
 import moment from 'moment';
 
 export const educationList: string[] = [

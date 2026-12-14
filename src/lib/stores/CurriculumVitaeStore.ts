@@ -1,4 +1,4 @@
-import type { CurrculumVitae } from '$lib/types/CurriculumVitaeType';
+import type { CurrculumVitae } from '#lib/types/CurriculumVitaeType.ts';
 import { writable } from 'svelte/store';
 
 const createStore = (params: { key: string }) => {

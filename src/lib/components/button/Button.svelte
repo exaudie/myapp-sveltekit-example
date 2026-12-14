@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { OnClick } from '$lib/types/CustomEventType';
-	import type { ThemeButton, ThemeButtonType } from '$lib/types/ThemeButtonType';
+	import type { OnClick } from '#lib/types/CustomEventType';
+	import type { ThemeButton, ThemeButtonType } from '#lib/types/ThemeButtonType';
 	import type { Snippet } from 'svelte';
 
 	interface Props {

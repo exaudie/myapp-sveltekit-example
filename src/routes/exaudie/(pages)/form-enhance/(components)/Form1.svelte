@@ -1,19 +1,19 @@
 <script lang="ts">
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import Button from '$lib/components/button/Button.svelte';
-	import InputBasic from '$lib/components/input/InputBasic.svelte';
-	import InputDate from '$lib/components/input/InputDate.svelte';
-	import InputNumber from '$lib/components/input/InputNumber.svelte';
-	import InputText from '$lib/components/input/InputText.svelte';
-	import PrefixField from '$lib/components/input/PrefixField.svelte';
-	import SuffixField from '$lib/components/input/SuffixField.svelte';
-	import TextAreaBasic from '$lib/components/input/TextAreaBasic.svelte';
-	import TextAreaCust from '$lib/components/input/TextAreaCust.svelte';
-	import FormLeftTitle from '$lib/components/layout-style/form-left-title/FormLeftTitle.svelte';
-	import FormRightGrid from '$lib/components/layout-style/form-left-title/FormRightGrid.svelte';
-	import FormRightRow from '$lib/components/layout-style/form-left-title/FormRightRow.svelte';
-	import SelectBasic from '$lib/components/select/SelectBasic.svelte';
-	import SelectCust from '$lib/components/select/SelectCust.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import Button from '#lib/components/button/Button.svelte';
+	import InputBasic from '#lib/components/input/InputBasic.svelte';
+	import InputDate from '#lib/components/input/InputDate.svelte';
+	import InputNumber from '#lib/components/input/InputNumber.svelte';
+	import InputText from '#lib/components/input/InputText.svelte';
+	import PrefixField from '#lib/components/input/PrefixField.svelte';
+	import SuffixField from '#lib/components/input/SuffixField.svelte';
+	import TextAreaBasic from '#lib/components/input/TextAreaBasic.svelte';
+	import TextAreaCust from '#lib/components/input/TextAreaCust.svelte';
+	import FormLeftTitle from '#lib/components/layout-style/form-left-title/FormLeftTitle.svelte';
+	import FormRightGrid from '#lib/components/layout-style/form-left-title/FormRightGrid.svelte';
+	import FormRightRow from '#lib/components/layout-style/form-left-title/FormRightRow.svelte';
+	import SelectBasic from '#lib/components/select/SelectBasic.svelte';
+	import SelectCust from '#lib/components/select/SelectCust.svelte';
 
 	let formScheme = $state({
 		selectValue: '',

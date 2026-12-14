@@ -1,13 +1,13 @@
 <script lang="ts">
-	import CheckboxCustom from '$lib/components/checked/CheckboxCustom.svelte';
-	import type { CheckBoxItemType } from '$lib/components/checked/CheckBoxItemType';
-	import GroupCheckbox from '$lib/components/checked/GroupCheckbox.svelte';
-	import GroupRadiobox from '$lib/components/checked/GroupRadiobox.svelte';
-	import RadioboxCustom from '$lib/components/checked/RadioboxCustom.svelte';
-	import SwitchboxCustom from '$lib/components/checked/SwitchboxCustom.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
-	import TooltipPortalStaticTopRight from '$lib/components/TooltipPortalStaticTopRight.svelte';
+	import CheckboxCustom from '#lib/components/checked/CheckboxCustom.svelte';
+	import type { CheckBoxItemType } from '#lib/components/checked/CheckBoxItemType';
+	import GroupCheckbox from '#lib/components/checked/GroupCheckbox.svelte';
+	import GroupRadiobox from '#lib/components/checked/GroupRadiobox.svelte';
+	import RadioboxCustom from '#lib/components/checked/RadioboxCustom.svelte';
+	import SwitchboxCustom from '#lib/components/checked/SwitchboxCustom.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
+	import TooltipPortalStaticTopRight from '#lib/components/TooltipPortalStaticTopRight.svelte';
 
 	let graduateSelected: string = $state('');
 	let langSelected: string[] = $state([]);

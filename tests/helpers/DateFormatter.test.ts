@@ -1,4 +1,4 @@
-import { dateyyyyCust } from '$lib/helpers/DateFormatter';
+import { dateyyyyCust } from '#lib/helpers/DateFormatter';
 import { describe, expect, it } from 'vitest';
 
 describe('DateFormatter : mengubah format tanggal', () => {

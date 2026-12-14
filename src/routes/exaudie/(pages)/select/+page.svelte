@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { getMonthList } from '$lib/helpers/DateFormatter';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import Select from '$lib/components/select/Select.svelte';
-	import SelectClassic from '$lib/components/select/SelectClassic.svelte';
-	import SelectMinimal from '$lib/components/select/SelectMinimal.svelte';
-	import SelectRound from '$lib/components/select/SelectRound.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
+	import { getMonthList } from '#lib/helpers/DateFormatter';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import Select from '#lib/components/select/Select.svelte';
+	import SelectClassic from '#lib/components/select/SelectClassic.svelte';
+	import SelectMinimal from '#lib/components/select/SelectMinimal.svelte';
+	import SelectRound from '#lib/components/select/SelectRound.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
 </script>
 
 <GridLayoutTwoColumn>

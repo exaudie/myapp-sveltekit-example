@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { OnClick } from '$lib/types/CustomEventType';
-	import type { SkillsScheme } from '$lib/types/CurriculumVitaeType';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
-	import InputBasic from '$lib/components/input/InputBasic.svelte';
-	import InputNumber from '$lib/components/input/InputNumber.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
+	import type { OnClick } from '#lib/types/CustomEventType';
+	import type { SkillsScheme } from '#lib/types/CurriculumVitaeType';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import ButtonIcon from '#lib/components/button/ButtonIcon.svelte';
+	import InputBasic from '#lib/components/input/InputBasic.svelte';
+	import InputNumber from '#lib/components/input/InputNumber.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import DeleteIcon from '#lib/images/icon/delete_icon.svg';
 
 	interface Props {
 		scheme: SkillsScheme;

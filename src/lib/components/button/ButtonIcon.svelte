@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { OnClick } from '$lib/types/CustomEventType';
-	import type { ThemeButtonType } from '$lib/types/ThemeButtonType';
+	import type { OnClick } from '#lib/types/CustomEventType';
+	import type { ThemeButtonType } from '#lib/types/ThemeButtonType';
 	import ShowHidden from '../ShowHidden.svelte';
 	import Button from './Button.svelte';
 

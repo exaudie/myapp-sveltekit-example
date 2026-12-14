@@ -1,5 +1,5 @@
-import FailedIcon from '$lib/images/icon/failed_icon.svg';
-import SuccessIcon from '$lib/images/icon/success_icon.svg';
+import FailedIcon from '#lib/images/icon/failed_icon.svg';
+import SuccessIcon from '#lib/images/icon/success_icon.svg';
 
 export const saveConfirm = {
 	contentCode: 'saveConfirm',

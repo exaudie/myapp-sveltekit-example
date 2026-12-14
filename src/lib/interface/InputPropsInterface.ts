@@ -5,7 +5,7 @@ import type {
 	OnInputElement,
 	OnKeypressElement,
 	OnValidate
-} from '$lib/types/CustomEventType';
+} from '#lib/types/CustomEventType.ts';
 import type { FullAutoFill, HTMLInputAttributes } from 'svelte/elements';
 
 export interface InputProps {

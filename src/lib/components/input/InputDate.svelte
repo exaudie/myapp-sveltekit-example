@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { InputCustomProps } from '$lib/interface/InputPropsInterface';
+	import type { InputCustomProps } from '#lib/interface/InputPropsInterface';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import InputBasic from './InputBasic.svelte';
 

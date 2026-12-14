@@ -5,12 +5,12 @@
 		dateddmmyyyyCust,
 		dateyyyymmddCust,
 		parseToDate
-	} from '$lib/helpers/DateFormatter';
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import LabelTopLeft from '$lib/components/LabelTop.svelte';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
-	import InputDate from '$lib/components/input/InputDate.svelte';
+	} from '#lib/helpers/DateFormatter.ts';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue.ts';
+	import LabelTopLeft from '#lib/components/LabelTop.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import GridLayoutThreeColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
+	import InputDate from '#lib/components/input/InputDate.svelte';
 
 	let dateValue: string = $state('');
 

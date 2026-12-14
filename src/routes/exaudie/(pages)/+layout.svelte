@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { menuItems } from '$lib/constants/ExaudieMenu';
-	import { getMenuTitleFromPage } from '$lib/helpers/ExaudieMenuGetter';
-	import { page } from '$app/stores';
-	import NavToBack from '$lib/components/NavToBack.svelte';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import Card from '$lib/components/card/Card.svelte';
+	import { menuItems } from '#lib/constants/ExaudieMenu.ts';
+	import { getMenuTitleFromPage } from '#lib/helpers/ExaudieMenuGetter.ts';
+	import { page } from '$app/state';
+	import NavToBack from '#lib/components/NavToBack.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import Card from '#lib/components/card/Card.svelte';
 	interface Props {
 		children?: import('svelte').Snippet;
 	}
@@ -19,7 +19,7 @@
 
 <svelte:window bind:innerWidth bind:outerWidth bind:innerHeight bind:outerHeight />
 
-<NavToBack label={getMenuTitleFromPage(menuItems, $page.url.pathname)} linkBack="/exaudie" />
+<NavToBack label={getMenuTitleFromPage(menuItems, page.url.pathname)} linkBack="/exaudie" />
 
 <VerticalSpace height="8px" />
 

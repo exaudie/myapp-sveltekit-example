@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { ContentConfirmType } from '$lib/types/ContentConfirmType';
+	import type { ContentConfirmType } from '#lib/types/ContentConfirmType';
 	import type { SubmitFunction } from './$types';
 	import { enhance } from '$app/forms';
-	import { parseErrorMsg, setContentConfirm } from '$lib/helpers/ContentConfirmHelpers';
-	import ErrorMessageField from '$lib/components/ErrorMessageField.svelte';
-	import LoadingDialog from '$lib/components/loading/LoadingDialog.svelte';
-	import Timer from '$lib/components/timer/Timer.svelte';
-	import TimerHelper from '$lib/components/timer/TimerHelper';
+	import { parseErrorMsg, setContentConfirm } from '#lib/helpers/ContentConfirmHelpers';
+	import ErrorMessageField from '#lib/components/ErrorMessageField.svelte';
+	import LoadingDialog from '#lib/components/loading/LoadingDialog.svelte';
+	import Timer from '#lib/components/timer/Timer.svelte';
+	import TimerHelper from '#lib/components/timer/TimerHelper';
 	import OtpPin from './(components)/OtpPin.svelte';
 
 	let confirmOtpSubmit: HTMLFormElement;

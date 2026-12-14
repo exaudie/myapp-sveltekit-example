@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { NavTabType } from '$lib/components/tabs/NavTabType';
-	import type { TabItemType } from '$lib/components/tabs/TabItemType';
+	import type { NavTabType } from '#lib/components/tabs/NavTabType';
+	import type { TabItemType } from '#lib/components/tabs/TabItemType';
 	import type { PageData } from './$types';
-	import ShowHidden from '$lib/components/ShowHidden.svelte';
-	import TabBarSv5 from '$lib/components/tabs/TabBarSv5.svelte';
+	import ShowHidden from '#lib/components/ShowHidden.svelte';
+	import TabBarSv5 from '#lib/components/tabs/TabBarSv5.svelte';
 	import Form1 from './(components)/Form1.svelte';
 	import Form2 from './(components)/Form2.svelte';
 	import Form3 from './(components)/Form3.svelte';

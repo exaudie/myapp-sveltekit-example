@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { portal } from '$lib/helpers/Portal';
-	import BackIcon from '$lib/images/icon/arrow_left.svg';
-	import DocIcon from '$lib/images/icon/failed_icon.svg';
-	import type { OnClick } from '$lib/types/CustomEventType';
+	import { portal } from '#lib/helpers/Portal';
+	import BackIcon from '#lib/images/icon/arrow_left.svg';
+	import DocIcon from '#lib/images/icon/failed_icon.svg';
+	import type { OnClick } from '#lib/types/CustomEventType';
 
 	interface PreviewDocDialogProps {
 		isShow?: boolean;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { AreaCustomProps } from '$lib/interface/AreaPropsInterface';
+	import type { AreaCustomProps } from '#lib/interface/AreaPropsInterface';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 	import TextAreaBasic from './TextAreaBasic.svelte';
 

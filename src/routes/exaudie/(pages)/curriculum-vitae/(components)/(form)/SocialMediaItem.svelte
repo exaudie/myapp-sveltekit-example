@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { SocialMediaScheme } from '$lib/types/CurriculumVitaeType';
+	import type { SocialMediaScheme } from '#lib/types/CurriculumVitaeType';
 	import { createEventDispatcher } from 'svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import InputBasic from '$lib/components/input/InputBasic.svelte';
-	import DeleteIcon from '$lib/images/icon/delete_icon.svg';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import ButtonIcon from '#lib/components/button/ButtonIcon.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import InputBasic from '#lib/components/input/InputBasic.svelte';
+	import DeleteIcon from '#lib/images/icon/delete_icon.svg';
 
 	interface Props {
 		scheme: SocialMediaScheme;

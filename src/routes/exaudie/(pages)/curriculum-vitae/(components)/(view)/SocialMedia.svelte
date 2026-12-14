@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { SocialMedia } from '$lib/types/CurriculumVitaeType';
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import HeaderAction from '$lib/components/HeaderAction.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
+	import type { SocialMedia } from '#lib/types/CurriculumVitaeType';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue';
+	import HeaderAction from '#lib/components/HeaderAction.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
 
 	interface Props {
 		datas: SocialMedia[];

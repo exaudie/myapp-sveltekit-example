@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { PersonalInfo } from '$lib/types/CurriculumVitaeType';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import { dateddmmmmyyyyCust } from '$lib/helpers/DateFormatter';
-	import HeaderAction from '$lib/components/HeaderAction.svelte';
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
+	import type { PersonalInfo } from '#lib/types/CurriculumVitaeType';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import { dateddmmmmyyyyCust } from '#lib/helpers/DateFormatter';
+	import HeaderAction from '#lib/components/HeaderAction.svelte';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
 
 	interface Props {
 		data: PersonalInfo;

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import SearchIcon from '$lib/images/icon/search_icon.svg';
-	import type { OnChange } from '$lib/types/CustomEventType';
-	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
-	import type { PostalCodeType } from '$lib/types/PostalCodeType';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue';
+	import SearchIcon from '#lib/images/icon/search_icon.svg';
+	import type { OnChange } from '#lib/types/CustomEventType';
+	import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType';
+	import type { PostalCodeType } from '#lib/types/PostalCodeType';
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import { onMount } from 'svelte';
 

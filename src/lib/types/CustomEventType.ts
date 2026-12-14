@@ -1,4 +1,4 @@
-import type { ValidateType } from '$lib/types/ValidateType';
+import type { ValidateType } from '#lib/types/ValidateType';
 
 export type OnClick<T = unknown> = (e?: T) => void;
 

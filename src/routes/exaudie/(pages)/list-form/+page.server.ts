@@ -1,10 +1,12 @@
-import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { PUBLIC_SECRET_KEY } from '$env/static/public';
+import type { PageServerLoad } from './$types';
 import { decrypt, encrypt } from './(helpers)/CryptorHelpers';
 import { products } from './(helpers)/SeederData';
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = ({ request }) => {
+	console.log('request', request);
+	console.log('request', JSON.parse(request.headers.get('sec-ch-ua-platform') as string));
+
 	const post = true;
 
 	if (post) {

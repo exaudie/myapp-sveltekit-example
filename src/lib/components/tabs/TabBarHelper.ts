@@ -1,4 +1,4 @@
-import type { TabItemType } from '$lib/components/tabs/TabItemType';
+import type { TabItemType } from '#lib/components/tabs/TabItemType';
 
 /**
  * cannot implement on svelte 5(five)

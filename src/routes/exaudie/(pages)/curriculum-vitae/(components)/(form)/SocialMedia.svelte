@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { SocialMediaScheme } from '$lib/types/CurriculumVitaeType';
+	import type { SocialMediaScheme } from '#lib/types/CurriculumVitaeType';
 	import SocialMediaItem from './SocialMediaItem.svelte';
-	import HeaderExpand from '$lib/components/HeaderExpand.svelte';
-	import ButtonIcon from '$lib/components/button/ButtonIcon.svelte';
-	import AddIcon from '$lib/images/icon/add_icon.svg';
+	import HeaderExpand from '#lib/components/HeaderExpand.svelte';
+	import ButtonIcon from '#lib/components/button/ButtonIcon.svelte';
+	import AddIcon from '#lib/images/icon/add_icon.svg';
 
 	interface Props {
 		schemes: SocialMediaScheme[];

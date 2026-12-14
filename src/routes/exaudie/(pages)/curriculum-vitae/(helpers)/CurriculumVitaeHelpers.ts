@@ -1,7 +1,7 @@
-import type { CurrculumVitae, CurrculumVitaeScheme } from '$lib/types/CurriculumVitaeType';
-import { dateyyyymmddCust } from '$lib/helpers/DateFormatter';
-import { toastNotify } from '$lib/stores/ToastNotifyStore';
-import { setZeroTo } from '$lib/helpers/DefaultValue';
+import type { CurrculumVitae, CurrculumVitaeScheme } from '#lib/types/CurriculumVitaeType';
+import { dateyyyymmddCust } from '#lib/helpers/DateFormatter';
+import { toastNotify } from '#lib/stores/ToastNotifyStore';
+import { setZeroTo } from '#lib/helpers/DefaultValue';
 
 export const initCvData: CurrculumVitae = {
 	personalInfo: {

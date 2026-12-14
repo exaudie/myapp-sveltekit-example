@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ContentConfirmType } from '$lib/types/ContentConfirmType';
+	import type { ContentConfirmType } from '#lib/types/ContentConfirmType';
 	import type { SubmitFunction } from '../$types';
 	import {
 		failedState,
@@ -19,23 +19,23 @@
 		type ResponseDataType
 	} from '../(helpers)/FormHelpers';
 	import { enhance } from '$app/forms';
-	import { getZValidField, zReuiredField } from '$lib/helpers/InputValidation';
-	import ConfirmState from '$lib/components/ConfirmState.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import ShowHidden from '$lib/components/ShowHidden.svelte';
-	import Button from '$lib/components/button/Button.svelte';
-	import DialogConfirm from '$lib/components/dialog/DialogConfirm.svelte';
-	import InputDate from '$lib/components/input/InputDate.svelte';
-	import InputNumber from '$lib/components/input/InputNumber.svelte';
-	import InputText from '$lib/components/input/InputText.svelte';
-	import SuffixField from '$lib/components/input/SuffixField.svelte';
-	import TextAreaCust from '$lib/components/input/TextAreaCust.svelte';
-	import FormLeftTitle from '$lib/components/layout-style/form-left-title/FormLeftTitle.svelte';
-	import FormRightGrid from '$lib/components/layout-style/form-left-title/FormRightGrid.svelte';
-	import FormRightRow from '$lib/components/layout-style/form-left-title/FormRightRow.svelte';
-	import LoadingDialog from '$lib/components/loading/LoadingDialog.svelte';
-	import SelectCust from '$lib/components/select/SelectCust.svelte';
-	import { findFieldError, scrollIntoView } from '$lib/helpers/CommonHelpers';
+	import { getZValidField, zReuiredField } from '#lib/helpers/InputValidation';
+	import ConfirmState from '#lib/components/ConfirmState.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import ShowHidden from '#lib/components/ShowHidden.svelte';
+	import Button from '#lib/components/button/Button.svelte';
+	import DialogConfirm from '#lib/components/dialog/DialogConfirm.svelte';
+	import InputDate from '#lib/components/input/InputDate.svelte';
+	import InputNumber from '#lib/components/input/InputNumber.svelte';
+	import InputText from '#lib/components/input/InputText.svelte';
+	import SuffixField from '#lib/components/input/SuffixField.svelte';
+	import TextAreaCust from '#lib/components/input/TextAreaCust.svelte';
+	import FormLeftTitle from '#lib/components/layout-style/form-left-title/FormLeftTitle.svelte';
+	import FormRightGrid from '#lib/components/layout-style/form-left-title/FormRightGrid.svelte';
+	import FormRightRow from '#lib/components/layout-style/form-left-title/FormRightRow.svelte';
+	import LoadingDialog from '#lib/components/loading/LoadingDialog.svelte';
+	import SelectCust from '#lib/components/select/SelectCust.svelte';
+	import { findFieldError, scrollIntoView } from '#lib/helpers/CommonHelpers';
 
 	interface Props {
 		data: DataType | undefined;

@@ -2,7 +2,7 @@ import { isDefine } from './DefaultValue';
 
 export default class CameraHelper {
 	private stream!: MediaStream;
-	private video: HTMLVideoElement;
+	private readonly video: HTMLVideoElement;
 
 	constructor(prm: { video: HTMLVideoElement }) {
 		this.video = prm.video;

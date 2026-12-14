@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { OnChange, OnInputFocusElement, OnValidate } from '$lib/types/CustomEventType';
-	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
+	import type { OnChange, OnInputFocusElement, OnValidate } from '#lib/types/CustomEventType.ts';
+	import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType.ts';
 	import { onMount } from 'svelte';
 	import ErrorMessageField from '../ErrorMessageField.svelte';
 

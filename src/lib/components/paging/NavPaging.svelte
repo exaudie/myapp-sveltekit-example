@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type NavPagingHelper from '$lib/components/paging/NavPagingHelper';
+	import type NavPagingHelper from '#lib/components/paging/NavPagingHelper.ts';
 	import { createEventDispatcher } from 'svelte';
 	import ShowHidden from '../ShowHidden.svelte';
 

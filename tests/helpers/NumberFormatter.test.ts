@@ -4,7 +4,7 @@ import {
 	setCustThousandSeparator,
 	setIntlThousandSeparator,
 	switchSeparator
-} from '$lib/helpers/NumberFormatter';
+} from '#lib/helpers/NumberFormatter';
 import { describe, expect, it } from 'vitest';
 
 describe('setIntlThousandSeparator : menyesuaikan format nominal sesuai', () => {

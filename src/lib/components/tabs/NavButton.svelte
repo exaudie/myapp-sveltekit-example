@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type NavButtonHelper from '$lib/components/tabs/NavButtonHelper';
-	import { createEventDispatcher } from 'svelte';
+	import type { OnClick } from '#lib/types/CustomEventType.ts';
+	import type { NavType } from '#lib/types/NavButtonType.ts';
 
 	interface Props {
-		navHelper: NavButtonHelper;
+		navHelper: NavType;
 		isAutoNav?: boolean;
 		isBold?: boolean;
 		isFitLabel?: boolean;
@@ -11,6 +11,7 @@
 		paddingBtn?: string | '8px 16px';
 		colorBtn?: string | '#0d6efd' | '#dc3545';
 		gap?: string | '16px';
+		onNavClick?: OnClick;
 	}
 
 	let {
@@ -21,15 +22,14 @@
 		fontSize = '16px',
 		paddingBtn = '0.5em 1em',
 		colorBtn = 'var(--color-primary)',
-		gap = ''
+		gap = '',
+		onNavClick
 	}: Props = $props();
 
-	const dispatch = createEventDispatcher();
+	const onNavClickDelegate = (value: number) => {
+		onNavClick?.({ value });
 
-	const onNavClick = (value: number) => {
-		dispatch('NavClick', { value });
-
-		if (isAutoNav) navHelper.setActive = value;
+		if (isAutoNav) navHelper.active = value;
 	};
 </script>
 
@@ -41,13 +41,13 @@
 				--color-btn:{colorBtn};
 				--width-btn:{isFitLabel ? 'fit-content' : '100%'};"
 >
-	{#each navHelper.getItems as item}
+	{#each navHelper.items as item}
 		{@const isEnabled = item?.enabled ?? true}
 		<button
 			class:disabled={!isEnabled}
-			class:active={item.value === navHelper.getActive}
+			class:active={item.value === navHelper.active}
 			class:bold={isBold}
-			onclick={isEnabled ? () => onNavClick(item.value) : null}
+			onclick={isEnabled ? () => onNavClickDelegate(item.value) : null}
 		>
 			{item.label}
 		</button>

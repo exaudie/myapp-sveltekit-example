@@ -1,4 +1,4 @@
-import type { ValidateType } from '$lib/types/ValidateType';
+import type { ValidateType } from '#lib/types/ValidateType';
 import { ZodObject, z } from 'zod';
 
 export const zReuiredField = z.object({

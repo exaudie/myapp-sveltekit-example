@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import CloseIcon from '$lib/images/icon/close_icon.svg';
+	import CloseIcon from '#lib/images/icon/close_icon.svg';
 
 	interface Props {
 		isShow: boolean;

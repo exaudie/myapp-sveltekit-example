@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { postalCode } from './(helpers)/ScrollWindowHelpers';
-import type { PostalCodeType } from '$lib/types/PostalCodeType';
+import type { PostalCodeType } from '#lib/types/PostalCodeType';
 
 export const load: PageServerLoad = async ({ params }) => {
 	return {};

@@ -5,12 +5,12 @@
 		setCustThousandSeparator,
 		setIntlThousandSeparator,
 		switchSeparator
-	} from '$lib/helpers/NumberFormatter';
-	import LabelTopLeft from '$lib/components/LabelTop.svelte';
-	import VerticalSpace from '$lib/components/VerticalSpace.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
-	import InputNumber from '$lib/components/input/InputNumber.svelte';
-	import GridLayoutThreeColumn from '$lib/components/layout-style/GridLayoutColumn.svelte';
+	} from '#lib/helpers/NumberFormatter';
+	import LabelTopLeft from '#lib/components/LabelTop.svelte';
+	import VerticalSpace from '#lib/components/VerticalSpace.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import InputNumber from '#lib/components/input/InputNumber.svelte';
+	import GridLayoutThreeColumn from '#lib/components/layout-style/GridLayoutColumn.svelte';
 
 	const initialValDot = '-13500000.25';
 

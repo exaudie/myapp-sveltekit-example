@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { Education } from '$lib/types/CurriculumVitaeType';
-	import { isEmptyTo } from '$lib/helpers/DefaultValue';
-	import HeaderAction from '$lib/components/HeaderAction.svelte';
-	import LabelTop from '$lib/components/LabelTop.svelte';
-	import GridLayoutTwoColumn from '$lib/components/layout-style/GridLayoutTwoColumn.svelte';
+	import type { Education } from '#lib/types/CurriculumVitaeType';
+	import { isEmptyTo } from '#lib/helpers/DefaultValue';
+	import HeaderAction from '#lib/components/HeaderAction.svelte';
+	import LabelTop from '#lib/components/LabelTop.svelte';
+	import GridLayoutTwoColumn from '#lib/components/layout-style/GridLayoutTwoColumn.svelte';
 
 	interface Props {
 		datas: Education[];

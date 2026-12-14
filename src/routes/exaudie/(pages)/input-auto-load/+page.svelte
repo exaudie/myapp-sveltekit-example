@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { InputFieldScheme } from '$lib/types/InputFieldSchemeType';
-	import { getZValidField, zReuiredField } from '$lib/helpers/InputValidation';
-	import SelectSearch from '$lib/components/select/SelectSearch.svelte';
-	import SelectSearchSv5 from '$lib/components/select/SelectSearchSv5.svelte';
-	import ArrowIcon from '$lib/images/icon/arrow_top_line.svg';
+	import type { InputFieldScheme } from '#lib/types/InputFieldSchemeType';
+	import { getZValidField, zReuiredField } from '#lib/helpers/InputValidation';
+	import SelectSearch from '#lib/components/select/SelectSearch.svelte';
+	import SelectSearchSv5 from '#lib/components/select/SelectSearchSv5.svelte';
+	import ArrowIcon from '#lib/images/icon/arrow_top_line.svg';
 
 	let pilihan = $state('12');
 	let pilihan2 = $state('');
